@@ -1,0 +1,10 @@
+# ServiceAccount для backend app.
+# ВАЖНО: НЕ даём прав на поды в sandboxes — это делает sandbox-controller-sa.
+# SA нужен только для аудита (log кто создал запрос).
+# automountServiceAccountToken: false — токен не монтируется в под.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: app-sa
+  namespace: linux-mastery
+automountServiceAccountToken: false

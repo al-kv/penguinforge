@@ -1,0 +1,49 @@
+name: bash_array_script
+description: Создай скрипт {script_name}, который определяет массив из трёх элементов
+  {item1}, {item2}, {item3} и выводит каждый элемент на отдельной строке.
+themes:
+- bash-array
+- scripting
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/{script_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{script_name} ] && [ -x /home/sandbox/{script_name}\
+  \ ]; then\n  expected=$(printf \"%s\\n\" \"{item1}\" \"{item2}\" \"{item3}\")\n\
+  \  output=$(/home/sandbox/{script_name})\n  if [ \"$output\" = \"$expected\" ];\
+  \ then\n    echo \"Скрипт корректно работает с массивом\"\n    exit 0\n  fi\nfi\n\
+  echo \"Скрипт не выводит элементы массива построчно\"\nexit 1\n"
+solve_cmd: "cat > /home/sandbox/{script_name} <<'EOF'\n#!/bin/bash\narr=(\"{item1}\"\
+  \ \"{item2}\" \"{item3}\")\nfor elem in \"${arr[@]}\"; do\n  echo \"$elem\"\ndone\n\
+  EOF\nchmod +x /home/sandbox/{script_name}\n"
+params:
+  script_name:
+    type: choice
+    options:
+    - array_demo.sh
+    - list_items.sh
+    - print_array.sh
+  item1:
+    type: choice
+    options:
+    - apple
+    - one
+    - alpha
+  item2:
+    type: choice
+    options:
+    - banana
+    - two
+    - beta
+  item3:
+    type: choice
+    options:
+    - cherry
+    - three
+    - gamma
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

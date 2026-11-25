@@ -1,0 +1,26 @@
+name: script-incorrect-path
+description: Скрипт перемещён из ожидаемого каталога
+themes:
+- scripts
+- path
+- troubleshooting
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: 'sudo bash -c ''echo -e "#!/bin/bash\necho test" > /home/sandbox/script.sh''
+
+  sudo chmod +x /home/sandbox/script.sh
+
+  sudo mv /home/sandbox/script.sh /tmp/moved-$(basename /home/sandbox/script.sh)
+
+  '
+check_cmd: "if [ -x /home/sandbox/script.sh ]; then\n  echo \"Скрипт /home/sandbox/script.sh\
+  \ существует и исполняем\"\n  exit 0\nelse\n  echo \"Скрипт /home/sandbox/script.sh\
+  \ отсутствует или не исполняем\"\n  exit 1\nfi\n"
+fix_cmd: 'sudo mv /tmp/moved-$(basename /home/sandbox/script.sh) /home/sandbox/script.sh
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,33 @@
+name: bash_hello_script
+description: Создай исполняемый скрипт test_script.sh, который выводит строку "Hello,
+  word!".
+themes:
+- bash-hello
+- scripting
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/test_script.sh
+
+  '
+check_cmd: "if [ -f /home/sandbox/test_script.sh ] && [ -x /home/sandbox/test_script.sh\
+  \ ]; then\n  output=$(/home/sandbox/test_script.sh)\n  if [ \"$output\" = \"Hello,\
+  \ word!\" ]; then\n    echo \"Скрипт работает корректно\"\n    exit 0\n  fi\nfi\n\
+  echo \"Скрипт не существует, не исполняемый или выводит неверную строку\"\nexit\
+  \ 1\n"
+solve_cmd: 'cat > /home/sandbox/test_script.sh <<''EOF''
+
+  #!/bin/bash
+
+  echo "Hello, word!"
+
+  EOF
+
+  chmod +x /home/sandbox/test_script.sh
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

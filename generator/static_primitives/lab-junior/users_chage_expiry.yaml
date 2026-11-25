@@ -1,0 +1,19 @@
+name: users_chage_expiry
+description: Установи дату истечения срока действия пароля для пользователя sandbox
+  на 2026-12-31 с помощью команды chage.
+themes:
+- users-chage
+- user_management
+- security
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: sudo chage -E -1 sandbox
+check_cmd: "if sudo chage -l sandbox | grep -qiE 'expires.*2026-12-31|dec 31, 2026';\
+  \ then\n  echo 'Дата истечения установлена верно'\n  exit 0\nelse\n  echo 'Дата\
+  \ истечения не установлена или неверна'\n  exit 1\nfi\n"
+solve_cmd: sudo chage -E 2026-12-31 sandbox
+required_capabilities: []
+privileged: true
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sandbox-controller
+  namespace: linux-mastery
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sandbox-controller
+  template:
+    metadata:
+      labels:
+        app: sandbox-controller
+    spec:
+      serviceAccountName: sandbox-controller-sa
+      automountServiceAccountToken: true
+
+
+      containers:
+      - name: sandbox-controller
+        image: linux-mastery-sandbox-controller:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5003
+        env:
+        - name: INTERNAL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: INTERNAL_TOKEN
+        - name: JWT_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: JWT_SECRET_KEY
+        - name: PYTHONDONTWRITEBYTECODE
+          value: "1"
+        - name: HOME
+          value: /tmp
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5003
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5003
+          initialDelaySeconds: 5
+          periodSeconds: 5
+
+        # Container-level securityContext (Уровень КОНТЕЙНЕРА)
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
+
+        # /tmp — writable emptyDir (gunicorn/python кэш)
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+        - name: docker-sock
+          mountPath: /var/run/docker.sock
+
+      volumes:
+      - name: tmp
+        emptyDir: {}
+      - name: docker-sock
+        hostPath:
+          path: /var/run/docker.sock
+          type: Socket
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sandbox-controller
+  namespace: linux-mastery
+spec:
+  selector:
+    app: sandbox-controller
+  ports:
+  - port: 5003
+    targetPort: 5003

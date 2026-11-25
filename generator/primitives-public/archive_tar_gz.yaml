@@ -1,0 +1,46 @@
+name: archive_tar_gz
+type: lab
+description: Создай архив /home/sandbox/{archive_name}.tar.gz из содержимого директории
+  /home/sandbox/{source_dir}, затем распакуй его в /home/sandbox/{target_dir}
+themes:
+- archives
+- tar
+level: junior
+difficulty_rank: 2
+setup_cmd: 'mkdir -p /home/sandbox/{source_dir}
+
+  echo "file1 content" > /home/sandbox/{source_dir}/file1.txt
+
+  echo "file2 content" > /home/sandbox/{source_dir}/file2.txt
+
+  rm -rf /home/sandbox/{target_dir}
+
+  mkdir -p /home/sandbox/{target_dir}
+
+  '
+check_cmd: "if [ -d /home/sandbox/{target_dir} ]; then\n  diff -r /home/sandbox/{source_dir}\
+  \ /home/sandbox/{target_dir} >/dev/null && exit 0\n  echo \"Содержимое не совпадает\"\
+  \n  exit 1\nelse\n  echo \"Целевая директория не найдена\"\n  exit 1\nfi\n"
+params:
+  archive_name:
+    type: choice
+    options:
+    - backup
+    - data
+  source_dir:
+    type: choice
+    options:
+    - docs
+    - project
+  target_dir:
+    type: choice
+    options:
+    - restore
+    - unpacked
+hint: tar -czf /home/sandbox/{archive_name}.tar.gz -C /home/sandbox/{source_dir} .
+  ; tar -xzf /home/sandbox/{archive_name}.tar.gz -C /home/sandbox/{target_dir}
+required_capabilities: []
+privileged: false
+requires_systemd: false
+solve_cmd: tar -czf /home/sandbox/{archive_name}.tar.gz -C /home/sandbox/{source_dir}
+  . ; tar -xzf /home/sandbox/{archive_name}.tar.gz -C /home/sandbox/{target_dir}

@@ -1,0 +1,30 @@
+name: files_move_file
+description: Перемести файл source.txt в каталог /home/sandbox/dest с новым именем
+  newname.
+themes:
+- files-mv
+- filesystem
+- basic_commands
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -rf /home/sandbox/dest
+
+  rm -f /home/sandbox/source.txt
+
+  mkdir -p /home/sandbox/dest
+
+  echo "Hello" > /home/sandbox/source.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/dest/newname ] && ! [ -f /home/sandbox/source.txt\
+  \ ]; then\n  if [ \"$(cat /home/sandbox/dest/newname)\" = \"Hello\"\
+  \ ]; then\n    echo \"Файл перемещён корректно\"\n    exit 0\n  fi\nfi\necho \"\
+  Файл не перемещён или содержимое неверно\"\nexit 1\n"
+solve_cmd: 'mv /home/sandbox/source.txt /home/sandbox/dest/newname
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

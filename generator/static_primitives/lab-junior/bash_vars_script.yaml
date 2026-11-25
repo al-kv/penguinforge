@@ -1,0 +1,35 @@
+name: bash_vars_script
+description: Создай скрипт test_script.sh, который определяет переменные var1="value1"
+  и var2="value2", а затем выводит строку "value1 value2".
+themes:
+- bash-vars
+- scripting
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/test_script.sh
+
+  '
+check_cmd: "if [ -f /home/sandbox/test_script.sh ] && [ -x /home/sandbox/test_script.sh\
+  \ ]; then\n  expected=\"value1 value2\"\n  output=$(/home/sandbox/test_script.sh)\n\
+  \  if [ \"$output\" = \"$expected\" ]; then\n    echo \"Переменные работают корректно\"\
+  \n    exit 0\n  fi\nfi\necho \"Скрипт с переменными не работает\"\nexit 1\n"
+solve_cmd: 'cat > /home/sandbox/test_script.sh <<''EOF''
+
+  #!/bin/bash
+
+  var1="value1"
+
+  var2="value2"
+
+  echo "$var1 $var2"
+
+  EOF
+
+  chmod +x /home/sandbox/test_script.sh
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

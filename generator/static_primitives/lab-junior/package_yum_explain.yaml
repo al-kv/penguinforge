@@ -1,0 +1,25 @@
+name: package_yum_explain
+description: Создай файл /home/sandbox/output.txt, в котором объясняется, что в Debian/Ubuntu
+  вместо yum используется apt. В файле должна быть строка "yum is not used in Debian-based
+  systems; use apt instead.".
+themes:
+- package-yum
+- package_management
+- knowledge
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/output.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  if grep -q \"\
+  yum is not used in Debian-based systems; use apt instead.\" /home/sandbox/output.txt;\
+  \ then\n    echo \"Объяснение записано\"\n    exit 0\n  fi\nfi\necho \"Файл с объяснением\
+  \ отсутствует или неверен\"\nexit 1\n"
+solve_cmd: 'echo "yum is not used in Debian-based systems; use apt instead." > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,52 @@
+name: bash_hello_script
+description: Создай исполняемый скрипт {script_name}, который выводит строку "{greeting_word},
+  {name_word}!".
+themes:
+- bash-hello
+- scripting
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/{script_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{script_name} ] && [ -x /home/sandbox/{script_name}\
+  \ ]; then\n  output=$(/home/sandbox/{script_name})\n  if [ \"$output\" = \"{greeting_word},\
+  \ {name_word}!\" ]; then\n    echo \"Скрипт работает корректно\"\n    exit 0\n \
+  \ fi\nfi\necho \"Скрипт не существует, не исполняемый или выводит неверную строку\"\
+  \nexit 1\n"
+solve_cmd: 'cat > /home/sandbox/{script_name} <<''EOF''
+
+  #!/bin/bash
+
+  echo "{greeting_word}, {name_word}!"
+
+  EOF
+
+  chmod +x /home/sandbox/{script_name}
+
+  '
+params:
+  script_name:
+    type: choice
+    options:
+    - hello.sh
+    - greeting.sh
+    - welcome.sh
+  greeting_word:
+    type: choice
+    options:
+    - Hello
+    - Hi
+    - Welcome
+  name_word:
+    type: choice
+    options:
+    - World
+    - Student
+    - User
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

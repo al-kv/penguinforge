@@ -1,0 +1,27 @@
+name: view_nano_edit
+description: Создай файл testfile.txt с помощью редактора nano, содержащий строку
+  "Hello".
+themes:
+- view-nano
+- editor
+- filesystem
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/testfile.txt ]; then\n  if grep -q \"Hello\" /home/sandbox/testfile.txt;\
+  \ then\n    echo \"Файл создан с нужным содержимым\"\n    exit 0\n  fi\nfi\necho\
+  \ \"Файл не создан или содержимое неверно\"\nexit 1\n"
+solve_cmd: 'echo "Hello" > /home/sandbox/testfile.txt
+
+  # Альтернатива для реального использования: nano /home/sandbox/testfile.txt
+
+  # (в автоматическом режиме заменено на echo)
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

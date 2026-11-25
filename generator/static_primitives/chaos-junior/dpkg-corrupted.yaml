@@ -1,0 +1,36 @@
+name: dpkg-corrupted
+description: Повреждена база данных dpkg (файл status переименован)
+themes:
+- package-management
+- dpkg
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: 'cat > /home/sandbox/status.txt <<''EOF''
+
+  Package: bash
+
+  Status: install ok installed
+
+  Version: 5.1-6ubuntu1
+
+
+  Package: coreutils
+
+  Status: install ok installed
+
+  Version: 8.32-4.1ubuntu1
+
+  EOF
+
+  sudo mv /home/sandbox/status.txt /home/sandbox/status.txt.broken
+
+  '
+check_cmd: "if [ -f /home/sandbox/status.txt ] && grep -q '^Package:' /home/sandbox/status.txt;\
+  \ then\n  echo 'Файл status.txt восстановлен и содержит данные dpkg'\n  exit 0\n\
+  else\n  echo 'Файл status.txt отсутствует или пуст'\n  exit 1\nfi\n"
+fix_cmd: sudo mv /home/sandbox/status.txt.broken /home/sandbox/status.txt
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

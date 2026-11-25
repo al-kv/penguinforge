@@ -1,0 +1,16 @@
+name: apt-locked
+description: Блокировка dpkg/apt из-за оставленного lock-файла
+themes:
+- package-management
+- troubleshooting
+level: junior
+difficulty_rank: 1
+type: chaos
+break_cmd: sudo touch /var/lock/app.lock
+check_cmd: "if [ -e \"/var/lock/app.lock\" ]; then\n  echo \"Lock-файл существует\"\
+  \n  exit 1\nelse\n  echo \"Lock-файл отсутствует\"\n  exit 0\nfi\n"
+fix_cmd: sudo rm -f /var/lock/app.lock
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

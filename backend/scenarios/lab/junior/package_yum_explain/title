@@ -1,0 +1,1 @@
+Создай файл /home/sandbox/output.txt, в котором объясняется, что в Debian/Ubuntu вместо yum используется apt. В файле должна быть строка "yum is not used in Debian-based systems; use apt instead.".

@@ -1,0 +1,1 @@
+Найди пакет, содержащий "nginx*", с помощью apt-cache search и сохрани первые 100 строк результата в файл /home/sandbox/output.txt.

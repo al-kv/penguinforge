@@ -1,0 +1,24 @@
+name: wrong-repo
+description: В /etc/apt/sources.list добавлен неверный URL репозитория — найди и удали
+themes:
+- apt
+- repositories
+- package-management
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: |
+  echo "deb http://invalid.repo/ubuntu focal main" | sudo tee -a /etc/apt/sources.list
+check_cmd: |
+  if grep -q "invalid.repo" /etc/apt/sources.list; then
+    echo "Найден неверный репозиторий"
+    exit 1
+  else
+    echo "Репозиторий исправлен"
+    exit 0
+  fi
+fix_cmd: sudo sed -i '/invalid.repo/d' /etc/apt/sources.list
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,1 @@
+Создай нового пользователя с именем sandbox_user, домашним каталогом /home/sandbox_user и оболочкой /bin/bash с помощью useradd. Установи пароль через chpasswd.

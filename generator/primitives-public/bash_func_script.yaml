@@ -1,0 +1,43 @@
+name: bash_func_script
+description: Создай скрипт {script_name}, в котором определена функция `greet`, принимающая
+  один аргумент (имя) и выводящая строку "{greeting_word}, $1!". Затем вызови эту
+  функцию с аргументом "{name_value}".
+themes:
+- bash-func
+- scripting
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/{script_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{script_name} ] && [ -x /home/sandbox/{script_name}\
+  \ ]; then\n  output=$(/home/sandbox/{script_name})\n  expected=\"{greeting_word},\
+  \ {name_value}!\"\n  if [ \"$output\" = \"$expected\" ]; then\n    echo \"Функция\
+  \ работает корректно\"\n    exit 0\n  fi\nfi\necho \"Скрипт с функцией не работает\"\
+  \nexit 1\n"
+solve_cmd: "cat > /home/sandbox/{script_name} <<'EOF'\n#!/bin/bash\ngreet() {\n  echo\
+  \ \"{greeting_word}, $1!\"\n}\ngreet \"{name_value}\"\nEOF\nchmod +x /home/sandbox/{script_name}\n"
+params:
+  script_name:
+    type: choice
+    options:
+    - func_demo.sh
+    - greet_func.sh
+    - function_test.sh
+  greeting_word:
+    type: choice
+    options:
+    - Hello
+    - Hi
+    - Welcome
+  name_value:
+    type: choice
+    options:
+    - Alice
+    - Bob
+    - Sandbox
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

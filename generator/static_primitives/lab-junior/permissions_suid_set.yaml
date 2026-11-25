@@ -1,0 +1,27 @@
+name: permissions_suid_set
+description: Установи SUID-бит на файл testfile.txt (chmod u+s) и проверь, что в правах
+  доступа отображается 's' в поле владельца.
+themes:
+- permissions-suid
+- permissions
+- security
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt
+
+  echo "content" > /home/sandbox/testfile.txt
+
+  chmod 755 /home/sandbox/testfile.txt
+
+  '
+check_cmd: "if [ \"$(stat -c %A /home/sandbox/testfile.txt)\" = \"-rwsr-xr-x\" ];\
+  \ then\n  echo \"SUID-бит установлен\"\n  exit 0\nelse\n  echo \"SUID-бит не установлен\"\
+  \n  exit 1\nfi\n"
+solve_cmd: 'chmod u+s /home/sandbox/testfile.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

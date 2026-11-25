@@ -1,0 +1,1 @@
+Сетевой интерфейс eth0 исключён из автозапуска — в /etc/network/interfaces нет блока auto eth0. Восстанови настройку: auto eth0 + iface eth0 inet dhcp

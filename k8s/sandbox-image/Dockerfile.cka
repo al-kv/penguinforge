@@ -1,0 +1,39 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl sudo iptables iproute2 ethtool socat ebtables conntrack bridge-utils \
+    ca-certificates bash coreutils vim git openssh-client build-essential isc-dhcp-client \
+    man-db manpages manpages-dev netcat-openbsd dnsutils iputils-ping lsof tree htop \
+    nmap tcpdump net-tools less nano \
+    zip unzip gzip bzip2 xz-utils p7zip-full rsync wget \
+    strace ltrace gdb \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
+
+# Копируем k3s
+COPY k3s /usr/local/bin/k3s
+RUN chmod 755 /usr/local/bin/k3s && ln -s /usr/local/bin/k3s /usr/local/bin/kubectl
+
+# Копируем start-k3s.sh
+COPY start-k3s.sh /usr/local/bin/start-k3s.sh
+RUN chmod +x /usr/local/bin/start-k3s.sh
+
+# Создаём пользователя sandbox
+RUN useradd -m -u 1000 sandbox && \
+    echo "sandbox ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers && \
+    echo 'alias ll="ls -alF"' >> /home/sandbox/.bashrc && \
+    echo 'export PS1="\[\e[01;32m\]admin\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ "' >> /home/sandbox/.bashrc
+
+ENV PATH="/usr/local/bin:$PATH"
+ENV KUBECONFIG=/home/sandbox/.kube/config
+
+# Запуск от root для k3s
+USER root
+CMD ["/usr/local/bin/start-k3s.sh"]
+
+# Предзагруженный образ
+COPY nginx-alpine.tar /tmp/nginx-alpine.tar
+
+# pause-образ для внутреннего k3s (нет интернета)
+COPY pause.tar /tmp/pause.tar

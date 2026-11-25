@@ -1,0 +1,5 @@
+difficulty_rank: 1
+privileged: true
+required_capabilities: []
+requires_systemd: false
+sandbox_type: null

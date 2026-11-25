@@ -1,0 +1,24 @@
+name: disks_lsblk_info
+description: Выведи список блочных устройств с помощью lsblk и сохрани результат в
+  файл /home/sandbox/output.txt.
+themes:
+- disks-lsblk
+- system
+- hardware
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/output.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  if grep -q \"\
+  NAME\" /home/sandbox/output.txt; then\n    echo \"Информация lsblk\
+  \ сохранена\"\n    exit 0\n  fi\nfi\necho \"Файл lsblk отсутствует или некорректен\"\
+  \nexit 1\n"
+solve_cmd: 'lsblk > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,21 @@
+name: users_groupadd_create
+description: Создай новую группу с именем mygroup с помощью groupadd.
+themes:
+- users-groupadd
+- user_management
+- groups
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'sudo groupdel mygroup 2>/dev/null || true
+
+  '
+check_cmd: "if getent group mygroup > /dev/null; then\n  echo \"Группа создана\"\n\
+  \  exit 0\nelse\n  echo \"Группа не создана\"\n  exit 1\nfi\n"
+solve_cmd: 'sudo groupadd mygroup
+
+  '
+required_capabilities: []
+privileged: true
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,16 @@
+#!/bin/bash
+# ============================================
+# Проверка сценария: {{ description }}
+# Параметры: {% for k, v in params.items() %}{{ k }}={{ v }}{% if not loop.last %}, {% endif %}{% endfor %}
+# ============================================
+
+echo "🔍 Проверка: {{ description }}"
+{{ check_cmd }}
+RC=$?
+
+if [ $RC -eq 0 ]; then
+  echo "✅ Проверка пройдена успешно"
+else
+  echo "❌ Проверка не пройдена"
+fi
+exit $RC

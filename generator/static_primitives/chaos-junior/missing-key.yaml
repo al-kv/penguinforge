@@ -1,0 +1,24 @@
+name: missing-key
+description: Удалён публичный SSH-ключ из authorized_keys
+themes:
+- ssh
+- security
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: 'sudo mkdir -p $(dirname /home/sandbox/.ssh/authorized_keys)
+
+  sudo touch /home/sandbox/.ssh/authorized_keys
+
+  sudo sed -i ''/ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ/d'' /home/sandbox/.ssh/authorized_keys
+
+  '
+check_cmd: "if grep -q \"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ\" /home/sandbox/.ssh/authorized_keys;\
+  \ then\n  echo \"Ключ найден в /home/sandbox/.ssh/authorized_keys\"\n  exit 0\n\
+  else\n  echo \"Ключ отсутствует в /home/sandbox/.ssh/authorized_keys\"\n  exit 1\n\
+  fi\n"
+fix_cmd: sudo sh -c 'echo "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ" >> /home/sandbox/.ssh/authorized_keys'
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

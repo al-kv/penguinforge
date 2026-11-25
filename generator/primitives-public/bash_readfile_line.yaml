@@ -1,0 +1,64 @@
+name: bash_readfile_line
+description: Создай скрипт {script_name}, который читает файл {source_file} построчно
+  и выводит каждую строку с префиксом {prefix}.
+themes:
+- bash-readfile
+- scripting
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/{script_name} /home/sandbox/{source_file}
+
+  printf "{line1}\n{line2}\n{line3}\n" > /home/sandbox/{source_file}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{script_name} ] && [ -x /home/sandbox/{script_name}\
+  \ ]; then\n  expected=$(printf \"%s\\n\" \"{prefix}{line1}\" \"{prefix}{line2}\"\
+  \ \"{prefix}{line3}\")\n  output=$(/home/sandbox/{script_name})\n  if [ \"$output\"\
+  \ = \"$expected\" ]; then\n    echo \"Скрипт корректно читает файл\"\n    exit 0\n\
+  \  fi\nfi\necho \"Скрипт чтения файла не работает\"\nexit 1\n"
+solve_cmd: "cat > /home/sandbox/{script_name} <<'EOF'\n#!/bin/bash\nwhile IFS= read\
+  \ -r line; do\n  echo \"{prefix}$line\"\ndone < \"{source_file}\"\nEOF\nchmod +x\
+  \ /home/sandbox/{script_name}\n"
+params:
+  script_name:
+    type: choice
+    options:
+    - read_file.sh
+    - cat_lines.sh
+    - process_file.sh
+  source_file:
+    type: choice
+    options:
+    - /home/sandbox/input.txt
+    - /home/sandbox/data.txt
+    - /home/sandbox/list.txt
+  prefix:
+    type: choice
+    options:
+    - 'Line: '
+    - '> '
+    - 'Item: '
+  line1:
+    type: choice
+    options:
+    - first
+    - alpha
+    - one
+  line2:
+    type: choice
+    options:
+    - second
+    - beta
+    - two
+  line3:
+    type: choice
+    options:
+    - third
+    - gamma
+    - three
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

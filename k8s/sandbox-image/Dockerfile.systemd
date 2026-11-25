@@ -1,0 +1,33 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Установка systemd и базовых утилит
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    systemd systemd-sysv dbus dbus-user-session \
+    curl sudo iproute2 iptables ethtool socat ebtables conntrack bridge-utils \
+    ca-certificates bash coreutils vim git openssh-client \
+    man-db manpages \
+    netcat-openbsd dnsutils iputils-ping lsof tree \
+    net-tools less nano \
+    zip unzip gzip bzip2 xz-utils rsync wget \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
+
+# Дополнительные пакеты для сценариев
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential nginx apache2 ansible docker.io isc-dhcp-client \
+    postgresql-client redis-tools passwd mtr \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
+
+# Создаём пользователя sandbox
+RUN useradd -m -u 1000 sandbox && \
+    echo "sandbox ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers && \
+    echo 'alias ll="ls -alF"' >> /home/sandbox/.bashrc && \
+    echo 'export PS1="\[\e[01;32m\]admin\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ "' >> /home/sandbox/.bashrc
+
+# Подготовка volume для systemd
+VOLUME ["/sys/fs/cgroup", "/run", "/tmp"]
+
+# Запуск от root (systemd требует root)
+USER root
+CMD ["/usr/bin/systemd"]

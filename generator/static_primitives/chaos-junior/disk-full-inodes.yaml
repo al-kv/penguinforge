@@ -1,0 +1,22 @@
+name: disk-full-inodes
+description: Исчерпаны inodes из-за множества мелких файлов
+themes:
+- disk
+- inodes
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: 'sudo mkdir -p /home/sandbox/target
+
+  sudo bash -c "seq 1 10000 | xargs -I{} touch /home/sandbox/target/file{}"
+
+  '
+check_cmd: "if [ ! -d /home/sandbox/target ] || [ -z \"$(sudo ls -A /home/sandbox/target)\"\
+  \ ]; then\n  echo \"Директория /home/sandbox/target пуста или отсутствует\"\n  exit\
+  \ 0\nelse\n  echo \"В директории /home/sandbox/target остались файлы\"\n  exit 1\n\
+  fi\n"
+fix_cmd: sudo rm -rf /home/sandbox/target
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

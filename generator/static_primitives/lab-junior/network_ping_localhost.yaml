@@ -1,0 +1,23 @@
+name: network_ping_localhost
+description: Выполни ping для localhost (4 пакета) и сохрани вывод в файл /home/sandbox/output.txt.
+themes:
+- network-ping
+- network
+- basic_commands
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/output.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  if grep -q \"\
+  PING\" /home/sandbox/output.txt && grep -q \"statistics\" /home/sandbox/output.txt;\
+  \ then\n    echo \"Ping выполнен и вывод сохранён\"\n    exit 0\n  fi\nfi\necho\
+  \ \"Файл ping отсутствует или некорректен\"\nexit 1\n"
+solve_cmd: 'ping -c 4 localhost > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

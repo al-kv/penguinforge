@@ -1,0 +1,55 @@
+name: bash_if_file_check
+description: Создай скрипт {script_name}, который проверяет существование файла {target_file}
+  и выводит "{exists_msg}", если файл существует, иначе "{not_exists_msg}".
+themes:
+- bash-if
+- scripting
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: "rm -f /home/sandbox/{script_name} /home/sandbox/{target_file}\nif [ \"\
+  {create_target}\" = \"yes\" ]; then\n  touch /home/sandbox/{target_file}\nfi\n"
+check_cmd: "if [ -f /home/sandbox/{script_name} ] && [ -x /home/sandbox/{script_name}\
+  \ ]; then\n  output=$(/home/sandbox/{script_name})\n  if [ \"{create_target}\" =\
+  \ \"yes\" ]; then\n    expected=\"{exists_msg}\"\n  else\n    expected=\"{not_exists_msg}\"\
+  \n  fi\n  if [ \"$output\" = \"$expected\" ]; then\n    echo \"Скрипт корректно\
+  \ проверяет файл\"\n    exit 0\n  fi\nfi\necho \"Скрипт не прошёл проверку\"\nexit\
+  \ 1\n"
+solve_cmd: "cat > /home/sandbox/{script_name} <<'EOF'\n#!/bin/bash\nif [ -f \"{target_file}\"\
+  \ ]; then\n  echo \"{exists_msg}\"\nelse\n  echo \"{not_exists_msg}\"\nfi\nEOF\n\
+  chmod +x /home/sandbox/{script_name}\n"
+params:
+  script_name:
+    type: choice
+    options:
+    - check_file.sh
+    - if_test.sh
+    - file_exists.sh
+  target_file:
+    type: choice
+    options:
+    - /home/sandbox/test.txt
+    - /home/sandbox/data.log
+    - /home/sandbox/config.ini
+  exists_msg:
+    type: choice
+    options:
+    - File exists
+    - Found
+    - 'Yes'
+  not_exists_msg:
+    type: choice
+    options:
+    - File not found
+    - Missing
+    - 'No'
+  create_target:
+    type: choice
+    options:
+    - 'yes'
+    - 'no'
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

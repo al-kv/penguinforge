@@ -1,0 +1,24 @@
+name: bash_if_file_check
+description: Создай скрипт test_script.sh, который проверяет существование файла target.txt
+  и выводит "exists", если файл существует, иначе "not exists".
+themes:
+- bash-if
+- scripting
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: "rm -f /home/sandbox/test_script.sh /home/sandbox/target.txt\nif [ \"/home/sandbox/create\"\
+  \ = \"yes\" ]; then\n  touch /home/sandbox/target.txt\nfi\n"
+check_cmd: "if [ -f /home/sandbox/test_script.sh ] && [ -x /home/sandbox/test_script.sh\
+  \ ]; then\n  output=$(/home/sandbox/test_script.sh)\n  if [ \"/home/sandbox/create\"\
+  \ = \"yes\" ]; then\n    expected=\"exists\"\n  else\n    expected=\"not exists\"\
+  \n  fi\n  if [ \"$output\" = \"$expected\" ]; then\n    echo \"Скрипт корректно\
+  \ проверяет файл\"\n    exit 0\n  fi\nfi\necho \"Скрипт не прошёл проверку\"\nexit\
+  \ 1\n"
+solve_cmd: "cat > /home/sandbox/test_script.sh <<'EOF'\n#!/bin/bash\nif [ -f \"target.txt\"\
+  \ ]; then\n  echo \"exists\"\nelse\n  echo \"not exists\"\nfi\nEOF\nchmod +x /home/sandbox/test_script.sh\n"
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

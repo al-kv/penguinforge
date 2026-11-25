@@ -1,0 +1,1 @@
+Добавь в crontab задание, которое каждую минуту записывает строку "Hello from cron" в файл /home/sandbox/cron.log. Убедись, что задание появилось в crontab -l.

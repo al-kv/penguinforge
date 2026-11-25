@@ -1,0 +1,25 @@
+name: users_passwd_change
+description: Измени пароль пользователя sandbox на "newpassword" с помощью команды
+  chpasswd (используй echo и sudo). Запиши подтверждение успеха в файл /home/sandbox/result.txt.
+themes:
+- users-passwd
+- user_management
+- security
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'echo "sandbox:oldpassword" | sudo chpasswd
+
+  rm -f /home/sandbox/result.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/result.txt ] && grep -q \"changed\"\
+  \ /home/sandbox/result.txt; then\n  echo \"Пароль изменён\"\n  exit\
+  \ 0\nelse\n  echo \"Пароль не изменён\"\n  exit 1\nfi\n"
+solve_cmd: 'echo "sandbox:newpassword" | sudo chpasswd && echo "changed" > /home/sandbox/result.txt
+
+  '
+required_capabilities: []
+privileged: true
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: sandbox-cleanup
+  namespace: linux-mastery
+spec:
+  schedule: "*/10 * * * *" 
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 300
+      backoffLimit: 1
+      template:
+        spec:
+          serviceAccountName: sandbox-controller-sa
+          restartPolicy: OnFailure
+          containers:
+          - name: cleanup
+            image: linux-mastery-app:latest
+            imagePullPolicy: IfNotPresent
+            command: ["python3", "/app/cleanup.py"]
+            env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets-v2
+                  key: DATABASE_URL
+            resources:
+              requests:
+                cpu: 50m
+                memory: 64Mi
+              limits:
+                cpu: 200m
+                memory: 128Mi

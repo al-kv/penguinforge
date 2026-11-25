@@ -1,0 +1,11 @@
+#!/bin/bash
+{% for step in steps %}
+echo "Проверка {{ loop.index }}: {{ step.description }}"
+{{ step.check_cmd }}
+if [ $? -ne 0 ]; then
+    echo "❌ Проверка не пройдена"
+    exit 1
+fi
+echo "✅"
+{% endfor %}
+echo "Все проверки пройдены"

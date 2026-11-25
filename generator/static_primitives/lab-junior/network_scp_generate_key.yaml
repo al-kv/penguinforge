@@ -1,0 +1,26 @@
+name: network_scp_generate_key
+description: Сгенерируй SSH-ключ (тип ed25519) без пароля и сохрани приватный ключ
+  в /home/sandbox/private_key и публичный в /home/sandbox/public_key.
+themes:
+- network-scp
+- network
+- ssh
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/private_key /home/sandbox/public_key
+
+  '
+check_cmd: "if [ -f /home/sandbox/private_key ] && [ -f /home/sandbox/public_key\
+  \ ]; then\n  if ssh-keygen -y -f /home/sandbox/private_key > /tmp/pub_check\
+  \ && cmp -s /tmp/pub_check /home/sandbox/public_key; then\n    echo\
+  \ \"SSH-ключи сгенерированы корректно\"\n    rm -f /tmp/pub_check\n    exit 0\n\
+  \  fi\nfi\necho \"SSH-ключи не найдены или не совпадают\"\nexit 1\n"
+solve_cmd: 'ssh-keygen -t ed25519 -N "" -f /home/sandbox/private_key
+  >/dev/null 2>&1 && cp /home/sandbox/private_key.pub /home/sandbox/public_key
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,27 @@
+name: users_useradd_create
+description: Создай нового пользователя с именем sandbox_user, домашним каталогом
+  /home/sandbox_user и оболочкой /bin/bash с помощью useradd. Установи пароль через
+  chpasswd.
+themes:
+- users-useradd
+- user_management
+- account
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'sudo userdel -r sandbox_user 2>/dev/null || true
+
+  '
+check_cmd: "if id sandbox_user > /dev/null 2>&1; then\n  if [ \"$(getent passwd sandbox_user\
+  \ | cut -d: -f6)\" = \"/home/sandbox_user\" ]; then\n    echo \"Пользователь\
+  \ создан\"\n    exit 0\n  fi\nfi\necho \"Пользователь не создан или домашний каталог\
+  \ неверен\"\nexit 1\n"
+solve_cmd: 'sudo useradd -m -d /home/sandbox_user -s /bin/bash sandbox_user
+
+  echo "sandbox_user:password" | sudo chpasswd
+
+  '
+required_capabilities: []
+privileged: true
+requires_systemd: false
+sandbox_type: null

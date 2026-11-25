@@ -1,0 +1,27 @@
+name: tmp-full
+description: Каталог /tmp заполнен множеством временных файлов
+themes:
+- disk
+- cleanup
+- tmp
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: |
+  sudo mkdir -p /tmp/target
+  sudo bash -c "seq 1 1000 | xargs -I{} touch /tmp/target/file{}"
+check_cmd: |
+  if [ -d /tmp/target ] && [ -z "$(sudo ls -A /tmp/target)" ]; then
+    echo "Каталог /tmp/target пуст"
+    exit 0
+  else
+    echo "Каталог /tmp/target не пуст или отсутствует"
+    exit 1
+  fi
+fix_cmd: |
+  sudo find /tmp/target -mindepth 1 -delete
+params: {}
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

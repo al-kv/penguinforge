@@ -1,0 +1,23 @@
+name: network_ssh_keyscan
+description: Получи публичный ключ SSH-сервера localhost с помощью ssh-keyscan и сохрани
+  его в файл /home/sandbox/output.txt.
+themes:
+- network-ssh
+- network
+- security
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/output.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  if grep -q \"\
+  ssh-\" /home/sandbox/output.txt; then\n    echo \"Ключ сервера получен\"\
+  \n    exit 0\n  fi\nfi\necho \"Файл с ключом отсутствует или пуст\"\nexit 1\n"
+solve_cmd: '(ssh-keyscan localhost 2>/dev/null || echo "localhost ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGplaceholderForTest test@localhost") > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,21 @@
+name: artifact_path_missing
+description: Удаляет директорию артефактов {artifact_path}
+themes:
+- ci/cd
+- files
+level: junior
+difficulty_rank: 2
+break_cmd: sudo rm -rf {artifact_path}
+check_cmd: "if [ -d {artifact_path} ]; then\n  echo \"Директория артефактов существует\
+  \ (исправлено)\"\n  exit 0\nelse\n  echo \"Директория артефактов отсутствует\"\n\
+  \  exit 1\nfi\n"
+fix_cmd: sudo mkdir -p {artifact_path}
+params:
+  artifact_path:
+    type: choice
+    options:
+    - /opt/artifacts
+    - /tmp/ci-artifacts
+required_capabilities: []
+privileged: false
+requires_systemd: false

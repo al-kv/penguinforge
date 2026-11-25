@@ -1,0 +1,41 @@
+# Warm pool — пред-поднятые пода с базовым sandbox-образом.
+# Deployment автоматически восполняет пул, когда под забирают.
+#
+# ВАЖНО: namespace sandboxes (не linux-mastery), потому что:
+#   - там живёт SA sandbox-sa
+#   - там квота для sandbox-подов
+#   - backend ищет пул через sc_list_pods("sandboxes", ...)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sandbox-warm-pool
+  namespace: sandboxes
+spec:
+  replicas: 1
+  minReadySeconds: 5
+  selector:
+    matchLabels:
+      app: sandbox-pool
+  template:
+    metadata:
+      labels:
+        app: sandbox-pool
+        status: free
+    spec:
+      serviceAccountName: sandbox-sa
+      automountServiceAccountToken: false
+      containers:
+      - name: sandbox
+        image: linux-mastery-sandbox:stable
+        imagePullPolicy: Never
+        command: ["bash", "-c", "while true; do sleep 3600; done"]
+        resources:
+          limits:
+            cpu: 800m
+            memory: 1024Mi
+          requests:
+            cpu: 200m
+            memory: 256Mi
+        securityContext:
+          runAsUser: 0
+          allowPrivilegeEscalation: false

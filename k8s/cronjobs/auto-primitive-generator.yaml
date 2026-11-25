@@ -1,0 +1,69 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: auto-primitive-generator
+  namespace: linux-mastery
+spec:
+  schedule: "0 4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 600
+      backoffLimit: 1
+      template:
+        spec:
+          containers:
+          - name: generator
+            image: linux-mastery-app:latest
+            imagePullPolicy: IfNotPresent
+            command: ["python3", "/app/auto_primitive_generator.py"]
+            env:
+            - name: INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets-v2
+                  key: INTERNAL_TOKEN
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets-v2
+                  key: DATABASE_URL
+            - name: GIGACHAT_AUTHORIZATION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gigachat-secrets
+                  key: GIGACHAT_AUTHORIZATION_KEY
+            - name: GIGACHAT_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: gigachat-secrets
+                  key: GIGACHAT_CLIENT_ID
+            volumeMounts:
+            - name: generated-primitives
+              mountPath: /app/generated_primitives
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                cpu: 200m
+                memory: 256Mi
+          restartPolicy: OnFailure
+          volumes:
+          - name: generated-primitives
+            persistentVolumeClaim:
+              claimName: generated-primitives-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: generated-primitives-pvc
+  namespace: linux-mastery
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

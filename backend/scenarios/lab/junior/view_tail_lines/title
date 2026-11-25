@@ -1,0 +1,1 @@
+Создай файл source.txt с 10 строками (line1..line10) и выведи последние 3 строк с помощью tail, сохранив их в /home/sandbox/output.txt.

@@ -1,0 +1,2 @@
+service-node-port-range: 80-32767
+disable: traefik

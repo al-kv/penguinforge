@@ -1,0 +1,11 @@
+# Чувствительные данные и хлам
+.env
+*.log
+*.db
+.git
+.github
+backend/venv
+backend/__pycache__
+frontend/node_modules
+old-docker-stuff
+certbot

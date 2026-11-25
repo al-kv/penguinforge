@@ -1,0 +1,59 @@
+name: bash_case_script
+description: 'Создай скрипт {script_name}, который принимает один аргумент и с помощью
+  case выводит: для ''start'' — {start_msg}, для ''stop'' — {stop_msg}, для ''restart''
+  — {restart_msg}, иначе — {default_msg}.'
+themes:
+- bash-case
+- scripting
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/{script_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{script_name} ] && [ -x /home/sandbox/{script_name}\
+  \ ]; then\n  test_start=$(/home/sandbox/{script_name} start)\n  test_stop=$(/home/sandbox/{script_name}\
+  \ stop)\n  test_restart=$(/home/sandbox/{script_name} restart)\n  test_other=$(/home/sandbox/{script_name}\
+  \ foo)\n  if [ \"$test_start\" = \"{start_msg}\" ] && [ \"$test_stop\" = \"{stop_msg}\"\
+  \ ] && [ \"$test_restart\" = \"{restart_msg}\" ] && [ \"$test_other\" = \"{default_msg}\"\
+  \ ]; then\n    echo \"Скрипт с case работает правильно\"\n    exit 0\n  fi\nfi\n\
+  echo \"Скрипт с case не прошёл проверку\"\nexit 1\n"
+solve_cmd: "cat > /home/sandbox/{script_name} <<'EOF'\n#!/bin/bash\ncase \"$1\" in\n\
+  \  start)\n    echo \"{start_msg}\"\n    ;;\n  stop)\n    echo \"{stop_msg}\"\n\
+  \    ;;\n  restart)\n    echo \"{restart_msg}\"\n    ;;\n  *)\n    echo \"{default_msg}\"\
+  \n    ;;\nesac\nEOF\nchmod +x /home/sandbox/{script_name}\n"
+params:
+  script_name:
+    type: choice
+    options:
+    - service_control.sh
+    - case_demo.sh
+    - action.sh
+  start_msg:
+    type: choice
+    options:
+    - Starting...
+    - Service started
+    - Begin
+  stop_msg:
+    type: choice
+    options:
+    - Stopping...
+    - Service stopped
+    - End
+  restart_msg:
+    type: choice
+    options:
+    - Restarting...
+    - Service restarted
+    - Reload
+  default_msg:
+    type: choice
+    options:
+    - Unknown command
+    - Invalid option
+    - 'Usage: start|stop|restart'
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

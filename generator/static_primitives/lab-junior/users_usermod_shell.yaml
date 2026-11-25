@@ -1,0 +1,22 @@
+name: users_usermod_shell
+description: Измени оболочку пользователя sandbox на /bin/bash с помощью usermod.
+themes:
+- users-usermod
+- user_management
+- account
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'sudo usermod -s /bin/bash sandbox
+
+  '
+check_cmd: "if [ \"$(getent passwd sandbox | cut -d: -f7)\" = \"/bin/bash\" ]; then\n\
+  \  echo \"Оболочка изменена\"\n  exit 0\nelse\n  echo \"Оболочка не изменена\"\n\
+  \  exit 1\nfi\n"
+solve_cmd: 'sudo usermod -s /bin/bash sandbox
+
+  '
+required_capabilities: []
+privileged: true
+requires_systemd: false
+sandbox_type: null

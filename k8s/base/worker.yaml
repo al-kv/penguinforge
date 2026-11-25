@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: linux-mastery
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # не RollingUpdate — worker'у нельзя два экземпляра на одном job
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      serviceAccountName: app-sa
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      containers:
+      - name: worker
+        image: linux-mastery-app:latest
+        imagePullPolicy: IfNotPresent
+        command: ["python", "worker.py"]
+        workingDir: /app
+        env:
+        - name: INTERNAL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: INTERNAL_TOKEN
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: DATABASE_URL
+        - name: JWT_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: JWT_SECRET_KEY
+        - name: SANDBOX_QUEUE_REDIS_HOST
+          value: redis
+        - name: SANDBOX_QUEUE_REDIS_PORT
+          value: "6379"
+        - name: SANDBOX_QUEUE_REDIS_DB
+          value: "3"
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
+          seccompProfile:
+            type: RuntimeDefault

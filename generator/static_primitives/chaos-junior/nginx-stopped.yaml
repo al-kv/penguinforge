@@ -1,0 +1,24 @@
+name: nginx-stopped
+description: Служба nginx остановлена
+themes:
+  - nginx
+  - web
+  - services
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: sudo service nginx stop
+check_cmd: |
+  if service nginx status >/dev/null 2>&1; then
+    echo "nginx работает"
+    exit 0
+  else
+    echo "nginx остановлен"
+    exit 1
+  fi
+fix_cmd: sudo service nginx start
+params: {}
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,30 @@
+name: permissions_acl_set
+description: Установи расширенные права доступа на файл testfile.txt с помощью chmod
+  (например, rw для владельца и r для группы). Затем сохрани вывод stat в /home/sandbox/output.txt.
+themes:
+- permissions-acl
+- permissions
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt /home/sandbox/output.txt
+
+  echo "test content" > /home/sandbox/testfile.txt
+
+  chmod 600 /home/sandbox/testfile.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  if grep -q \"\
+  Access: (0640/-rw-r-----)\" /home/sandbox/output.txt; then\n    echo\
+  \ \"Права изменены корректно\"\n    exit 0\n  fi\nfi\necho \"Права не изменены или\
+  \ вывод не сохранён\"\nexit 1\n"
+solve_cmd: 'chmod 640 /home/sandbox/testfile.txt
+
+  stat /home/sandbox/testfile.txt > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

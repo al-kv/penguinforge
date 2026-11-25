@@ -1,0 +1,1 @@
+Создай сжатый tar.gz-архив каталога mydir. Архив должен называться archive.tar.gz.tar.gz и содержать файл mydir/testfile.txt.

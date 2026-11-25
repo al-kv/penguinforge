@@ -1,0 +1,30 @@
+name: disks_du_calculate
+description: Вычисли размер каталога mydir с помощью du и сохрани вывод в файл /home/sandbox/output.txt.
+themes:
+- disks-du
+- system
+- filesystem
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -rf /home/sandbox/mydir /home/sandbox/output.txt
+
+  mkdir -p /home/sandbox/mydir
+
+  head -c 1024 /dev/zero > /home/sandbox/mydir/file1.txt
+
+  head -c 2048 /dev/zero > /home/sandbox/mydir/file2.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  if grep -q \"\
+  /home/sandbox/mydir\" /home/sandbox/output.txt && grep -Eq \"[0-9]+[KM]?\"\
+  \ /home/sandbox/output.txt; then\n    echo \"Отчёт du создан и содержит\
+  \ размер каталога\"\n    exit 0\n  fi\nfi\necho \"Файл отчёта du отсутствует или\
+  \ некорректен\"\nexit 1\n"
+solve_cmd: 'du -sh /home/sandbox/mydir > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,39 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    docker.io \
+    curl sudo ca-certificates bash coreutils vim git tmux \
+    man-db manpages \
+    netcat-openbsd dnsutils iputils-ping lsof tree \
+    net-tools less nano \
+    zip unzip gzip bzip2 xz-utils rsync wget \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
+
+# Копируем start-docker.sh
+COPY start-docker.sh /usr/local/bin/start-docker.sh
+RUN chmod +x /usr/local/bin/start-docker.sh
+# Wrapper для docker: заменяет /usr/bin/docker, добавляет --pull=false к build (offline-sandbox).
+# Оригинал переименовываем в docker.real.
+RUN mv /usr/bin/docker /usr/bin/docker.real
+COPY docker-wrapper.sh /usr/bin/docker
+RUN chmod +x /usr/bin/docker
+COPY docker-compose-v2 /usr/local/lib/docker/cli-plugins/docker-compose
+RUN chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+# Pre-baked docker images для offline-работы sandbox.
+# Студент не может сделать `docker pull` (NetworkPolicy блокирует egress),
+# поэтому все нужные образы уже лежат внутри.
+COPY preloaded-images/ /opt/docker-images/
+
+# Создаём пользователя sandbox
+RUN useradd -m -u 1000 sandbox && \
+    echo "sandbox ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers && \
+    echo 'alias ll="ls -alF"' >> /home/sandbox/.bashrc && \
+    echo 'export PS1="\[\e[01;32m\]admin\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ "' >> /home/sandbox/.bashrc
+
+USER sandbox
+WORKDIR /home/sandbox
+
+# Запуск docker daemon и sleep
+CMD ["bash", "-c", "sudo start-docker.sh && while true; do sleep 3600; done"]

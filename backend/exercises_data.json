@@ -1,0 +1,7535 @@
+[
+  {
+    "command_name": "7z",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда архивирует файлы с помощью 7-Zip?",
+    "options": [
+      {
+        "text": "bzcat",
+        "correct": false
+      },
+      {
+        "text": "bunzip2",
+        "correct": false
+      },
+      {
+        "text": "bzip2",
+        "correct": false
+      },
+      {
+        "text": "7z",
+        "correct": true
+      }
+    ],
+    "explanation": "Архивирует файлы с помощью 7-Zip.",
+    "hints": [
+      "Посмотри описание команды 7z",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: 7z"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/7z"
+  },
+  {
+    "command_name": "bunzip2",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда распаковывает файлы bzip2?",
+    "options": [
+      {
+        "text": "bzip2",
+        "correct": false
+      },
+      {
+        "text": "bzcat",
+        "correct": false
+      },
+      {
+        "text": "bunzip2",
+        "correct": true
+      },
+      {
+        "text": "7z",
+        "correct": false
+      }
+    ],
+    "explanation": "Распаковывает файлы bzip2.",
+    "hints": [
+      "Посмотри описание команды bunzip2",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: bunzip2"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/bunzip2"
+  },
+  {
+    "command_name": "bzcat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит содержимое сжатого файла bzip2 без распаковки?",
+    "options": [
+      {
+        "text": "7z",
+        "correct": false
+      },
+      {
+        "text": "bzip2",
+        "correct": false
+      },
+      {
+        "text": "bunzip2",
+        "correct": false
+      },
+      {
+        "text": "bzcat",
+        "correct": true
+      }
+    ],
+    "explanation": "Выводит содержимое сжатого файла bzip2 без распаковки.",
+    "hints": [
+      "Посмотри описание команды bzcat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: bzcat"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/bzcat"
+  },
+  {
+    "command_name": "bzip2",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сжимает файлы с помощью bzip2?",
+    "options": [
+      {
+        "text": "7z",
+        "correct": false
+      },
+      {
+        "text": "bunzip2",
+        "correct": false
+      },
+      {
+        "text": "bzip2",
+        "correct": true
+      },
+      {
+        "text": "bzcat",
+        "correct": false
+      }
+    ],
+    "explanation": "Сжимает файлы с помощью bzip2.",
+    "hints": [
+      "Посмотри описание команды bzip2",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: bzip2"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/bzip2"
+  },
+  {
+    "command_name": "gunzip",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда распаковывает файлы gzip?",
+    "options": [
+      {
+        "text": "7z",
+        "correct": false
+      },
+      {
+        "text": "bunzip2",
+        "correct": false
+      },
+      {
+        "text": "bzcat",
+        "correct": false
+      },
+      {
+        "text": "gunzip",
+        "correct": true
+      }
+    ],
+    "explanation": "Распаковывает файлы gzip.",
+    "hints": [
+      "Посмотри описание команды gunzip",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: gunzip"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/gunzip"
+  },
+  {
+    "command_name": "gzip",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сжимает файлы с помощью gzip?",
+    "options": [
+      {
+        "text": "7z",
+        "correct": false
+      },
+      {
+        "text": "bzcat",
+        "correct": false
+      },
+      {
+        "text": "bunzip2",
+        "correct": false
+      },
+      {
+        "text": "gzip",
+        "correct": true
+      }
+    ],
+    "explanation": "Сжимает файлы с помощью gzip.",
+    "hints": [
+      "Посмотри описание команды gzip",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: gzip"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/gzip"
+  },
+  {
+    "command_name": "unxz",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда распаковывает файлы xz?",
+    "options": [
+      {
+        "text": "bunzip2",
+        "correct": false
+      },
+      {
+        "text": "7z",
+        "correct": false
+      },
+      {
+        "text": "unxz",
+        "correct": true
+      },
+      {
+        "text": "bzcat",
+        "correct": false
+      }
+    ],
+    "explanation": "Распаковывает файлы xz.",
+    "hints": [
+      "Посмотри описание команды unxz",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: unxz"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/unxz"
+  },
+  {
+    "command_name": "xz",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сжимает файлы с помощью xz?",
+    "options": [
+      {
+        "text": "7z",
+        "correct": false
+      },
+      {
+        "text": "bzcat",
+        "correct": false
+      },
+      {
+        "text": "xz",
+        "correct": true
+      },
+      {
+        "text": "bunzip2",
+        "correct": false
+      }
+    ],
+    "explanation": "Сжимает файлы с помощью xz.",
+    "hints": [
+      "Посмотри описание команды xz",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: xz"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/xz"
+  },
+  {
+    "command_name": "xzcat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит содержимое сжатого файла xz без распаковки?",
+    "options": [
+      {
+        "text": "xzcat",
+        "correct": true
+      },
+      {
+        "text": "bunzip2",
+        "correct": false
+      },
+      {
+        "text": "7z",
+        "correct": false
+      },
+      {
+        "text": "bzcat",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит содержимое сжатого файла xz без распаковки.",
+    "hints": [
+      "Посмотри описание команды xzcat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: xzcat"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/xzcat"
+  },
+  {
+    "command_name": "zcat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит содержимое сжатого файла gzip без распаковки?",
+    "options": [
+      {
+        "text": "bunzip2",
+        "correct": false
+      },
+      {
+        "text": "bzcat",
+        "correct": false
+      },
+      {
+        "text": "zcat",
+        "correct": true
+      },
+      {
+        "text": "7z",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит содержимое сжатого файла gzip без распаковки.",
+    "hints": [
+      "Посмотри описание команды zcat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: zcat"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/zcat"
+  },
+  {
+    "command_name": "zstd",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сжимает файлы с помощью Zstandard?",
+    "options": [
+      {
+        "text": "bunzip2",
+        "correct": false
+      },
+      {
+        "text": "7z",
+        "correct": false
+      },
+      {
+        "text": "bzcat",
+        "correct": false
+      },
+      {
+        "text": "zstd",
+        "correct": true
+      }
+    ],
+    "explanation": "Сжимает файлы с помощью Zstandard.",
+    "hints": [
+      "Посмотри описание команды zstd",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: zstd"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/zstd"
+  },
+  {
+    "command_name": "ftp",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда передаёт файлы по протоколу FTP?",
+    "options": [
+      {
+        "text": "rsync",
+        "correct": false
+      },
+      {
+        "text": "rclone",
+        "correct": false
+      },
+      {
+        "text": "lftp",
+        "correct": false
+      },
+      {
+        "text": "ftp",
+        "correct": true
+      }
+    ],
+    "explanation": "Передаёт файлы по протоколу FTP.",
+    "hints": [
+      "Посмотри описание команды ftp",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ftp"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/ftp"
+  },
+  {
+    "command_name": "lftp",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда обеспечивает расширенную передачу файлов (FTP/HTTP/FISH/SFTP)?",
+    "options": [
+      {
+        "text": "rsync",
+        "correct": false
+      },
+      {
+        "text": "ftp",
+        "correct": false
+      },
+      {
+        "text": "lftp",
+        "correct": true
+      },
+      {
+        "text": "rclone",
+        "correct": false
+      }
+    ],
+    "explanation": "Обеспечивает расширенную передачу файлов (FTP/HTTP/FISH/SFTP).",
+    "hints": [
+      "Посмотри описание команды lftp",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lftp"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/lftp"
+  },
+  {
+    "command_name": "rclone",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда синхронизирует файлы с облачными хранилищами?",
+    "options": [
+      {
+        "text": "lftp",
+        "correct": false
+      },
+      {
+        "text": "rsync",
+        "correct": false
+      },
+      {
+        "text": "ftp",
+        "correct": false
+      },
+      {
+        "text": "rclone",
+        "correct": true
+      }
+    ],
+    "explanation": "Синхронизирует файлы с облачными хранилищами.",
+    "hints": [
+      "Посмотри описание команды rclone",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: rclone"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/rclone"
+  },
+  {
+    "command_name": "rsync",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда эффективно синхронизирует файлы и каталоги (удалённо или локально)?",
+    "options": [
+      {
+        "text": "rsync",
+        "correct": true
+      },
+      {
+        "text": "ftp",
+        "correct": false
+      },
+      {
+        "text": "rclone",
+        "correct": false
+      },
+      {
+        "text": "lftp",
+        "correct": false
+      }
+    ],
+    "explanation": "Эффективно синхронизирует файлы и каталоги (удалённо или локально).",
+    "hints": [
+      "Посмотри описание команды rsync",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: rsync"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/rsync"
+  },
+  {
+    "command_name": "scp",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда безопасно копирует файлы через SSH?",
+    "options": [
+      {
+        "text": "rclone",
+        "correct": false
+      },
+      {
+        "text": "scp",
+        "correct": true
+      },
+      {
+        "text": "lftp",
+        "correct": false
+      },
+      {
+        "text": "ftp",
+        "correct": false
+      }
+    ],
+    "explanation": "Безопасно копирует файлы через SSH.",
+    "hints": [
+      "Посмотри описание команды scp",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: scp"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/scp"
+  },
+  {
+    "command_name": "sftp",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда обеспечивает безопасную передачу файлов по SSH?",
+    "options": [
+      {
+        "text": "ftp",
+        "correct": false
+      },
+      {
+        "text": "rclone",
+        "correct": false
+      },
+      {
+        "text": "lftp",
+        "correct": false
+      },
+      {
+        "text": "sftp",
+        "correct": true
+      }
+    ],
+    "explanation": "Обеспечивает безопасную передачу файлов по SSH.",
+    "hints": [
+      "Посмотри описание команды sftp",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: sftp"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/sftp"
+  },
+  {
+    "command_name": "rev",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда переворачивает строки в файле (зеркально)?",
+    "options": [
+      {
+        "text": "tac",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "rev",
+        "correct": true
+      },
+      {
+        "text": "vi",
+        "correct": false
+      }
+    ],
+    "explanation": "Переворачивает строки в файле (зеркально).",
+    "hints": [
+      "Посмотри описание команды rev",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: rev"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/rev"
+  },
+  {
+    "command_name": "tac",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит файл в обратном порядке строк?",
+    "options": [
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "vi",
+        "correct": false
+      },
+      {
+        "text": "rev",
+        "correct": false
+      },
+      {
+        "text": "tac",
+        "correct": true
+      }
+    ],
+    "explanation": "Выводит файл в обратном порядке строк.",
+    "hints": [
+      "Посмотри описание команды tac",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tac"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/tac"
+  },
+  {
+    "command_name": "vi",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда открывает файл в редакторе vi?",
+    "options": [
+      {
+        "text": "free",
+        "correct": false
+      },
+      {
+        "text": "rev",
+        "correct": false
+      },
+      {
+        "text": "vi",
+        "correct": true
+      },
+      {
+        "text": "tac",
+        "correct": false
+      }
+    ],
+    "explanation": "Открывает файл в редакторе vi.",
+    "hints": [
+      "Посмотри описание команды vi",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: vi"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/vi"
+  },
+  {
+    "command_name": "basename",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выделяет имя файла из полного пути?",
+    "options": [
+      {
+        "text": "chmod",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Выделяет имя файла из полного пути.",
+    "hints": [
+      "Посмотри описание команды basename",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: basename"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/basename"
+  },
+  {
+    "command_name": "cat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит содержимое файла(ов)?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "chmod",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": true
+      }
+    ],
+    "explanation": "Выводит содержимое файла(ов).",
+    "hints": [
+      "Посмотри описание команды cat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: cat"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/cat"
+  },
+  {
+    "command_name": "cd",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда переходит в указанный каталог?",
+    "options": [
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "chmod",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": true
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Переходит в указанный каталог.",
+    "hints": [
+      "Посмотри описание команды cd",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: cd"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/cd"
+  },
+  {
+    "command_name": "chmod",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда изменяет права доступа к файлу или каталогу?",
+    "options": [
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "chmod",
+        "correct": true
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Изменяет права доступа к файлу или каталогу.",
+    "hints": [
+      "Посмотри описание команды chmod",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: chmod"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/chmod"
+  },
+  {
+    "command_name": "chown",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда изменяет владельца и группу файла?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "chown",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Изменяет владельца и группу файла.",
+    "hints": [
+      "Посмотри описание команды chown",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: chown"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/chown"
+  },
+  {
+    "command_name": "cp",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда копирует файлы или каталоги?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cp",
+        "correct": true
+      }
+    ],
+    "explanation": "Копирует файлы или каталоги.",
+    "hints": [
+      "Посмотри описание команды cp",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: cp"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/cp"
+  },
+  {
+    "command_name": "dd",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда копирует и преобразовывает файлы (часто используется для создания образов)?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "dd",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Копирует и преобразовывает файлы (часто используется для создания образов).",
+    "hints": [
+      "Посмотри описание команды dd",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: dd"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/dd"
+  },
+  {
+    "command_name": "df",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает использование дискового пространства файловых систем?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "df",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает использование дискового пространства файловых систем.",
+    "hints": [
+      "Посмотри описание команды df",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: df"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/df"
+  },
+  {
+    "command_name": "dirname",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выделяет имя каталога из полного пути?",
+    "options": [
+      {
+        "text": "dirname",
+        "correct": true
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Выделяет имя каталога из полного пути.",
+    "hints": [
+      "Посмотри описание команды dirname",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: dirname"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/dirname"
+  },
+  {
+    "command_name": "du",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда оценивает использование дискового пространства файлами и каталогами?",
+    "options": [
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "du",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Оценивает использование дискового пространства файлами и каталогами.",
+    "hints": [
+      "Посмотри описание команды du",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: du"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/du"
+  },
+  {
+    "command_name": "export",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда экспортирует переменную окружения в дочерние процессы?",
+    "options": [
+      {
+        "text": "export",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Экспортирует переменную окружения в дочерние процессы.",
+    "hints": [
+      "Посмотри описание команды export",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: export"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/export"
+  },
+  {
+    "command_name": "file",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда определяет тип файла?",
+    "options": [
+      {
+        "text": "file",
+        "correct": true
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Определяет тип файла.",
+    "hints": [
+      "Посмотри описание команды file",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: file"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/file"
+  },
+  {
+    "command_name": "find",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда ищет файлы в иерархии каталогов?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "find",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Ищет файлы в иерархии каталогов.",
+    "hints": [
+      "Посмотри описание команды find",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: find"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/find"
+  },
+  {
+    "command_name": "grep",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда ищет текст по шаблону в файлах?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "grep",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Ищет текст по шаблону в файлах.",
+    "hints": [
+      "Посмотри описание команды grep",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: grep"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/grep"
+  },
+  {
+    "command_name": "less",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда позволяет просматривать файлы постранично с прокруткой?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "less",
+        "correct": true
+      }
+    ],
+    "explanation": "Позволяет просматривать файлы постранично с прокруткой.",
+    "hints": [
+      "Посмотри описание команды less",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: less"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/less"
+  },
+  {
+    "command_name": "ln",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда создаёт жёсткие или символические ссылки на файлы?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "ln",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Создаёт жёсткие или символические ссылки на файлы.",
+    "hints": [
+      "Посмотри описание команды ln",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ln"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/ln"
+  },
+  {
+    "command_name": "ls",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит содержимое каталога?",
+    "options": [
+      {
+        "text": "ls",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит содержимое каталога.",
+    "hints": [
+      "Посмотри описание команды ls",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ls"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/ls"
+  },
+  {
+    "command_name": "man",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отображает справочные страницы по командам?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "man",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Отображает справочные страницы по командам.",
+    "hints": [
+      "Посмотри описание команды man",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: man"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/man"
+  },
+  {
+    "command_name": "mkdir",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда создаёт новый каталог?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "mkdir",
+        "correct": true
+      }
+    ],
+    "explanation": "Создаёт новый каталог.",
+    "hints": [
+      "Посмотри описание команды mkdir",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: mkdir"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/mkdir"
+  },
+  {
+    "command_name": "mktemp",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда создаёт временный файл или каталог с уникальным именем?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "mktemp",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Создаёт временный файл или каталог с уникальным именем.",
+    "hints": [
+      "Посмотри описание команды mktemp",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: mktemp"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/mktemp"
+  },
+  {
+    "command_name": "mount",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда монтирует файловую систему?",
+    "options": [
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "mount",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Монтирует файловую систему.",
+    "hints": [
+      "Посмотри описание команды mount",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: mount"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/mount"
+  },
+  {
+    "command_name": "mv",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда перемещает или переименовывает файлы и каталоги?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "mv",
+        "correct": true
+      }
+    ],
+    "explanation": "Перемещает или переименовывает файлы и каталоги.",
+    "hints": [
+      "Посмотри описание команды mv",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: mv"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/mv"
+  },
+  {
+    "command_name": "nano",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда редактирует файлы в простом текстовом редакторе?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "nano",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Редактирует файлы в простом текстовом редакторе.",
+    "hints": [
+      "Посмотри описание команды nano",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: nano"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/nano"
+  },
+  {
+    "command_name": "pwd",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит полный путь к текущему каталогу?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "pwd",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит полный путь к текущему каталогу.",
+    "hints": [
+      "Посмотри описание команды pwd",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: pwd"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/pwd"
+  },
+  {
+    "command_name": "rm",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда удаляет файлы или каталоги?",
+    "options": [
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "rm",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Удаляет файлы или каталоги.",
+    "hints": [
+      "Посмотри описание команды rm",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: rm"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/rm"
+  },
+  {
+    "command_name": "rmdir",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда удаляет пустые каталоги?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "rmdir",
+        "correct": true
+      }
+    ],
+    "explanation": "Удаляет пустые каталоги.",
+    "hints": [
+      "Посмотри описание команды rmdir",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: rmdir"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/rmdir"
+  },
+  {
+    "command_name": "service",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет системными службами (запуск, остановка, статус)?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "service",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет системными службами (запуск, остановка, статус).",
+    "hints": [
+      "Посмотри описание команды service",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: service"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/service"
+  },
+  {
+    "command_name": "shred",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда безопасно удаляет файл, перезаписывая его содержимое?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "shred",
+        "correct": true
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Безопасно удаляет файл, перезаписывая его содержимое.",
+    "hints": [
+      "Посмотри описание команды shred",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: shred"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/shred"
+  },
+  {
+    "command_name": "stat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит подробную информацию о файле или файловой системе?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "stat",
+        "correct": true
+      }
+    ],
+    "explanation": "Выводит подробную информацию о файле или файловой системе.",
+    "hints": [
+      "Посмотри описание команды stat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: stat"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/stat"
+  },
+  {
+    "command_name": "tar",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда архивирует и распаковывает файлы (поддерживает сжатие)?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "tar",
+        "correct": true
+      }
+    ],
+    "explanation": "Архивирует и распаковывает файлы (поддерживает сжатие).",
+    "hints": [
+      "Посмотри описание команды tar",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tar"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/tar"
+  },
+  {
+    "command_name": "touch",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда создаёт пустой файл или обновляет время модификации существующего?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "touch",
+        "correct": true
+      }
+    ],
+    "explanation": "Создаёт пустой файл или обновляет время модификации существующего.",
+    "hints": [
+      "Посмотри описание команды touch",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: touch"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/touch"
+  },
+  {
+    "command_name": "tree",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отображает структуру каталогов в виде дерева?",
+    "options": [
+      {
+        "text": "tree",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Отображает структуру каталогов в виде дерева.",
+    "hints": [
+      "Посмотри описание команды tree",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tree"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/tree"
+  },
+  {
+    "command_name": "umount",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда размонтирует файловую систему?",
+    "options": [
+      {
+        "text": "umount",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Размонтирует файловую систему.",
+    "hints": [
+      "Посмотри описание команды umount",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: umount"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/umount"
+  },
+  {
+    "command_name": "uname",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит информацию о системе и ядре?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "uname",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит информацию о системе и ядре.",
+    "hints": [
+      "Посмотри описание команды uname",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: uname"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/uname"
+  },
+  {
+    "command_name": "unzip",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда распаковывает zip-архивы?",
+    "options": [
+      {
+        "text": "unzip",
+        "correct": true
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Распаковывает zip-архивы.",
+    "hints": [
+      "Посмотри описание команды unzip",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: unzip"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/unzip"
+  },
+  {
+    "command_name": "vim",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда редактирует файлы в продвинутом текстовом редакторе (Vi IMproved)?",
+    "options": [
+      {
+        "text": "vim",
+        "correct": true
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      }
+    ],
+    "explanation": "Редактирует файлы в продвинутом текстовом редакторе (Vi IMproved).",
+    "hints": [
+      "Посмотри описание команды vim",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: vim"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/vim"
+  },
+  {
+    "command_name": "whatis",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит краткое описание команды из man-страниц?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "whatis",
+        "correct": true
+      }
+    ],
+    "explanation": "Выводит краткое описание команды из man-страниц.",
+    "hints": [
+      "Посмотри описание команды whatis",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: whatis"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/whatis"
+  },
+  {
+    "command_name": "whereis",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда находит исполняемые файлы, исходники и man-страницы команды?",
+    "options": [
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "whereis",
+        "correct": true
+      }
+    ],
+    "explanation": "Находит исполняемые файлы, исходники и man-страницы команды.",
+    "hints": [
+      "Посмотри описание команды whereis",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: whereis"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/whereis"
+  },
+  {
+    "command_name": "which",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает полный путь к исполняемому файлу команды?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "which",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает полный путь к исполняемому файлу команды.",
+    "hints": [
+      "Посмотри описание команды which",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: which"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/which"
+  },
+  {
+    "command_name": "zip",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сжимает файлы в zip-архив?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "zip",
+        "correct": true
+      }
+    ],
+    "explanation": "Сжимает файлы в zip-архив.",
+    "hints": [
+      "Посмотри описание команды zip",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: zip"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/zip"
+  },
+  {
+    "command_name": "cryptsetup",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет зашифрованными разделами LUKS?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "cryptsetup",
+        "correct": true
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет зашифрованными разделами LUKS.",
+    "hints": [
+      "Посмотри описание команды cryptsetup",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: cryptsetup"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/cryptsetup"
+  },
+  {
+    "command_name": "losetup",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда настраивает loop-устройства для работы с файлами образов?",
+    "options": [
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "losetup",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Настраивает loop-устройства для работы с файлами образов.",
+    "hints": [
+      "Посмотри описание команды losetup",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: losetup"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/losetup"
+  },
+  {
+    "command_name": "mkfs.ext4",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда создаёт файловую систему ext4 на устройстве?",
+    "options": [
+      {
+        "text": "mkfs.ext4",
+        "correct": true
+      },
+      {
+        "text": "basename",
+        "correct": false
+      },
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "cat",
+        "correct": false
+      }
+    ],
+    "explanation": "Создаёт файловую систему ext4 на устройстве.",
+    "hints": [
+      "Посмотри описание команды mkfs.ext4",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: mkfs.ext4"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/mkfs.ext4"
+  },
+  {
+    "command_name": "fsck",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда проверяет и восстанавливает файловую систему?",
+    "options": [
+      {
+        "text": "cd",
+        "correct": false
+      },
+      {
+        "text": "fsck",
+        "correct": true
+      },
+      {
+        "text": "cat",
+        "correct": false
+      },
+      {
+        "text": "basename",
+        "correct": false
+      }
+    ],
+    "explanation": "Проверяет и восстанавливает файловую систему.",
+    "hints": [
+      "Посмотри описание команды fsck",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: fsck"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/fsck"
+  },
+  {
+    "command_name": "at",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда запускает команду в указанное время?",
+    "options": [
+      {
+        "text": "atrm",
+        "correct": false
+      },
+      {
+        "text": "atq",
+        "correct": false
+      },
+      {
+        "text": "at",
+        "correct": true
+      },
+      {
+        "text": "bg",
+        "correct": false
+      }
+    ],
+    "explanation": "Запускает команду в указанное время.",
+    "hints": [
+      "Посмотри описание команды at",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: at"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/at"
+  },
+  {
+    "command_name": "atq",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает список заданий, запланированных с at?",
+    "options": [
+      {
+        "text": "at",
+        "correct": false
+      },
+      {
+        "text": "atrm",
+        "correct": false
+      },
+      {
+        "text": "atq",
+        "correct": true
+      },
+      {
+        "text": "bg",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает список заданий, запланированных с at.",
+    "hints": [
+      "Посмотри описание команды atq",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: atq"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/atq"
+  },
+  {
+    "command_name": "atrm",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда удаляет задания, запланированные с at?",
+    "options": [
+      {
+        "text": "bg",
+        "correct": false
+      },
+      {
+        "text": "at",
+        "correct": false
+      },
+      {
+        "text": "atq",
+        "correct": false
+      },
+      {
+        "text": "atrm",
+        "correct": true
+      }
+    ],
+    "explanation": "Удаляет задания, запланированные с at.",
+    "hints": [
+      "Посмотри описание команды atrm",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: atrm"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/atrm"
+  },
+  {
+    "command_name": "bg",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда возобновляет приостановленное задание в фоновом режиме?",
+    "options": [
+      {
+        "text": "bg",
+        "correct": true
+      },
+      {
+        "text": "atrm",
+        "correct": false
+      },
+      {
+        "text": "at",
+        "correct": false
+      },
+      {
+        "text": "atq",
+        "correct": false
+      }
+    ],
+    "explanation": "Возобновляет приостановленное задание в фоновом режиме.",
+    "hints": [
+      "Посмотри описание команды bg",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: bg"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/bg"
+  },
+  {
+    "command_name": "crontab",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет заданиями cron (планировщик)?",
+    "options": [
+      {
+        "text": "at",
+        "correct": false
+      },
+      {
+        "text": "crontab",
+        "correct": true
+      },
+      {
+        "text": "atq",
+        "correct": false
+      },
+      {
+        "text": "atrm",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет заданиями cron (планировщик).",
+    "hints": [
+      "Посмотри описание команды crontab",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: crontab"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/crontab"
+  },
+  {
+    "command_name": "disown",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда удаляет задание из списка активных заданий оболочки?",
+    "options": [
+      {
+        "text": "atq",
+        "correct": false
+      },
+      {
+        "text": "at",
+        "correct": false
+      },
+      {
+        "text": "atrm",
+        "correct": false
+      },
+      {
+        "text": "disown",
+        "correct": true
+      }
+    ],
+    "explanation": "Удаляет задание из списка активных заданий оболочки.",
+    "hints": [
+      "Посмотри описание команды disown",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: disown"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/disown"
+  },
+  {
+    "command_name": "fg",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда возобновляет задание в активном (переднем) режиме?",
+    "options": [
+      {
+        "text": "at",
+        "correct": false
+      },
+      {
+        "text": "atrm",
+        "correct": false
+      },
+      {
+        "text": "fg",
+        "correct": true
+      },
+      {
+        "text": "atq",
+        "correct": false
+      }
+    ],
+    "explanation": "Возобновляет задание в активном (переднем) режиме.",
+    "hints": [
+      "Посмотри описание команды fg",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: fg"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/fg"
+  },
+  {
+    "command_name": "jobs",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит список текущих заданий оболочки?",
+    "options": [
+      {
+        "text": "atq",
+        "correct": false
+      },
+      {
+        "text": "atrm",
+        "correct": false
+      },
+      {
+        "text": "jobs",
+        "correct": true
+      },
+      {
+        "text": "at",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит список текущих заданий оболочки.",
+    "hints": [
+      "Посмотри описание команды jobs",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: jobs"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/jobs"
+  },
+  {
+    "command_name": "nohup",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда запускает команду, игнорируя сигнал завершения (hangup)?",
+    "options": [
+      {
+        "text": "atq",
+        "correct": false
+      },
+      {
+        "text": "nohup",
+        "correct": true
+      },
+      {
+        "text": "atrm",
+        "correct": false
+      },
+      {
+        "text": "at",
+        "correct": false
+      }
+    ],
+    "explanation": "Запускает команду, игнорируя сигнал завершения (hangup).",
+    "hints": [
+      "Посмотри описание команды nohup",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: nohup"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/nohup"
+  },
+  {
+    "command_name": "arp",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает и управляет ARP-кэшем системы?",
+    "options": [
+      {
+        "text": "ethtool",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает и управляет ARP-кэшем системы.",
+    "hints": [
+      "Посмотри описание команды arp",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: arp"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/arp"
+  },
+  {
+    "command_name": "curl",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда передаёт данные по URL (поддерживает множество протоколов)?",
+    "options": [
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "ethtool",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": true
+      }
+    ],
+    "explanation": "Передаёт данные по URL (поддерживает множество протоколов).",
+    "hints": [
+      "Посмотри описание команды curl",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: curl"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/curl"
+  },
+  {
+    "command_name": "dig",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выполняет DNS-запросы и выводит подробную информацию?",
+    "options": [
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "ethtool",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": true
+      }
+    ],
+    "explanation": "Выполняет DNS-запросы и выводит подробную информацию.",
+    "hints": [
+      "Посмотри описание команды dig",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: dig"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/dig"
+  },
+  {
+    "command_name": "ethtool",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда запрашивает и изменяет параметры сетевого интерфейса?",
+    "options": [
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "ethtool",
+        "correct": true
+      }
+    ],
+    "explanation": "Запрашивает и изменяет параметры сетевого интерфейса.",
+    "hints": [
+      "Посмотри описание команды ethtool",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ethtool"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/ethtool"
+  },
+  {
+    "command_name": "host",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выполняет простые DNS-запросы?",
+    "options": [
+      {
+        "text": "host",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      }
+    ],
+    "explanation": "Выполняет простые DNS-запросы.",
+    "hints": [
+      "Посмотри описание команды host",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: host"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/host"
+  },
+  {
+    "command_name": "ifconfig",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда настраивает и отображает сетевые интерфейсы (устаревшая)?",
+    "options": [
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "ifconfig",
+        "correct": true
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      }
+    ],
+    "explanation": "Настраивает и отображает сетевые интерфейсы (устаревшая).",
+    "hints": [
+      "Посмотри описание команды ifconfig",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ifconfig"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/ifconfig"
+  },
+  {
+    "command_name": "ip",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда современный инструмент для настройки сетевых интерфейсов, маршрутизации и туннелей?",
+    "options": [
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "ip",
+        "correct": true
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      }
+    ],
+    "explanation": "Современный инструмент для настройки сетевых интерфейсов, маршрутизации и туннелей.",
+    "hints": [
+      "Посмотри описание команды ip",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ip"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/ip"
+  },
+  {
+    "command_name": "iptables",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда настраивает правила межсетевого экрана (firewall)?",
+    "options": [
+      {
+        "text": "iptables",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      }
+    ],
+    "explanation": "Настраивает правила межсетевого экрана (firewall).",
+    "hints": [
+      "Посмотри описание команды iptables",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: iptables"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/iptables"
+  },
+  {
+    "command_name": "mtr",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда объединяет traceroute и ping для диагностики сети?",
+    "options": [
+      {
+        "text": "mtr",
+        "correct": true
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      }
+    ],
+    "explanation": "Объединяет traceroute и ping для диагностики сети.",
+    "hints": [
+      "Посмотри описание команды mtr",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: mtr"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/mtr"
+  },
+  {
+    "command_name": "nc",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда утилита для чтения и записи данных по сети (netcat)?",
+    "options": [
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "nc",
+        "correct": true
+      },
+      {
+        "text": "arp",
+        "correct": false
+      }
+    ],
+    "explanation": "Утилита для чтения и записи данных по сети (netcat).",
+    "hints": [
+      "Посмотри описание команды nc",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: nc"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/nc"
+  },
+  {
+    "command_name": "netstat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит сетевые соединения, таблицы маршрутизации, статистику интерфейсов?",
+    "options": [
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "netstat",
+        "correct": true
+      },
+      {
+        "text": "arp",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит сетевые соединения, таблицы маршрутизации, статистику интерфейсов.",
+    "hints": [
+      "Посмотри описание команды netstat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: netstat"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/netstat"
+  },
+  {
+    "command_name": "nmap",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сканирует сеть для обнаружения открытых портов и сервисов?",
+    "options": [
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "nmap",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      }
+    ],
+    "explanation": "Сканирует сеть для обнаружения открытых портов и сервисов.",
+    "hints": [
+      "Посмотри описание команды nmap",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: nmap"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/nmap"
+  },
+  {
+    "command_name": "nslookup",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выполняет DNS-запросы в интерактивном или пакетном режиме?",
+    "options": [
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "nslookup",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      }
+    ],
+    "explanation": "Выполняет DNS-запросы в интерактивном или пакетном режиме.",
+    "hints": [
+      "Посмотри описание команды nslookup",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: nslookup"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/nslookup"
+  },
+  {
+    "command_name": "ping",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда проверяет доступность хоста, отправляя ICMP-запросы?",
+    "options": [
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "ping",
+        "correct": true
+      }
+    ],
+    "explanation": "Проверяет доступность хоста, отправляя ICMP-запросы.",
+    "hints": [
+      "Посмотри описание команды ping",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ping"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/ping"
+  },
+  {
+    "command_name": "ss",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда анализирует сокеты (более современная альтернатива netstat)?",
+    "options": [
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "ss",
+        "correct": true
+      },
+      {
+        "text": "arp",
+        "correct": false
+      }
+    ],
+    "explanation": "Анализирует сокеты (более современная альтернатива netstat).",
+    "hints": [
+      "Посмотри описание команды ss",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ss"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/ss"
+  },
+  {
+    "command_name": "ssh",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда подключается к удалённому хосту по защищённому протоколу SSH?",
+    "options": [
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "ssh",
+        "correct": true
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      }
+    ],
+    "explanation": "Подключается к удалённому хосту по защищённому протоколу SSH.",
+    "hints": [
+      "Посмотри описание команды ssh",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ssh"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/ssh"
+  },
+  {
+    "command_name": "tcpdump",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда захватывает и анализирует сетевые пакеты?",
+    "options": [
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "tcpdump",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      }
+    ],
+    "explanation": "Захватывает и анализирует сетевые пакеты.",
+    "hints": [
+      "Посмотри описание команды tcpdump",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tcpdump"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/tcpdump"
+  },
+  {
+    "command_name": "telnet",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда обеспечивает доступ к удалённым хостам по протоколу TELNET (небезопасно)?",
+    "options": [
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "telnet",
+        "correct": true
+      }
+    ],
+    "explanation": "Обеспечивает доступ к удалённым хостам по протоколу TELNET (небезопасно).",
+    "hints": [
+      "Посмотри описание команды telnet",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: telnet"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/telnet"
+  },
+  {
+    "command_name": "traceroute",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отслеживает маршрут пакетов к узлу?",
+    "options": [
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "traceroute",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      }
+    ],
+    "explanation": "Отслеживает маршрут пакетов к узлу.",
+    "hints": [
+      "Посмотри описание команды traceroute",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: traceroute"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/traceroute"
+  },
+  {
+    "command_name": "wget",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда загружает файлы из интернета (HTTP, HTTPS, FTP)?",
+    "options": [
+      {
+        "text": "wget",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      }
+    ],
+    "explanation": "Загружает файлы из интернета (HTTP, HTTPS, FTP).",
+    "hints": [
+      "Посмотри описание команды wget",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: wget"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/wget"
+  },
+  {
+    "command_name": "whois",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выполняет запрос к серверу WHOIS для получения информации о домене или IP?",
+    "options": [
+      {
+        "text": "whois",
+        "correct": true
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      }
+    ],
+    "explanation": "Выполняет запрос к серверу WHOIS для получения информации о домене или IP.",
+    "hints": [
+      "Посмотри описание команды whois",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: whois"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/whois"
+  },
+  {
+    "command_name": "iftop",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает использование полосы пропускания по соединениям в реальном времени?",
+    "options": [
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "iftop",
+        "correct": true
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает использование полосы пропускания по соединениям в реальном времени.",
+    "hints": [
+      "Посмотри описание команды iftop",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: iftop"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/iftop"
+  },
+  {
+    "command_name": "nethogs",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда мониторит сетевой трафик по процессам?",
+    "options": [
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "nethogs",
+        "correct": true
+      }
+    ],
+    "explanation": "Мониторит сетевой трафик по процессам.",
+    "hints": [
+      "Посмотри описание команды nethogs",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: nethogs"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/nethogs"
+  },
+  {
+    "command_name": "iperf3",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда измеряет пропускную способность сети?",
+    "options": [
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "iperf3",
+        "correct": true
+      }
+    ],
+    "explanation": "Измеряет пропускную способность сети.",
+    "hints": [
+      "Посмотри описание команды iperf3",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: iperf3"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/iperf3"
+  },
+  {
+    "command_name": "socat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда многоцелевой инструмент для передачи данных между двумя точками?",
+    "options": [
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "socat",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      }
+    ],
+    "explanation": "Многоцелевой инструмент для передачи данных между двумя точками.",
+    "hints": [
+      "Посмотри описание команды socat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: socat"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/socat"
+  },
+  {
+    "command_name": "tshark",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда консольная версия Wireshark для захвата и анализа пакетов?",
+    "options": [
+      {
+        "text": "curl",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "tshark",
+        "correct": true
+      }
+    ],
+    "explanation": "Консольная версия Wireshark для захвата и анализа пакетов.",
+    "hints": [
+      "Посмотри описание команды tshark",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tshark"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/tshark"
+  },
+  {
+    "command_name": "hping3",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда генерирует и отправляет кастомные TCP/IP-пакеты (для тестирования)?",
+    "options": [
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "hping3",
+        "correct": true
+      },
+      {
+        "text": "curl",
+        "correct": false
+      }
+    ],
+    "explanation": "Генерирует и отправляет кастомные TCP/IP-пакеты (для тестирования).",
+    "hints": [
+      "Посмотри описание команды hping3",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: hping3"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/hping3"
+  },
+  {
+    "command_name": "tc",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда настраивает управление трафиком (QoS) в ядре Linux?",
+    "options": [
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "tc",
+        "correct": true
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      }
+    ],
+    "explanation": "Настраивает управление трафиком (QoS) в ядре Linux.",
+    "hints": [
+      "Посмотри описание команды tc",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tc"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/tc"
+  },
+  {
+    "command_name": "nft",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет правилами межсетевого экрана nftables (преемник iptables)?",
+    "options": [
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "nft",
+        "correct": true
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет правилами межсетевого экрана nftables (преемник iptables).",
+    "hints": [
+      "Посмотри описание команды nft",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: nft"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/nft"
+  },
+  {
+    "command_name": "apt",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет пакетами в дистрибутивах на основе Debian/Ubuntu (высокоуровневый)?",
+    "options": [
+      {
+        "text": "dnf",
+        "correct": false
+      },
+      {
+        "text": "apt",
+        "correct": true
+      },
+      {
+        "text": "dpkg",
+        "correct": false
+      },
+      {
+        "text": "apt-get",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет пакетами в дистрибутивах на основе Debian/Ubuntu (высокоуровневый).",
+    "hints": [
+      "Посмотри описание команды apt",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: apt"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/apt"
+  },
+  {
+    "command_name": "apt-get",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет пакетами в Debian/Ubuntu (низкоуровневый)?",
+    "options": [
+      {
+        "text": "apt",
+        "correct": false
+      },
+      {
+        "text": "dpkg",
+        "correct": false
+      },
+      {
+        "text": "dnf",
+        "correct": false
+      },
+      {
+        "text": "apt-get",
+        "correct": true
+      }
+    ],
+    "explanation": "Управляет пакетами в Debian/Ubuntu (низкоуровневый).",
+    "hints": [
+      "Посмотри описание команды apt-get",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: apt-get"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/apt-get"
+  },
+  {
+    "command_name": "dnf",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет пакетами в Fedora и других RPM-дистрибутивах (преемник yum)?",
+    "options": [
+      {
+        "text": "dpkg",
+        "correct": false
+      },
+      {
+        "text": "dnf",
+        "correct": true
+      },
+      {
+        "text": "apt",
+        "correct": false
+      },
+      {
+        "text": "apt-get",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет пакетами в Fedora и других RPM-дистрибутивах (преемник yum).",
+    "hints": [
+      "Посмотри описание команды dnf",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: dnf"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/dnf"
+  },
+  {
+    "command_name": "dpkg",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда низкоуровневый менеджер пакетов для Debian/Ubuntu (работа с .deb)?",
+    "options": [
+      {
+        "text": "dnf",
+        "correct": false
+      },
+      {
+        "text": "apt",
+        "correct": false
+      },
+      {
+        "text": "dpkg",
+        "correct": true
+      },
+      {
+        "text": "apt-get",
+        "correct": false
+      }
+    ],
+    "explanation": "Низкоуровневый менеджер пакетов для Debian/Ubuntu (работа с .deb).",
+    "hints": [
+      "Посмотри описание команды dpkg",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: dpkg"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/dpkg"
+  },
+  {
+    "command_name": "flatpak",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет приложениями в формате Flatpak (песочница)?",
+    "options": [
+      {
+        "text": "apt-get",
+        "correct": false
+      },
+      {
+        "text": "flatpak",
+        "correct": true
+      },
+      {
+        "text": "apt",
+        "correct": false
+      },
+      {
+        "text": "dnf",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет приложениями в формате Flatpak (песочница).",
+    "hints": [
+      "Посмотри описание команды flatpak",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: flatpak"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/flatpak"
+  },
+  {
+    "command_name": "install",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда копирует файлы и устанавливает атрибуты (часто используется в скриптах)?",
+    "options": [
+      {
+        "text": "dnf",
+        "correct": false
+      },
+      {
+        "text": "apt",
+        "correct": false
+      },
+      {
+        "text": "apt-get",
+        "correct": false
+      },
+      {
+        "text": "install",
+        "correct": true
+      }
+    ],
+    "explanation": "Копирует файлы и устанавливает атрибуты (часто используется в скриптах).",
+    "hints": [
+      "Посмотри описание команды install",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: install"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/install"
+  },
+  {
+    "command_name": "pacman",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет пакетами в Arch Linux?",
+    "options": [
+      {
+        "text": "apt",
+        "correct": false
+      },
+      {
+        "text": "dnf",
+        "correct": false
+      },
+      {
+        "text": "pacman",
+        "correct": true
+      },
+      {
+        "text": "apt-get",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет пакетами в Arch Linux.",
+    "hints": [
+      "Посмотри описание команды pacman",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: pacman"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/pacman"
+  },
+  {
+    "command_name": "rpm",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет пакетами в RPM-дистрибутивах (низкоуровневый)?",
+    "options": [
+      {
+        "text": "dnf",
+        "correct": false
+      },
+      {
+        "text": "apt",
+        "correct": false
+      },
+      {
+        "text": "rpm",
+        "correct": true
+      },
+      {
+        "text": "apt-get",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет пакетами в RPM-дистрибутивах (низкоуровневый).",
+    "hints": [
+      "Посмотри описание команды rpm",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: rpm"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/rpm"
+  },
+  {
+    "command_name": "snap",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет приложениями в формате Snap (песочница)?",
+    "options": [
+      {
+        "text": "snap",
+        "correct": true
+      },
+      {
+        "text": "dnf",
+        "correct": false
+      },
+      {
+        "text": "apt-get",
+        "correct": false
+      },
+      {
+        "text": "apt",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет приложениями в формате Snap (песочница).",
+    "hints": [
+      "Посмотри описание команды snap",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: snap"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/snap"
+  },
+  {
+    "command_name": "yum",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет пакетами в старых версиях CentOS/RHEL (заменён на dnf)?",
+    "options": [
+      {
+        "text": "apt",
+        "correct": false
+      },
+      {
+        "text": "yum",
+        "correct": true
+      },
+      {
+        "text": "apt-get",
+        "correct": false
+      },
+      {
+        "text": "dnf",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет пакетами в старых версиях CentOS/RHEL (заменён на dnf).",
+    "hints": [
+      "Посмотри описание команды yum",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: yum"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/yum"
+  },
+  {
+    "command_name": "zypper",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет пакетами в openSUSE?",
+    "options": [
+      {
+        "text": "apt",
+        "correct": false
+      },
+      {
+        "text": "apt-get",
+        "correct": false
+      },
+      {
+        "text": "dnf",
+        "correct": false
+      },
+      {
+        "text": "zypper",
+        "correct": true
+      }
+    ],
+    "explanation": "Управляет пакетами в openSUSE.",
+    "hints": [
+      "Посмотри описание команды zypper",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: zypper"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/zypper"
+  },
+  {
+    "command_name": "btm",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отображает информацию о процессах в реальном времени (альтернатива htop)?",
+    "options": [
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "free",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": true
+      }
+    ],
+    "explanation": "Отображает информацию о процессах в реальном времени (альтернатива htop).",
+    "hints": [
+      "Посмотри описание команды btm",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: btm"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/btm"
+  },
+  {
+    "command_name": "dmesg",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит сообщения кольцевого буфера ядра (обычно с момента загрузки)?",
+    "options": [
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": true
+      },
+      {
+        "text": "free",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит сообщения кольцевого буфера ядра (обычно с момента загрузки).",
+    "hints": [
+      "Посмотри описание команды dmesg",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: dmesg"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/dmesg"
+  },
+  {
+    "command_name": "env",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит или изменяет переменные окружения?",
+    "options": [
+      {
+        "text": "free",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит или изменяет переменные окружения.",
+    "hints": [
+      "Посмотри описание команды env",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: env"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/env"
+  },
+  {
+    "command_name": "free",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает использование оперативной памяти и swap?",
+    "options": [
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "free",
+        "correct": true
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает использование оперативной памяти и swap.",
+    "hints": [
+      "Посмотри описание команды free",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: free"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/free"
+  },
+  {
+    "command_name": "fuser",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда определяет процессы, использующие файлы или сокеты?",
+    "options": [
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "fuser",
+        "correct": true
+      }
+    ],
+    "explanation": "Определяет процессы, использующие файлы или сокеты.",
+    "hints": [
+      "Посмотри описание команды fuser",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: fuser"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/fuser"
+  },
+  {
+    "command_name": "htop",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда интерактивный просмотрщик процессов (улучшенная версия top)?",
+    "options": [
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "htop",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      }
+    ],
+    "explanation": "Интерактивный просмотрщик процессов (улучшенная версия top).",
+    "hints": [
+      "Посмотри описание команды htop",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: htop"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/htop"
+  },
+  {
+    "command_name": "iostat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит статистику использования CPU и ввода-вывода?",
+    "options": [
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "iostat",
+        "correct": true
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит статистику использования CPU и ввода-вывода.",
+    "hints": [
+      "Посмотри описание команды iostat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: iostat"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/iostat"
+  },
+  {
+    "command_name": "journalctl",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда просматривает журналы systemd?",
+    "options": [
+      {
+        "text": "journalctl",
+        "correct": true
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      }
+    ],
+    "explanation": "Просматривает журналы systemd.",
+    "hints": [
+      "Посмотри описание команды journalctl",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: journalctl"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/journalctl"
+  },
+  {
+    "command_name": "kill",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отправляет сигнал процессу (обычно для завершения)?",
+    "options": [
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "kill",
+        "correct": true
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      }
+    ],
+    "explanation": "Отправляет сигнал процессу (обычно для завершения).",
+    "hints": [
+      "Посмотри описание команды kill",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: kill"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/kill"
+  },
+  {
+    "command_name": "killall",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда завершает процессы по имени?",
+    "options": [
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "killall",
+        "correct": true
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Завершает процессы по имени.",
+    "hints": [
+      "Посмотри описание команды killall",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: killall"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/killall"
+  },
+  {
+    "command_name": "lsof",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит список открытых файлов и связанных с ними процессов?",
+    "options": [
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "lsof",
+        "correct": true
+      },
+      {
+        "text": "env",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит список открытых файлов и связанных с ними процессов.",
+    "hints": [
+      "Посмотри описание команды lsof",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lsof"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/lsof"
+  },
+  {
+    "command_name": "ltrace",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отслеживает вызовы динамических библиотек, выполняемые процессом?",
+    "options": [
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "ltrace",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      }
+    ],
+    "explanation": "Отслеживает вызовы динамических библиотек, выполняемые процессом.",
+    "hints": [
+      "Посмотри описание команды ltrace",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ltrace"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/ltrace"
+  },
+  {
+    "command_name": "mpstat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит статистику использования процессоров?",
+    "options": [
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "mpstat",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит статистику использования процессоров.",
+    "hints": [
+      "Посмотри описание команды mpstat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: mpstat"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/mpstat"
+  },
+  {
+    "command_name": "pidstat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит статистику по отдельным процессам?",
+    "options": [
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "pidstat",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит статистику по отдельным процессам.",
+    "hints": [
+      "Посмотри описание команды pidstat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: pidstat"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/pidstat"
+  },
+  {
+    "command_name": "ps",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отображает информацию о запущенных процессах?",
+    "options": [
+      {
+        "text": "ps",
+        "correct": true
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      }
+    ],
+    "explanation": "Отображает информацию о запущенных процессах.",
+    "hints": [
+      "Посмотри описание команды ps",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ps"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/ps"
+  },
+  {
+    "command_name": "strace",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отслеживает системные вызовы, выполняемые процессом?",
+    "options": [
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "strace",
+        "correct": true
+      }
+    ],
+    "explanation": "Отслеживает системные вызовы, выполняемые процессом.",
+    "hints": [
+      "Посмотри описание команды strace",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: strace"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/strace"
+  },
+  {
+    "command_name": "systemctl",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет системой и сервисами systemd?",
+    "options": [
+      {
+        "text": "systemctl",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет системой и сервисами systemd.",
+    "hints": [
+      "Посмотри описание команды systemctl",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: systemctl"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/systemctl"
+  },
+  {
+    "command_name": "systemd-analyze",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда анализирует производительность загрузки системы?",
+    "options": [
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "systemd-analyze",
+        "correct": true
+      }
+    ],
+    "explanation": "Анализирует производительность загрузки системы.",
+    "hints": [
+      "Посмотри описание команды systemd-analyze",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: systemd-analyze"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/systemd-analyze"
+  },
+  {
+    "command_name": "tload",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда графически отображает среднюю нагрузку на систему?",
+    "options": [
+      {
+        "text": "tload",
+        "correct": true
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      }
+    ],
+    "explanation": "Графически отображает среднюю нагрузку на систему.",
+    "hints": [
+      "Посмотри описание команды tload",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tload"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/tload"
+  },
+  {
+    "command_name": "top",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда динамически отображает информацию о процессах (в реальном времени)?",
+    "options": [
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "top",
+        "correct": true
+      }
+    ],
+    "explanation": "Динамически отображает информацию о процессах (в реальном времени).",
+    "hints": [
+      "Посмотри описание команды top",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: top"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/top"
+  },
+  {
+    "command_name": "uptime",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает, как долго система работает, и среднюю нагрузку?",
+    "options": [
+      {
+        "text": "uptime",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает, как долго система работает, и среднюю нагрузку.",
+    "hints": [
+      "Посмотри описание команды uptime",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: uptime"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/uptime"
+  },
+  {
+    "command_name": "vmstat",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит информацию о процессах, памяти, swap, вводе-выводе и CPU?",
+    "options": [
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "vmstat",
+        "correct": true
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит информацию о процессах, памяти, swap, вводе-выводе и CPU.",
+    "hints": [
+      "Посмотри описание команды vmstat",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: vmstat"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/vmstat"
+  },
+  {
+    "command_name": "whoami",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит имя текущего пользователя?",
+    "options": [
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "whoami",
+        "correct": true
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит имя текущего пользователя.",
+    "hints": [
+      "Посмотри описание команды whoami",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: whoami"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/whoami"
+  },
+  {
+    "command_name": "perf",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда мощный профилировщик производительности для Linux?",
+    "options": [
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "perf",
+        "correct": true
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Мощный профилировщик производительности для Linux.",
+    "hints": [
+      "Посмотри описание команды perf",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: perf"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/perf"
+  },
+  {
+    "command_name": "bpftrace",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда инструмент динамической трассировки на основе eBPF?",
+    "options": [
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "bpftrace",
+        "correct": true
+      }
+    ],
+    "explanation": "Инструмент динамической трассировки на основе eBPF.",
+    "hints": [
+      "Посмотри описание команды bpftrace",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: bpftrace"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/bpftrace"
+  },
+  {
+    "command_name": "numactl",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда запускает процессы с заданной привязкой к NUMA-узлам?",
+    "options": [
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "numactl",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Запускает процессы с заданной привязкой к NUMA-узлам.",
+    "hints": [
+      "Посмотри описание команды numactl",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: numactl"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/numactl"
+  },
+  {
+    "command_name": "taskset",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда запускает или устанавливает привязку процесса к конкретным ядрам CPU?",
+    "options": [
+      {
+        "text": "taskset",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Запускает или устанавливает привязку процесса к конкретным ядрам CPU.",
+    "hints": [
+      "Посмотри описание команды taskset",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: taskset"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/taskset"
+  },
+  {
+    "command_name": "chrt",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет параметрами планирования реального времени процесса?",
+    "options": [
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "chrt",
+        "correct": true
+      }
+    ],
+    "explanation": "Управляет параметрами планирования реального времени процесса.",
+    "hints": [
+      "Посмотри описание команды chrt",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: chrt"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/chrt"
+  },
+  {
+    "command_name": "ionice",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда устанавливает или получает класс и приоритет ввода-вывода процесса?",
+    "options": [
+      {
+        "text": "ionice",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Устанавливает или получает класс и приоритет ввода-вывода процесса.",
+    "hints": [
+      "Посмотри описание команды ionice",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ionice"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/ionice"
+  },
+  {
+    "command_name": "gdb",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отладчик GNU для анализа работающих программ и дампов памяти?",
+    "options": [
+      {
+        "text": "gdb",
+        "correct": true
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "btm",
+        "correct": false
+      },
+      {
+        "text": "dmesg",
+        "correct": false
+      }
+    ],
+    "explanation": "Отладчик GNU для анализа работающих программ и дампов памяти.",
+    "hints": [
+      "Посмотри описание команды gdb",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: gdb"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/gdb"
+  },
+  {
+    "command_name": "valgrind",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда инструмент для обнаружения утечек памяти и профилирования?",
+    "options": [
+      {
+        "text": "dmesg",
+        "correct": false
+      },
+      {
+        "text": "env",
+        "correct": false
+      },
+      {
+        "text": "valgrind",
+        "correct": true
+      },
+      {
+        "text": "btm",
+        "correct": false
+      }
+    ],
+    "explanation": "Инструмент для обнаружения утечек памяти и профилирования.",
+    "hints": [
+      "Посмотри описание команды valgrind",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: valgrind"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/valgrind"
+  },
+  {
+    "command_name": "auditctl",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет правилами аудита в Linux?",
+    "options": [
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "auditctl",
+        "correct": true
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      },
+      {
+        "text": "firewalld",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет правилами аудита в Linux.",
+    "hints": [
+      "Посмотри описание команды auditctl",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: auditctl"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/auditctl"
+  },
+  {
+    "command_name": "ausearch",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда ищет события в журналах аудита?",
+    "options": [
+      {
+        "text": "firewalld",
+        "correct": false
+      },
+      {
+        "text": "ausearch",
+        "correct": true
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      }
+    ],
+    "explanation": "Ищет события в журналах аудита.",
+    "hints": [
+      "Посмотри описание команды ausearch",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ausearch"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/ausearch"
+  },
+  {
+    "command_name": "fail2ban-client",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда клиент для управления fail2ban (блокировка подозрительных IP)?",
+    "options": [
+      {
+        "text": "firewalld",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": true
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      }
+    ],
+    "explanation": "Клиент для управления fail2ban (блокировка подозрительных IP).",
+    "hints": [
+      "Посмотри описание команды fail2ban-client",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: fail2ban-client"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/fail2ban-client"
+  },
+  {
+    "command_name": "firewalld",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда демон управления межсетевым экраном с зонами?",
+    "options": [
+      {
+        "text": "firewalld",
+        "correct": true
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      }
+    ],
+    "explanation": "Демон управления межсетевым экраном с зонами.",
+    "hints": [
+      "Посмотри описание команды firewalld",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: firewalld"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/firewalld"
+  },
+  {
+    "command_name": "gpg",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда шифрует, расшифровывает и подписывает данные (GNU Privacy Guard)?",
+    "options": [
+      {
+        "text": "gpg",
+        "correct": true
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      }
+    ],
+    "explanation": "Шифрует, расшифровывает и подписывает данные (GNU Privacy Guard).",
+    "hints": [
+      "Посмотри описание команды gpg",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: gpg"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/gpg"
+  },
+  {
+    "command_name": "openssl",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда криптографический инструментарий OpenSSL?",
+    "options": [
+      {
+        "text": "openssl",
+        "correct": true
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      }
+    ],
+    "explanation": "Криптографический инструментарий OpenSSL.",
+    "hints": [
+      "Посмотри описание команды openssl",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: openssl"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/openssl"
+  },
+  {
+    "command_name": "lynis",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда проводит аудит безопасности системы?",
+    "options": [
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      },
+      {
+        "text": "lynis",
+        "correct": true
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      }
+    ],
+    "explanation": "Проводит аудит безопасности системы.",
+    "hints": [
+      "Посмотри описание команды lynis",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lynis"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/lynis"
+  },
+  {
+    "command_name": "rkhunter",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сканирует систему на наличие руткитов и вредоносного ПО?",
+    "options": [
+      {
+        "text": "rkhunter",
+        "correct": true
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      }
+    ],
+    "explanation": "Сканирует систему на наличие руткитов и вредоносного ПО.",
+    "hints": [
+      "Посмотри описание команды rkhunter",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: rkhunter"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/rkhunter"
+  },
+  {
+    "command_name": "aide",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда система обнаружения изменений в файлах (HIDS)?",
+    "options": [
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      },
+      {
+        "text": "aide",
+        "correct": true
+      }
+    ],
+    "explanation": "Система обнаружения изменений в файлах (HIDS).",
+    "hints": [
+      "Посмотри описание команды aide",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: aide"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/aide"
+  },
+  {
+    "command_name": "clamscan",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда антивирусный сканер ClamAV?",
+    "options": [
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "clamscan",
+        "correct": true
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      }
+    ],
+    "explanation": "Антивирусный сканер ClamAV.",
+    "hints": [
+      "Посмотри описание команды clamscan",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: clamscan"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/clamscan"
+  },
+  {
+    "command_name": "getenforce",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает текущий режим SELinux?",
+    "options": [
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      },
+      {
+        "text": "getenforce",
+        "correct": true
+      }
+    ],
+    "explanation": "Показывает текущий режим SELinux.",
+    "hints": [
+      "Посмотри описание команды getenforce",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: getenforce"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/getenforce"
+  },
+  {
+    "command_name": "setenforce",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда изменяет режим SELinux на лету?",
+    "options": [
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "setenforce",
+        "correct": true
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      }
+    ],
+    "explanation": "Изменяет режим SELinux на лету.",
+    "hints": [
+      "Посмотри описание команды setenforce",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: setenforce"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/setenforce"
+  },
+  {
+    "command_name": "semanage",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет политиками SELinux (порты, контексты и т.д.)?",
+    "options": [
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "semanage",
+        "correct": true
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет политиками SELinux (порты, контексты и т.д.).",
+    "hints": [
+      "Посмотри описание команды semanage",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: semanage"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/semanage"
+  },
+  {
+    "command_name": "restorecon",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда восстанавливает контекст SELinux для файлов?",
+    "options": [
+      {
+        "text": "restorecon",
+        "correct": true
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      },
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      }
+    ],
+    "explanation": "Восстанавливает контекст SELinux для файлов.",
+    "hints": [
+      "Посмотри описание команды restorecon",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: restorecon"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/restorecon"
+  },
+  {
+    "command_name": "ufw",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда упрощённый интерфейс для управления межсетевым экраном (iptables)?",
+    "options": [
+      {
+        "text": "fail2ban-client",
+        "correct": false
+      },
+      {
+        "text": "ausearch",
+        "correct": false
+      },
+      {
+        "text": "ufw",
+        "correct": true
+      },
+      {
+        "text": "auditctl",
+        "correct": false
+      }
+    ],
+    "explanation": "Упрощённый интерфейс для управления межсетевым экраном (iptables).",
+    "hints": [
+      "Посмотри описание команды ufw",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ufw"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/ufw"
+  },
+  {
+    "command_name": "alias",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда создаёт псевдоним для команды?",
+    "options": [
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "clear",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": true
+      }
+    ],
+    "explanation": "Создаёт псевдоним для команды.",
+    "hints": [
+      "Посмотри описание команды alias",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: alias"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/alias"
+  },
+  {
+    "command_name": "bc",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда калькулятор произвольной точности в командной строке?",
+    "options": [
+      {
+        "text": "bc",
+        "correct": true
+      },
+      {
+        "text": "clear",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      }
+    ],
+    "explanation": "Калькулятор произвольной точности в командной строке.",
+    "hints": [
+      "Посмотри описание команды bc",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: bc"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/bc"
+  },
+  {
+    "command_name": "cal",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда отображает календарь?",
+    "options": [
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "clear",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": true
+      }
+    ],
+    "explanation": "Отображает календарь.",
+    "hints": [
+      "Посмотри описание команды cal",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: cal"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/cal"
+  },
+  {
+    "command_name": "clear",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда очищает экран терминала?",
+    "options": [
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "clear",
+        "correct": true
+      }
+    ],
+    "explanation": "Очищает экран терминала.",
+    "hints": [
+      "Посмотри описание команды clear",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: clear"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/clear"
+  },
+  {
+    "command_name": "date",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит или устанавливает системную дату и время?",
+    "options": [
+      {
+        "text": "date",
+        "correct": true
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит или устанавливает системную дату и время.",
+    "hints": [
+      "Посмотри описание команды date",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: date"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/date"
+  },
+  {
+    "command_name": "dc",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда калькулятор с обратной польской нотацией?",
+    "options": [
+      {
+        "text": "dc",
+        "correct": true
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Калькулятор с обратной польской нотацией.",
+    "hints": [
+      "Посмотри описание команды dc",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: dc"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/dc"
+  },
+  {
+    "command_name": "echo",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит текст или переменные на стандартный вывод?",
+    "options": [
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "echo",
+        "correct": true
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит текст или переменные на стандартный вывод.",
+    "hints": [
+      "Посмотри описание команды echo",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: echo"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/echo"
+  },
+  {
+    "command_name": "exec",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда заменяет текущую оболочку указанной командой?",
+    "options": [
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "exec",
+        "correct": true
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Заменяет текущую оболочку указанной командой.",
+    "hints": [
+      "Посмотри описание команды exec",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: exec"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/exec"
+  },
+  {
+    "command_name": "fc",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда редактирует и повторно выполняет команды из истории?",
+    "options": [
+      {
+        "text": "fc",
+        "correct": true
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      }
+    ],
+    "explanation": "Редактирует и повторно выполняет команды из истории.",
+    "hints": [
+      "Посмотри описание команды fc",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: fc"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/fc"
+  },
+  {
+    "command_name": "help",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит справку по встроенным командам оболочки?",
+    "options": [
+      {
+        "text": "help",
+        "correct": true
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит справку по встроенным командам оболочки.",
+    "hints": [
+      "Посмотри описание команды help",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: help"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/help"
+  },
+  {
+    "command_name": "history",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает историю команд текущей сессии?",
+    "options": [
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "history",
+        "correct": true
+      }
+    ],
+    "explanation": "Показывает историю команд текущей сессии.",
+    "hints": [
+      "Посмотри описание команды history",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: history"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/history"
+  },
+  {
+    "command_name": "info",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда читает документацию в формате Info (альтернатива man)?",
+    "options": [
+      {
+        "text": "info",
+        "correct": true
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      }
+    ],
+    "explanation": "Читает документацию в формате Info (альтернатива man).",
+    "hints": [
+      "Посмотри описание команды info",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: info"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/info"
+  },
+  {
+    "command_name": "printf",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда форматирует и выводит данные (аналог printf в C)?",
+    "options": [
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "printf",
+        "correct": true
+      },
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      }
+    ],
+    "explanation": "Форматирует и выводит данные (аналог printf в C).",
+    "hints": [
+      "Посмотри описание команды printf",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: printf"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/printf"
+  },
+  {
+    "command_name": "read",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда читает строку из стандартного ввода и присваивает переменной?",
+    "options": [
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "read",
+        "correct": true
+      },
+      {
+        "text": "alias",
+        "correct": false
+      }
+    ],
+    "explanation": "Читает строку из стандартного ввода и присваивает переменной.",
+    "hints": [
+      "Посмотри описание команды read",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: read"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/read"
+  },
+  {
+    "command_name": "reboot",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда перезагружает систему?",
+    "options": [
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "reboot",
+        "correct": true
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Перезагружает систему.",
+    "hints": [
+      "Посмотри описание команды reboot",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: reboot"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/reboot"
+  },
+  {
+    "command_name": "set",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда устанавливает или отображает параметры оболочки и переменные?",
+    "options": [
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "set",
+        "correct": true
+      },
+      {
+        "text": "alias",
+        "correct": false
+      }
+    ],
+    "explanation": "Устанавливает или отображает параметры оболочки и переменные.",
+    "hints": [
+      "Посмотри описание команды set",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: set"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/set"
+  },
+  {
+    "command_name": "shutdown",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выключает или перезагружает систему?",
+    "options": [
+      {
+        "text": "shutdown",
+        "correct": true
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Выключает или перезагружает систему.",
+    "hints": [
+      "Посмотри описание команды shutdown",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: shutdown"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/shutdown"
+  },
+  {
+    "command_name": "sleep",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда приостанавливает выполнение на заданное время?",
+    "options": [
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "sleep",
+        "correct": true
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Приостанавливает выполнение на заданное время.",
+    "hints": [
+      "Посмотри описание команды sleep",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: sleep"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/sleep"
+  },
+  {
+    "command_name": "source",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выполняет команды из файла в текущей оболочке?",
+    "options": [
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "source",
+        "correct": true
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Выполняет команды из файла в текущей оболочке.",
+    "hints": [
+      "Посмотри описание команды source",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: source"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/source"
+  },
+  {
+    "command_name": "test",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда проверяет условие и возвращает код возврата?",
+    "options": [
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "test",
+        "correct": true
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Проверяет условие и возвращает код возврата.",
+    "hints": [
+      "Посмотри описание команды test",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: test"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/test"
+  },
+  {
+    "command_name": "time",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда измеряет время выполнения команды?",
+    "options": [
+      {
+        "text": "time",
+        "correct": true
+      },
+      {
+        "text": "cal",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "bc",
+        "correct": false
+      }
+    ],
+    "explanation": "Измеряет время выполнения команды.",
+    "hints": [
+      "Посмотри описание команды time",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: time"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/time"
+  },
+  {
+    "command_name": "type",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает, как интерпретируется имя команды (алиас, встроенная, внешняя)?",
+    "options": [
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "type",
+        "correct": true
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает, как интерпретируется имя команды (алиас, встроенная, внешняя).",
+    "hints": [
+      "Посмотри описание команды type",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: type"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/type"
+  },
+  {
+    "command_name": "unalias",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда удаляет ранее определённый псевдоним?",
+    "options": [
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "unalias",
+        "correct": true
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Удаляет ранее определённый псевдоним.",
+    "hints": [
+      "Посмотри описание команды unalias",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: unalias"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/unalias"
+  },
+  {
+    "command_name": "unset",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда удаляет переменную или функцию оболочки?",
+    "options": [
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "unset",
+        "correct": true
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Удаляет переменную или функцию оболочки.",
+    "hints": [
+      "Посмотри описание команды unset",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: unset"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/unset"
+  },
+  {
+    "command_name": "watch",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда периодически выполняет команду и показывает её вывод?",
+    "options": [
+      {
+        "text": "watch",
+        "correct": true
+      },
+      {
+        "text": "bc",
+        "correct": false
+      },
+      {
+        "text": "alias",
+        "correct": false
+      },
+      {
+        "text": "cal",
+        "correct": false
+      }
+    ],
+    "explanation": "Периодически выполняет команду и показывает её вывод.",
+    "hints": [
+      "Посмотри описание команды watch",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: watch"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/watch"
+  },
+  {
+    "command_name": "dmidecode",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит информацию об оборудовании из таблицы DMI?",
+    "options": [
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": true
+      },
+      {
+        "text": "lscpu",
+        "correct": false
+      },
+      {
+        "text": "hostname",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит информацию об оборудовании из таблицы DMI.",
+    "hints": [
+      "Посмотри описание команды dmidecode",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: dmidecode"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/dmidecode"
+  },
+  {
+    "command_name": "hostname",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает или устанавливает имя хоста?",
+    "options": [
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "lscpu",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "hostname",
+        "correct": true
+      }
+    ],
+    "explanation": "Показывает или устанавливает имя хоста.",
+    "hints": [
+      "Посмотри описание команды hostname",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: hostname"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/hostname"
+  },
+  {
+    "command_name": "lsblk",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит информацию о блочных устройствах (дисках, разделах)?",
+    "options": [
+      {
+        "text": "lscpu",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "hostname",
+        "correct": false
+      },
+      {
+        "text": "lsblk",
+        "correct": true
+      }
+    ],
+    "explanation": "Выводит информацию о блочных устройствах (дисках, разделах).",
+    "hints": [
+      "Посмотри описание команды lsblk",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lsblk"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/lsblk"
+  },
+  {
+    "command_name": "lscpu",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает информацию о процессоре и архитектуре?",
+    "options": [
+      {
+        "text": "hostname",
+        "correct": false
+      },
+      {
+        "text": "lscpu",
+        "correct": true
+      },
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает информацию о процессоре и архитектуре.",
+    "hints": [
+      "Посмотри описание команды lscpu",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lscpu"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/lscpu"
+  },
+  {
+    "command_name": "lshw",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит подробную информацию о конфигурации оборудования?",
+    "options": [
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "hostname",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "lshw",
+        "correct": true
+      }
+    ],
+    "explanation": "Выводит подробную информацию о конфигурации оборудования.",
+    "hints": [
+      "Посмотри описание команды lshw",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lshw"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/lshw"
+  },
+  {
+    "command_name": "lsmod",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает загруженные модули ядра?",
+    "options": [
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "lsmod",
+        "correct": true
+      },
+      {
+        "text": "hostname",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает загруженные модули ядра.",
+    "hints": [
+      "Посмотри описание команды lsmod",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lsmod"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/lsmod"
+  },
+  {
+    "command_name": "lspci",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит информацию о PCI-устройствах?",
+    "options": [
+      {
+        "text": "lspci",
+        "correct": true
+      },
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "hostname",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит информацию о PCI-устройствах.",
+    "hints": [
+      "Посмотри описание команды lspci",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lspci"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/lspci"
+  },
+  {
+    "command_name": "lsusb",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит информацию о USB-устройствах?",
+    "options": [
+      {
+        "text": "lsusb",
+        "correct": true
+      },
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "hostname",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит информацию о USB-устройствах.",
+    "hints": [
+      "Посмотри описание команды lsusb",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lsusb"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/lsusb"
+  },
+  {
+    "command_name": "modprobe",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда добавляет или удаляет модули ядра?",
+    "options": [
+      {
+        "text": "hostname",
+        "correct": false
+      },
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "modprobe",
+        "correct": true
+      }
+    ],
+    "explanation": "Добавляет или удаляет модули ядра.",
+    "hints": [
+      "Посмотри описание команды modprobe",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: modprobe"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/modprobe"
+  },
+  {
+    "command_name": "sysctl",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда настраивает параметры ядра во время выполнения?",
+    "options": [
+      {
+        "text": "hostname",
+        "correct": false
+      },
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "sysctl",
+        "correct": true
+      }
+    ],
+    "explanation": "Настраивает параметры ядра во время выполнения.",
+    "hints": [
+      "Посмотри описание команды sysctl",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: sysctl"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/sysctl"
+  },
+  {
+    "command_name": "modinfo",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит информацию о модуле ядра?",
+    "options": [
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "hostname",
+        "correct": false
+      },
+      {
+        "text": "modinfo",
+        "correct": true
+      }
+    ],
+    "explanation": "Выводит информацию о модуле ядра.",
+    "hints": [
+      "Посмотри описание команды modinfo",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: modinfo"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/modinfo"
+  },
+  {
+    "command_name": "depmod",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда генерирует файлы зависимостей для модулей ядра?",
+    "options": [
+      {
+        "text": "dmidecode",
+        "correct": false
+      },
+      {
+        "text": "hostname",
+        "correct": false
+      },
+      {
+        "text": "lsblk",
+        "correct": false
+      },
+      {
+        "text": "depmod",
+        "correct": true
+      }
+    ],
+    "explanation": "Генерирует файлы зависимостей для модулей ядра.",
+    "hints": [
+      "Посмотри описание команды depmod",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: depmod"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/depmod"
+  },
+  {
+    "command_name": "awk",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сканирует и обрабатывает текстовые файлы по шаблонам?",
+    "options": [
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "cut",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": true
+      }
+    ],
+    "explanation": "Сканирует и обрабатывает текстовые файлы по шаблонам.",
+    "hints": [
+      "Посмотри описание команды awk",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: awk"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/awk"
+  },
+  {
+    "command_name": "comm",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сравнивает два отсортированных файла построчно?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "cut",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": true
+      },
+      {
+        "text": "awk",
+        "correct": false
+      }
+    ],
+    "explanation": "Сравнивает два отсортированных файла построчно.",
+    "hints": [
+      "Посмотри описание команды comm",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: comm"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/comm"
+  },
+  {
+    "command_name": "csplit",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда разделяет файл на части по заданным шаблонам?",
+    "options": [
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "cut",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": true
+      }
+    ],
+    "explanation": "Разделяет файл на части по заданным шаблонам.",
+    "hints": [
+      "Посмотри описание команды csplit",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: csplit"
+    ],
+    "difficulty": "advanced",
+    "doc_link": "https://linux.die.net/man/1/csplit"
+  },
+  {
+    "command_name": "cut",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда вырезает определённые поля или колонки из строк?",
+    "options": [
+      {
+        "text": "cut",
+        "correct": true
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      }
+    ],
+    "explanation": "Вырезает определённые поля или колонки из строк.",
+    "hints": [
+      "Посмотри описание команды cut",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: cut"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/cut"
+  },
+  {
+    "command_name": "expand",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда заменяет символы табуляции пробелами?",
+    "options": [
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "expand",
+        "correct": true
+      },
+      {
+        "text": "comm",
+        "correct": false
+      }
+    ],
+    "explanation": "Заменяет символы табуляции пробелами.",
+    "hints": [
+      "Посмотри описание команды expand",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: expand"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/expand"
+  },
+  {
+    "command_name": "fmt",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда форматирует абзацы текста?",
+    "options": [
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "fmt",
+        "correct": true
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      }
+    ],
+    "explanation": "Форматирует абзацы текста.",
+    "hints": [
+      "Посмотри описание команды fmt",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: fmt"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/fmt"
+  },
+  {
+    "command_name": "fold",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда разбивает длинные строки на несколько коротких?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "fold",
+        "correct": true
+      }
+    ],
+    "explanation": "Разбивает длинные строки на несколько коротких.",
+    "hints": [
+      "Посмотри описание команды fold",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: fold"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/fold"
+  },
+  {
+    "command_name": "head",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит первые строки файла?",
+    "options": [
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "head",
+        "correct": true
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит первые строки файла.",
+    "hints": [
+      "Посмотри описание команды head",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: head"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/head"
+  },
+  {
+    "command_name": "join",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда объединяет строки двух файлов по общему полю?",
+    "options": [
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "join",
+        "correct": true
+      }
+    ],
+    "explanation": "Объединяет строки двух файлов по общему полю.",
+    "hints": [
+      "Посмотри описание команды join",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: join"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/join"
+  },
+  {
+    "command_name": "jq",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда обрабатывает и фильтрует JSON-данные?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "jq",
+        "correct": true
+      }
+    ],
+    "explanation": "Обрабатывает и фильтрует JSON-данные.",
+    "hints": [
+      "Посмотри описание команды jq",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: jq"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/jq"
+  },
+  {
+    "command_name": "more",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда постранично отображает содержимое файла?",
+    "options": [
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "more",
+        "correct": true
+      }
+    ],
+    "explanation": "Постранично отображает содержимое файла.",
+    "hints": [
+      "Посмотри описание команды more",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: more"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/more"
+  },
+  {
+    "command_name": "nl",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда нумерует строки файла?",
+    "options": [
+      {
+        "text": "nl",
+        "correct": true
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      }
+    ],
+    "explanation": "Нумерует строки файла.",
+    "hints": [
+      "Посмотри описание команды nl",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: nl"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/nl"
+  },
+  {
+    "command_name": "paste",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда объединяет строки файлов горизонтально (в столбцы)?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "paste",
+        "correct": true
+      },
+      {
+        "text": "comm",
+        "correct": false
+      }
+    ],
+    "explanation": "Объединяет строки файлов горизонтально (в столбцы).",
+    "hints": [
+      "Посмотри описание команды paste",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: paste"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/paste"
+  },
+  {
+    "command_name": "patch",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда применяет diff-файл к оригиналу?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "patch",
+        "correct": true
+      }
+    ],
+    "explanation": "Применяет diff-файл к оригиналу.",
+    "hints": [
+      "Посмотри описание команды patch",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: patch"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/patch"
+  },
+  {
+    "command_name": "pr",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда форматирует файл для печати (страницы, колонки)?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "pr",
+        "correct": true
+      }
+    ],
+    "explanation": "Форматирует файл для печати (страницы, колонки).",
+    "hints": [
+      "Посмотри описание команды pr",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: pr"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/pr"
+  },
+  {
+    "command_name": "sed",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда потоковый редактор для фильтрации и преобразования текста?",
+    "options": [
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "sed",
+        "correct": true
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      }
+    ],
+    "explanation": "Потоковый редактор для фильтрации и преобразования текста.",
+    "hints": [
+      "Посмотри описание команды sed",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: sed"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/sed"
+  },
+  {
+    "command_name": "sort",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сортирует строки в файле?",
+    "options": [
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "sort",
+        "correct": true
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      }
+    ],
+    "explanation": "Сортирует строки в файле.",
+    "hints": [
+      "Посмотри описание команды sort",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: sort"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/sort"
+  },
+  {
+    "command_name": "split",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда разбивает файл на части заданного размера или по количеству строк?",
+    "options": [
+      {
+        "text": "split",
+        "correct": true
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      }
+    ],
+    "explanation": "Разбивает файл на части заданного размера или по количеству строк.",
+    "hints": [
+      "Посмотри описание команды split",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: split"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/split"
+  },
+  {
+    "command_name": "tail",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит последние строки файла?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "tail",
+        "correct": true
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит последние строки файла.",
+    "hints": [
+      "Посмотри описание команды tail",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tail"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/tail"
+  },
+  {
+    "command_name": "tee",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда читает из stdin и записывает одновременно в stdout и файл(ы)?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "tee",
+        "correct": true
+      }
+    ],
+    "explanation": "Читает из stdin и записывает одновременно в stdout и файл(ы).",
+    "hints": [
+      "Посмотри описание команды tee",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tee"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/tee"
+  },
+  {
+    "command_name": "tr",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда переводит или удаляет символы?",
+    "options": [
+      {
+        "text": "tr",
+        "correct": true
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      }
+    ],
+    "explanation": "Переводит или удаляет символы.",
+    "hints": [
+      "Посмотри описание команды tr",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: tr"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/tr"
+  },
+  {
+    "command_name": "unexpand",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда заменяет пробелы символами табуляции?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "unexpand",
+        "correct": true
+      },
+      {
+        "text": "comm",
+        "correct": false
+      }
+    ],
+    "explanation": "Заменяет пробелы символами табуляции.",
+    "hints": [
+      "Посмотри описание команды unexpand",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: unexpand"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/unexpand"
+  },
+  {
+    "command_name": "uniq",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда сообщает или удаляет повторяющиеся строки (обычно после sort)?",
+    "options": [
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "uniq",
+        "correct": true
+      },
+      {
+        "text": "comm",
+        "correct": false
+      }
+    ],
+    "explanation": "Сообщает или удаляет повторяющиеся строки (обычно после sort).",
+    "hints": [
+      "Посмотри описание команды uniq",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: uniq"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/uniq"
+  },
+  {
+    "command_name": "wc",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда подсчитывает строки, слова и байты в файле?",
+    "options": [
+      {
+        "text": "wc",
+        "correct": true
+      },
+      {
+        "text": "comm",
+        "correct": false
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      }
+    ],
+    "explanation": "Подсчитывает строки, слова и байты в файле.",
+    "hints": [
+      "Посмотри описание команды wc",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: wc"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/wc"
+  },
+  {
+    "command_name": "xargs",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда строит и выполняет команды из стандартного ввода?",
+    "options": [
+      {
+        "text": "xargs",
+        "correct": true
+      },
+      {
+        "text": "csplit",
+        "correct": false
+      },
+      {
+        "text": "awk",
+        "correct": false
+      },
+      {
+        "text": "comm",
+        "correct": false
+      }
+    ],
+    "explanation": "Строит и выполняет команды из стандартного ввода.",
+    "hints": [
+      "Посмотри описание команды xargs",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: xargs"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/xargs"
+  },
+  {
+    "command_name": "adduser",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда добавляет нового пользователя в систему (интерактивно)?",
+    "options": [
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "groupadd",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "adduser",
+        "correct": true
+      }
+    ],
+    "explanation": "Добавляет нового пользователя в систему (интерактивно).",
+    "hints": [
+      "Посмотри описание команды adduser",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: adduser"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/adduser"
+  },
+  {
+    "command_name": "chage",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда изменяет информацию о сроке действия пароля пользователя?",
+    "options": [
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "groupadd",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": true
+      }
+    ],
+    "explanation": "Изменяет информацию о сроке действия пароля пользователя.",
+    "hints": [
+      "Посмотри описание команды chage",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: chage"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/chage"
+  },
+  {
+    "command_name": "deluser",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда удаляет пользователя из системы?",
+    "options": [
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": true
+      },
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "groupadd",
+        "correct": false
+      }
+    ],
+    "explanation": "Удаляет пользователя из системы.",
+    "hints": [
+      "Посмотри описание команды deluser",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: deluser"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/deluser"
+  },
+  {
+    "command_name": "groupadd",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда создаёт новую группу?",
+    "options": [
+      {
+        "text": "groupadd",
+        "correct": true
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      }
+    ],
+    "explanation": "Создаёт новую группу.",
+    "hints": [
+      "Посмотри описание команды groupadd",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: groupadd"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/groupadd"
+  },
+  {
+    "command_name": "groupdel",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда удаляет группу?",
+    "options": [
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "groupdel",
+        "correct": true
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      }
+    ],
+    "explanation": "Удаляет группу.",
+    "hints": [
+      "Посмотри описание команды groupdel",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: groupdel"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/groupdel"
+  },
+  {
+    "command_name": "groupmod",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда изменяет параметры группы?",
+    "options": [
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "groupmod",
+        "correct": true
+      },
+      {
+        "text": "chage",
+        "correct": false
+      }
+    ],
+    "explanation": "Изменяет параметры группы.",
+    "hints": [
+      "Посмотри описание команды groupmod",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: groupmod"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/groupmod"
+  },
+  {
+    "command_name": "groups",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает группы, в которые входит пользователь?",
+    "options": [
+      {
+        "text": "groups",
+        "correct": true
+      },
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает группы, в которые входит пользователь.",
+    "hints": [
+      "Посмотри описание команды groups",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: groups"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/groups"
+  },
+  {
+    "command_name": "id",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выводит идентификаторы пользователя (UID, GID) и группы?",
+    "options": [
+      {
+        "text": "id",
+        "correct": true
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      }
+    ],
+    "explanation": "Выводит идентификаторы пользователя (UID, GID) и группы.",
+    "hints": [
+      "Посмотри описание команды id",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: id"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/id"
+  },
+  {
+    "command_name": "last",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает историю входов пользователей в систему?",
+    "options": [
+      {
+        "text": "last",
+        "correct": true
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает историю входов пользователей в систему.",
+    "hints": [
+      "Посмотри описание команды last",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: last"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/last"
+  },
+  {
+    "command_name": "lastb",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает историю неудачных попыток входа?",
+    "options": [
+      {
+        "text": "lastb",
+        "correct": true
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает историю неудачных попыток входа.",
+    "hints": [
+      "Посмотри описание команды lastb",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: lastb"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/lastb"
+  },
+  {
+    "command_name": "newgrp",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда входит в новую группу (меняет текущую группу)?",
+    "options": [
+      {
+        "text": "newgrp",
+        "correct": true
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      }
+    ],
+    "explanation": "Входит в новую группу (меняет текущую группу).",
+    "hints": [
+      "Посмотри описание команды newgrp",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: newgrp"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/newgrp"
+  },
+  {
+    "command_name": "passwd",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда изменяет пароль пользователя?",
+    "options": [
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "passwd",
+        "correct": true
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      }
+    ],
+    "explanation": "Изменяет пароль пользователя.",
+    "hints": [
+      "Посмотри описание команды passwd",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: passwd"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/passwd"
+  },
+  {
+    "command_name": "su",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда позволяет сменить пользователя (по умолчанию на root)?",
+    "options": [
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "su",
+        "correct": true
+      },
+      {
+        "text": "chage",
+        "correct": false
+      }
+    ],
+    "explanation": "Позволяет сменить пользователя (по умолчанию на root).",
+    "hints": [
+      "Посмотри описание команды su",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: su"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/su"
+  },
+  {
+    "command_name": "sudo",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда выполняет команду от имени другого пользователя (обычно root)?",
+    "options": [
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "sudo",
+        "correct": true
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      }
+    ],
+    "explanation": "Выполняет команду от имени другого пользователя (обычно root).",
+    "hints": [
+      "Посмотри описание команды sudo",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: sudo"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/sudo"
+  },
+  {
+    "command_name": "ulimit",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда устанавливает или показывает ограничения ресурсов для пользователя?",
+    "options": [
+      {
+        "text": "ulimit",
+        "correct": true
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      }
+    ],
+    "explanation": "Устанавливает или показывает ограничения ресурсов для пользователя.",
+    "hints": [
+      "Посмотри описание команды ulimit",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: ulimit"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/ulimit"
+  },
+  {
+    "command_name": "useradd",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда создаёт нового пользователя (низкоуровневая утилита)?",
+    "options": [
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "useradd",
+        "correct": true
+      }
+    ],
+    "explanation": "Создаёт нового пользователя (низкоуровневая утилита).",
+    "hints": [
+      "Посмотри описание команды useradd",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: useradd"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/useradd"
+  },
+  {
+    "command_name": "userdel",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда удаляет пользователя?",
+    "options": [
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "userdel",
+        "correct": true
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "adduser",
+        "correct": false
+      }
+    ],
+    "explanation": "Удаляет пользователя.",
+    "hints": [
+      "Посмотри описание команды userdel",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: userdel"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/userdel"
+  },
+  {
+    "command_name": "usermod",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда изменяет параметры учётной записи пользователя?",
+    "options": [
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "usermod",
+        "correct": true
+      },
+      {
+        "text": "chage",
+        "correct": false
+      }
+    ],
+    "explanation": "Изменяет параметры учётной записи пользователя.",
+    "hints": [
+      "Посмотри описание команды usermod",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: usermod"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/usermod"
+  },
+  {
+    "command_name": "visudo",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда безопасно редактирует файл sudoers?",
+    "options": [
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "visudo",
+        "correct": true
+      },
+      {
+        "text": "chage",
+        "correct": false
+      }
+    ],
+    "explanation": "Безопасно редактирует файл sudoers.",
+    "hints": [
+      "Посмотри описание команды visudo",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: visudo"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/visudo"
+  },
+  {
+    "command_name": "w",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает, кто вошёл в систему и что они делают?",
+    "options": [
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "w",
+        "correct": true
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает, кто вошёл в систему и что они делают.",
+    "hints": [
+      "Посмотри описание команды w",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: w"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/w"
+  },
+  {
+    "command_name": "who",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда показывает список вошедших пользователей?",
+    "options": [
+      {
+        "text": "adduser",
+        "correct": false
+      },
+      {
+        "text": "chage",
+        "correct": false
+      },
+      {
+        "text": "who",
+        "correct": true
+      },
+      {
+        "text": "deluser",
+        "correct": false
+      }
+    ],
+    "explanation": "Показывает список вошедших пользователей.",
+    "hints": [
+      "Посмотри описание команды who",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: who"
+    ],
+    "difficulty": "beginner",
+    "doc_link": "https://linux.die.net/man/1/who"
+  },
+  {
+    "command_name": "firewall-cmd",
+    "exercise_type": "multiple_choice",
+    "task": "Какая команда управляет правилами межсетевого экрана firewalld?",
+    "options": [
+      {
+        "text": "firewall-cmd",
+        "correct": true
+      },
+      {
+        "text": "dig",
+        "correct": false
+      },
+      {
+        "text": "arp",
+        "correct": false
+      },
+      {
+        "text": "curl",
+        "correct": false
+      }
+    ],
+    "explanation": "Управляет правилами межсетевого экрана firewalld.",
+    "hints": [
+      "Посмотри описание команды firewall-cmd",
+      "Вспомни типичные опции из этой категории",
+      "Правильный ответ: firewall-cmd"
+    ],
+    "difficulty": "intermediate",
+    "doc_link": "https://linux.die.net/man/1/firewall-cmd"
+  }
+]

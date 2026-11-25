@@ -1,0 +1,45 @@
+name: archive_zip_create
+description: Создай zip-архив файла {file_name} с именем {archive_name}.zip. Архив
+  должен содержать файл {file_name}.
+themes:
+- archive-zip
+- compression
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/{file_name} /home/sandbox/{archive_name}.zip
+
+  echo "{content}" > /home/sandbox/{file_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{archive_name}.zip ]; then\n  if python3 -m zipfile\
+  \ -l /home/sandbox/{archive_name}.zip | grep -q \"{file_name}\"; then\n    echo\
+  \ \"Zip-архив создан и содержит файл\"\n    exit 0\n  fi\nfi\necho \"Zip-архив не\
+  \ создан или не содержит файл\"\nexit 1\n"
+solve_cmd: 'cd /home/sandbox && python3 -m zipfile -c {archive_name}.zip {file_name}
+
+  '
+params:
+  file_name:
+    type: choice
+    options:
+    - report.pdf
+    - photo.jpg
+    - data.csv
+  archive_name:
+    type: choice
+    options:
+    - report_bundle
+    - photo_archive
+    - data_pack
+  content:
+    type: choice
+    options:
+    - PDF content
+    - JPEG bytes
+    - csv,data
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

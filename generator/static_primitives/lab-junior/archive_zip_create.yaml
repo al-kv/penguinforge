@@ -1,0 +1,26 @@
+name: archive_zip_create
+description: Создай zip-архив файла testfile.txt с именем archive.tar.gz.zip. Архив
+  должен содержать файл testfile.txt.
+themes:
+- archive-zip
+- compression
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt /home/sandbox/archive.tar.gz.zip
+
+  echo "Hello" > /home/sandbox/testfile.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/archive.tar.gz.zip ]; then\n  if python3 -m zipfile\
+  \ -l /home/sandbox/archive.tar.gz.zip | grep -q \"testfile.txt\"; then\n    echo\
+  \ \"Zip-архив создан и содержит файл\"\n    exit 0\n  fi\nfi\necho \"Zip-архив не\
+  \ создан или не содержит файл\"\nexit 1\n"
+solve_cmd: 'cd /home/sandbox && python3 -m zipfile -c archive.tar.gz.zip testfile.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

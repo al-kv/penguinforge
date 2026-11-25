@@ -1,0 +1,25 @@
+name: disks_umount_tmpfs
+description: "Удали из /etc/fstab запись авто-монтирования tmpfs для /mnt/data — этот каталог больше не нужен"
+themes:
+- disks-umount
+- filesystem
+- fstab
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: |
+  sudo mkdir -p /mnt/data
+  sudo sed -i '\|/mnt/data|d' /etc/fstab
+  echo "tmpfs /mnt/data tmpfs rw,size=20M 0 0" | sudo tee -a /etc/fstab
+check_cmd: |
+  if grep -qE "^tmpfs[[:space:]]+/mnt/data" /etc/fstab; then
+    echo "FAIL: запись для /mnt/data всё ещё в fstab"
+    exit 1
+  fi
+  echo "OK: /etc/fstab не содержит записи для /mnt/data"
+  exit 0
+solve_cmd: sudo sed -i '\|/mnt/data|d' /etc/fstab
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

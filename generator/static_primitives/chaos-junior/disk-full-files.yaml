@@ -1,0 +1,16 @@
+name: disk-full-files
+description: Диск заполнен большим файлом
+themes:
+- disk
+- cleanup
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: sudo fallocate -l 100M target.txt
+check_cmd: "if [ ! -e target.txt ]; then\n  echo \"Файл target.txt удалён\"\n  exit\
+  \ 0\nelse\n  echo \"Файл target.txt всё ещё существует\"\n  exit 1\nfi\n"
+fix_cmd: sudo rm -f target.txt
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

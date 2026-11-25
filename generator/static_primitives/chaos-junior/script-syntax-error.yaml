@@ -1,0 +1,24 @@
+name: script-syntax-error
+description: В скрипте синтаксическая ошибка
+themes:
+- scripts
+- syntax
+- troubleshooting
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: 'printf ''#!/bin/bash\necho "unclosed\n'' | sudo tee /home/sandbox/script.sh
+  >/dev/null
+
+  sudo chmod +x /home/sandbox/script.sh
+
+  '
+check_cmd: "if sudo bash -n /home/sandbox/script.sh &>/dev/null; then\n  echo \"Синтаксис\
+  \ корректен\"\n  exit 0\nelse\n  echo \"Синтаксическая ошибка\"\n  exit 1\nfi\n"
+fix_cmd: 'sudo bash -c ''echo -e "#!/bin/bash\necho test" > /home/sandbox/script.sh''
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

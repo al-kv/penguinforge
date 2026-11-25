@@ -1,0 +1,17 @@
+name: dns-broken
+description: В /etc/resolv.conf указан неверный DNS-сервер
+themes:
+- network
+- dns
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: sudo sh -c 'echo "nameserver 127.0.0.1" > /etc/resolv.conf'
+check_cmd: "if grep -q '^nameserver 8.8.8.8' /etc/resolv.conf; then\n  echo \"DNS-сервер\
+  \ 8.8.8.8 прописан\"\n  exit 0\nelse\n  echo \"DNS-сервер 8.8.8.8 не найден в /etc/resolv.conf\"\
+  \n  exit 1\nfi\n"
+fix_cmd: sudo sh -c 'echo "nameserver 8.8.8.8" > /etc/resolv.conf'
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

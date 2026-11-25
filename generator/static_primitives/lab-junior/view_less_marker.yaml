@@ -1,0 +1,27 @@
+name: view_less_marker
+description: Используй команду less для просмотра файла source.txt. После просмотра
+  создай файл-маркер /home/sandbox/marker с текстом "viewed".
+themes:
+- view-less
+- filesystem
+- pager
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/source.txt /home/sandbox/marker
+
+  echo "line1" > /home/sandbox/source.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/marker ]; then\n  if grep -q \"viewed\"\
+  \ /home/sandbox/marker; then\n    echo \"Файл просмотрен (маркер создан)\"\
+  \n    exit 0\n  fi\nfi\necho \"Маркер не создан\"\nexit 1\n"
+solve_cmd: 'less /home/sandbox/source.txt >/dev/null 2>&1
+
+  echo "viewed" > /home/sandbox/marker
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

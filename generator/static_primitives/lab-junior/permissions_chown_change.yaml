@@ -1,0 +1,27 @@
+name: permissions_chown_change
+description: Измени владельца файла testfile.txt на пользователя root и группу root
+  с помощью chown (используй sudo).
+themes:
+- permissions-chown
+- permissions
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt
+
+  echo "content" > /home/sandbox/testfile.txt
+
+  sudo chown sandbox:sandbox /home/sandbox/testfile.txt
+
+  '
+check_cmd: "if [ \"$(stat -c %U:%G /home/sandbox/testfile.txt)\" = \"root:root\" ];\
+  \ then\n  echo \"Владелец изменён на root\"\n  exit 0\nelse\n  echo \"Владелец не\
+  \ root\"\n  exit 1\nfi\n"
+solve_cmd: 'sudo chown root:root /home/sandbox/testfile.txt
+
+  '
+required_capabilities: []
+privileged: true
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,30 @@
+name: disks_mount_tmpfs
+description: "Добавь в /etc/fstab запись для автоматического монтирования tmpfs в /mnt/data (size=20M)"
+themes:
+- disks-mount
+- filesystem
+- fstab
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: |
+  sudo mkdir -p /mnt/data
+  sudo sed -i '\|/mnt/data|d' /etc/fstab
+check_cmd: |
+  if ! grep -qE "^tmpfs[[:space:]]+/mnt/data[[:space:]]+tmpfs" /etc/fstab; then
+    echo "FAIL: /etc/fstab не содержит записи для tmpfs /mnt/data"
+    exit 1
+  fi
+  if ! grep -q "size=20M" /etc/fstab; then
+    echo "FAIL: в опциях не указан size=20M"
+    exit 1
+  fi
+  echo "OK: fstab содержит tmpfs /mnt/data с size=20M"
+  exit 0
+solve_cmd: |
+  sudo sed -i '\|/mnt/data|d' /etc/fstab
+  echo "tmpfs /mnt/data tmpfs rw,size=20M 0 0" | sudo tee -a /etc/fstab
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

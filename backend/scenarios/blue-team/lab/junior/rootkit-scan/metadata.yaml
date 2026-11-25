@@ -1,0 +1,7 @@
+sandbox_type: null
+required_capabilities:
+- SYS_ADMIN
+- SYS_PTRACE
+privileged: true
+requires_systemd: false
+difficulty_rank: 1

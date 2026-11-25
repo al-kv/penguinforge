@@ -1,0 +1,39 @@
+name: wrong-gateway
+description: "В /etc/network/interfaces указан неверный шлюз 10.255.255.254 — сервер не может выйти в интернет. Исправь gateway на 10.42.0.1"
+themes:
+- network
+- routing
+- configuration
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: |
+  sudo mkdir -p /etc/network
+  sudo tee /etc/network/interfaces > /dev/null <<EOF
+  auto lo
+  iface lo inet loopback
+
+  auto eth0
+  iface eth0 inet static
+      address 10.42.0.10
+      netmask 255.255.255.0
+      gateway 10.255.255.254
+  EOF
+check_cmd: |
+  if ! grep -q "gateway 10.42.0.1" /etc/network/interfaces; then
+    echo "FAIL: в конфиге нет шлюза 10.42.0.1"
+    echo "      строка с gateway: $(grep gateway /etc/network/interfaces)"
+    exit 1
+  fi
+  if grep -q "gateway 10.255.255.254" /etc/network/interfaces; then
+    echo "FAIL: всё ещё указан неверный шлюз"
+    exit 1
+  fi
+  echo "OK: шлюз 10.42.0.1"
+  exit 0
+fix_cmd: |
+  sudo sed -i 's|gateway 10.255.255.254|gateway 10.42.0.1|' /etc/network/interfaces
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

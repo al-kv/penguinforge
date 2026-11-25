@@ -1,0 +1,26 @@
+name: disks_df_report
+description: Выполни команду df для корневой файловой системы и сохрани её вывод в файл /home/sandbox/output.txt в домашнем каталоге.
+themes:
+- disks
+- filesystem
+- df
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: |
+  rm -f /home/sandbox/output.txt
+check_cmd: |
+  if [ -f /home/sandbox/output.txt ] && grep -q '/' /home/sandbox/output.txt; then
+    echo "Файл отчёта df корректен"
+    exit 0
+  else
+    echo "Файл отчёта df отсутствует или некорректен"
+    exit 1
+  fi
+solve_cmd: |
+  df -h / > /home/sandbox/output.txt
+params: {}
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

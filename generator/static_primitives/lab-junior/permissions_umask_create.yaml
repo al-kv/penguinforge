@@ -1,0 +1,29 @@
+name: permissions_umask_create
+description: Установи umask 022, затем создай файл testfile.txt и убедись, что его
+  права соответствуют ожидаемым (вычисляются автоматически).
+themes:
+- permissions-umask
+- permissions
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt
+
+  umask 0022
+
+  '
+check_cmd: "if [ -f /home/sandbox/testfile.txt ]; then\n  expected_mode=$(printf '%o'\
+  \ $(( 0666 & ~0022 )))\n  actual_mode=$(stat -c %a /home/sandbox/testfile.txt)\n\
+  \  if [ \"$actual_mode\" = \"$expected_mode\" ]; then\n    echo \"Umask применён,\
+  \ права верны\"\n    exit 0\n  fi\nfi\necho \"Файл не создан или права неверны\"\
+  \nexit 1\n"
+solve_cmd: 'umask 022
+
+  touch /home/sandbox/testfile.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

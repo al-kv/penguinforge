@@ -1,0 +1,38 @@
+name: archive_gzip_compress
+description: Сожми файл {file_name} при помощи gzip. Исходный файл должен быть удалён,
+  а создан файл {file_name}.gz.
+themes:
+- archive-gzip
+- compression
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/{file_name} /home/sandbox/{file_name}.gz
+
+  echo "{content}" > /home/sandbox/{file_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{file_name}.gz ] && ! [ -f /home/sandbox/{file_name}\
+  \ ]; then\n  echo \"Файл сжат корректно\"\n  exit 0\nelse\n  echo \"Сжатый файл\
+  \ отсутствует или исходный файл не удалён\"\n  exit 1\nfi\n"
+solve_cmd: 'gzip /home/sandbox/{file_name}
+
+  '
+params:
+  file_name:
+    type: choice
+    options:
+    - document.txt
+    - access.log
+    - readme.md
+  content:
+    type: choice
+    options:
+    - Some text
+    - Log line 1
+    - '# Header'
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

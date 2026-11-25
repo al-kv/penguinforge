@@ -1,0 +1,38 @@
+# values-kps.yaml
+alertmanager:
+  enabled: false
+
+grafana:
+  admin:
+    existingSecret: grafana-secrets
+    userKey: admin-user
+    passwordKey: admin-password
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: 100m
+    limits:
+      memory: "512Mi"
+      cpu: 200m
+  sidecar:
+    dashboards:
+      enabled: false
+    datasources:
+      enabled: false
+    alerts:
+      enabled: false
+  "grafana.ini":
+    server:
+      root_url: https://penguinforge.ru/grafana
+      serve_from_sub_path: true
+
+prometheus:
+  prometheusSpec:
+    resources:
+      requests:
+        memory: 256Mi
+        cpu: 100m
+      limits:
+        memory: 512Mi
+        cpu: 200m
+    serviceMonitorSelectorNilUsesHelmValues: false

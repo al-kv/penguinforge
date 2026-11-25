@@ -1,0 +1,125 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: linux-mastery
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      serviceAccountName: app-sa
+      terminationGracePeriodSeconds: 120
+      containers:
+      - name: app
+        image: linux-mastery-app:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: INTERNAL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: INTERNAL_TOKEN
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: DATABASE_URL
+        - name: REDIS_URL
+          value: redis://redis:6379/0
+        - name: JWT_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: JWT_SECRET_KEY
+        - name: DOMAIN
+          value: penguinforge.ru
+        - name: POSTGRES_USER
+          value: adminl
+        - name: POSTGRES_DB
+          value: linux_mastery
+        - name: POSTGRES_HOST
+          value: db
+        - name: POSTGRES_PORT
+          value: "5432"
+        - name: GEVENT_WEBSOCKET_COMPRESSION
+          value: "0"
+        - name: REGISTRATION_MODE
+          value: "invite_only"
+        - name: INVITE_CODE
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: INVITE_CODE
+        - name: ALLOW_PRIVILEGED_SANDBOXES
+          value: "0"
+        - name: USE_DOCKER_HEAVY
+          value: "0"
+        - name: PAGER
+          value: "cat"
+        - name: MANPAGER
+          value: "cat"
+        - name: MANOPT
+          value: "--no-hyphenation"
+        ports:
+        - containerPort: 5000
+        livenessProbe:
+          httpGet:
+            path: /ping
+            port: 5000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          failureThreshold: 5
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: generated-primitives
+          mountPath: /app/generated_primitives
+      volumes:
+      - name: generated-primitives
+        persistentVolumeClaim:
+          claimName: generated-primitives-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+  namespace: linux-mastery
+  labels:
+    app: app
+spec:
+  selector:
+    app: app
+  ports:
+  - name: "5000"
+    port: 5000
+    targetPort: 5000

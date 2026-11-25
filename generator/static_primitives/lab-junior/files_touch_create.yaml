@@ -1,0 +1,22 @@
+name: files_touch_create
+description: Создай пустой файл testfile.txt с помощью команды touch.
+themes:
+- files-touch
+- filesystem
+- basic_commands
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/testfile.txt ] && [ ! -s /home/sandbox/testfile.txt\
+  \ ]; then\n  echo \"Пустой файл создан\"\n  exit 0\nelse\n  echo \"Файл не создан\
+  \ или не пустой\"\n  exit 1\nfi\n"
+solve_cmd: 'touch /home/sandbox/testfile.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

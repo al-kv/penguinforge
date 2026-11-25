@@ -1,0 +1,26 @@
+name: files_copy_file
+description: Скопируй файл source.txt в /home/sandbox/destfile. Содержимое должно
+  совпадать.
+themes:
+- files-cp
+- filesystem
+- basic_commands
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/source.txt /home/sandbox/destfile
+
+  echo "Hello" > /home/sandbox/source.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/destfile ]; then\n  if cmp -s /home/sandbox/source.txt\
+  \ /home/sandbox/destfile; then\n    echo \"Файл скопирован корректно\"\
+  \n    exit 0\n  fi\nfi\necho \"Копия не создана или содержимое отличается\"\nexit\
+  \ 1\n"
+solve_cmd: 'cp /home/sandbox/source.txt /home/sandbox/destfile
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: generator
+  namespace: linux-mastery
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: generator
+  template:
+    metadata:
+      labels:
+        app: generator
+    spec:
+      serviceAccountName: generator-sa
+      containers:
+      - name: generator
+        image: linux-mastery-generator:latest
+        imagePullPolicy: Never
+        env:
+        - name: INTERNAL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets-v2
+              key: INTERNAL_TOKEN
+        ports:
+        - containerPort: 5001
+        livenessProbe:
+          httpGet:
+            path: /metrics
+            port: 5001
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 3
+          failureThreshold: 5
+        readinessProbe:
+          httpGet:
+            path: /metrics
+            port: 5001
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        volumeMounts:
+        - name: generated-primitives
+          mountPath: /app/generated_primitives
+      volumes:
+      - name: generated-primitives
+        persistentVolumeClaim:
+          claimName: generated-primitives-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: generator
+  namespace: linux-mastery
+spec:
+  selector:
+    app: generator
+  ports:
+  - port: 5001
+    targetPort: 5001

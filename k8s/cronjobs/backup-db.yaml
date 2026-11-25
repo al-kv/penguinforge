@@ -1,0 +1,94 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup-db
+  namespace: linux-mastery
+spec:
+  schedule: "0 */6 * * *"
+  startingDeadlineSeconds: 1800
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 1800
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: backup
+            image: postgres:15-alpine
+            command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+
+              echo "=== [1/4] Install AWS CLI ==="
+              apk add --no-cache py3-pip >/dev/null 2>&1
+              pip install --quiet --break-system-packages awscli 2>/dev/null
+              export AWS_DEFAULT_REGION=ru-central1
+              S3="aws --endpoint-url=https://storage.yandexcloud.net s3"
+
+              echo "=== [2/4] Check freshness ==="
+              LAST_LINE=$($S3 ls "s3://${S3_BUCKET}/db/" 2>/dev/null | sort | tail -1 || echo "")
+              if [ -n "$LAST_LINE" ]; then
+                LAST_DATE=$(echo "$LAST_LINE" | awk '{print $1}')
+                LAST_TIME=$(echo "$LAST_LINE" | awk '{print $2}')
+                LAST_TS=$(date -d "$LAST_DATE $LAST_TIME" +%s 2>/dev/null || echo 0)
+                NOW_TS=$(date +%s)
+                HOURS_AGO=$(( (NOW_TS - LAST_TS) / 3600 ))
+                echo "Last backup: $LAST_DATE $LAST_TIME (${HOURS_AGO}h ago)"
+                if [ "$HOURS_AGO" -lt 24 ]; then
+                  echo "=== SKIP: fresh backup exists ==="
+                  exit 0
+                fi
+              else
+                echo "No backups in S3 — will create first one"
+              fi
+
+              echo "=== [3/4] Dump ==="
+              TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+              LOCAL_FILE="/tmp/linux_mastery_${TIMESTAMP}.sql.gz"
+              pg_dump -h db -p 5432 -U adminl -d linux_mastery | gzip > "$LOCAL_FILE"
+
+              SIZE=$(stat -c%s "$LOCAL_FILE")
+              echo "Dump size: ${SIZE} bytes"
+              if [ "$SIZE" -lt 10240 ]; then
+                echo "ERROR: dump too small"
+                exit 1
+              fi
+
+              echo "=== [4/4] Upload ==="
+              S3_KEY="db/linux_mastery_${TIMESTAMP}.sql.gz"
+              $S3 cp "$LOCAL_FILE" "s3://${S3_BUCKET}/${S3_KEY}" --no-progress
+              echo "Uploaded: s3://${S3_BUCKET}/${S3_KEY}"
+              echo "=== DONE ==="
+            env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secrets
+                  key: POSTGRES_PASSWORD
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: backup-s3-secret
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: backup-s3-secret
+                  key: AWS_SECRET_ACCESS_KEY
+            - name: S3_BUCKET
+              valueFrom:
+                secretKeyRef:
+                  name: backup-s3-secret
+                  key: S3_BUCKET
+            resources:
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 512Mi

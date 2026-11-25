@@ -1,0 +1,25 @@
+name: files_create_symlink
+description: Создай символическую ссылку с именем link, указывающую на файл target.txt.
+themes:
+- files-ln
+- filesystem
+- basic_commands
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/target.txt /home/sandbox/link
+
+  echo "Hello" > /home/sandbox/target.txt
+
+  '
+check_cmd: "if [ -L /home/sandbox/link ]; then\n  link_target=$(readlink /home/sandbox/link)\n\
+  \  if [ \"$link_target\" = \"target.txt\" ]; then\n    echo \"Символическая ссылка\
+  \ создана корректно\"\n    exit 0\n  fi\nfi\necho \"Ссылка не создана или указывает\
+  \ неверно\"\nexit 1\n"
+solve_cmd: 'ln -s target.txt /home/sandbox/link
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

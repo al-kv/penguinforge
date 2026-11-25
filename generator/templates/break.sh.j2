@@ -1,0 +1,9 @@
+#!/bin/bash
+set -e
+echo "💥 Применяется поломка для сценария: {{ primitive.name }}"
+{{ break_cmd }}
+{% if extra_noise %}
+# Добавляем шум (опционально)
+touch /tmp/noise_{{ (range(1000) | list) | random }}
+{% endif %}
+echo "✅ Поломка активирована. Теперь система в неисправном состоянии."

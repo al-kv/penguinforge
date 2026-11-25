@@ -1,0 +1,26 @@
+name: scheduler_cron_add
+description: Добавь в crontab задание, которое каждую минуту записывает строку "Hello from cron" в файл /home/sandbox/cron.log. Убедись, что задание появилось в crontab -l.
+themes:
+- scheduler-cron
+- scheduling
+- system
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: |
+  rm -f /home/sandbox/cron.log /home/sandbox/cron_job.txt
+check_cmd: |
+  if [ -f /home/sandbox/cron_job.txt ] && grep -q "Hello from cron" /home/sandbox/cron_job.txt; then
+    echo "Задание cron создано"
+    exit 0
+  else
+    echo "Задание cron не найдено"
+    exit 1
+  fi
+solve_cmd: |
+  echo "* * * * * echo 'Hello from cron' >> /home/sandbox/cron.log" > /home/sandbox/cron_job.txt
+params: {}
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

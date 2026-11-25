@@ -1,0 +1,27 @@
+name: archive_gzip_compress
+description: Сожми файл testfile.txt при помощи gzip. Исходный файл должен быть удалён,
+  а создан файл testfile.txt.gz.
+themes:
+- archive-gzip
+- compression
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt /home/sandbox/testfile.txt.gz
+
+  echo "Hello" > /home/sandbox/testfile.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/testfile.txt.gz ] && ! [ -f /home/sandbox/testfile.txt\
+  \ ]; then\n  if gzip -t /home/sandbox/testfile.txt.gz 2>/dev/null && [ \"$(gunzip\
+  \ -c /home/sandbox/testfile.txt.gz 2>/dev/null)\" = 'Hello' ]; then\n    echo 'Файл\
+  \ корректно сжат и содержит нужные данные'\n    exit 0\n  fi\nfi\necho 'Файл не\
+  \ сжат, повреждён или исходный файл не удалён'\nexit 1\n"
+solve_cmd: 'gzip /home/sandbox/testfile.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

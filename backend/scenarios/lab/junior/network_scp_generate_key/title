@@ -1,0 +1,1 @@
+Сгенерируй SSH-ключ (тип ed25519) без пароля и сохрани приватный ключ в /home/sandbox/private_key и публичный в /home/sandbox/public_key.

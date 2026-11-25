@@ -1,0 +1,53 @@
+name: archive_tar_create
+description: Создай tar-архив каталога {dir_name}. Архив должен называться {archive_name}.tar
+  и содержать файл {dir_name}/{file_name}.
+themes:
+- archive-tar
+- filesystem
+- compression
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -rf /home/sandbox/{dir_name} /home/sandbox/{archive_name}.tar
+
+  mkdir -p /home/sandbox/{dir_name}
+
+  echo "{content}" > /home/sandbox/{dir_name}/{file_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{archive_name}.tar ]; then\n  if tar -tf /home/sandbox/{archive_name}.tar\
+  \ | grep -q \"{dir_name}/{file_name}\"; then\n    echo \"Архив создан и содержит\
+  \ нужный файл\"\n    exit 0\n  fi\nfi\necho \"Архив не создан или не содержит нужный\
+  \ файл\"\nexit 1\n"
+solve_cmd: 'tar -cf /home/sandbox/{archive_name}.tar -C /home/sandbox {dir_name}
+
+  '
+params:
+  dir_name:
+    type: choice
+    options:
+    - project
+    - data
+    - backup
+  file_name:
+    type: choice
+    options:
+    - file1.txt
+    - readme.md
+    - config.ini
+  archive_name:
+    type: choice
+    options:
+    - backup
+    - archive
+    - snapshot
+  content:
+    type: choice
+    options:
+    - Hello
+    - '12345'
+    - Config data
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,1 @@
+Измени пароль пользователя sandbox на "newpassword" с помощью команды chpasswd (используй echo и sudo). Запиши подтверждение успеха в файл /home/sandbox/result.txt.

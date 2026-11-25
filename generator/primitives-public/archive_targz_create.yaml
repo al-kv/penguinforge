@@ -1,0 +1,53 @@
+name: archive_targz_create
+description: Создай сжатый tar.gz-архив каталога {dir_name}. Архив должен называться
+  {archive_name}.tar.gz и содержать файл {dir_name}/{file_name}.
+themes:
+- archive-targz
+- compression
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -rf /home/sandbox/{dir_name} /home/sandbox/{archive_name}.tar.gz
+
+  mkdir -p /home/sandbox/{dir_name}
+
+  echo "{content}" > /home/sandbox/{dir_name}/{file_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{archive_name}.tar.gz ]; then\n  if tar -tzf /home/sandbox/{archive_name}.tar.gz\
+  \ | grep -q \"{dir_name}/{file_name}\"; then\n    echo \"Архив создан и содержит\
+  \ нужный файл\"\n    exit 0\n  fi\nfi\necho \"Архив не создан или не содержит нужный\
+  \ файл\"\nexit 1\n"
+solve_cmd: 'tar -czf /home/sandbox/{archive_name}.tar.gz -C /home/sandbox {dir_name}
+
+  '
+params:
+  dir_name:
+    type: choice
+    options:
+    - docs
+    - logs
+    - assets
+  file_name:
+    type: choice
+    options:
+    - index.html
+    - error.log
+    - style.css
+  archive_name:
+    type: choice
+    options:
+    - docs_backup
+    - logs_archive
+    - assets_bundle
+  content:
+    type: choice
+    options:
+    - <html>
+    - Error 404
+    - 'body { color: red; }'
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

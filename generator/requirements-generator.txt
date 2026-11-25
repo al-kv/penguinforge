@@ -1,0 +1,7 @@
+flask
+pyyaml
+jinja2
+kubernetes
+Flask-Limiter==3.5.0
+prometheus-client==0.20.0
+gunicorn==20.1.0

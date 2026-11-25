@@ -1,0 +1,43 @@
+name: Backend CI
+
+on:
+  push:
+    paths-ignore:
+      - 'frontend/**'
+      - '.github/workflows/frontend.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install test dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt -r dev-requirements.txt
+
+      - name: Run flake8
+        run: |
+          cd backend
+          flake8 . --count
+
+      - name: Run pytest
+        run: |
+          cd backend
+          pytest tests/ -v --maxfail=5
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          JWT_SECRET_KEY: "test-secret-key-for-ci"
+          CACHE_TYPE: "simple"
+

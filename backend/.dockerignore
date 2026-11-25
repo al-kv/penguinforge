@@ -1,0 +1,18 @@
+# Твой базовый список
+venv/
+__pycache__/
+*.pyc
+instance/local_test.db
+check_man_coverage.py
+generate_exercises_data.py
+dev-requirements.txt
+
+# Дополнительно для чистоты
+*.log
+*.db
+.env
+.git
+.pytest_cache
+.mypy_cache
+.vscode
+*.md

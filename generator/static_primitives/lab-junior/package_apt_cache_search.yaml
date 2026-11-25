@@ -1,0 +1,23 @@
+name: package_apt_cache_search
+description: Найди пакет, содержащий "nginx*", с помощью apt-cache search и сохрани
+  первые 100 строк результата в файл /home/sandbox/output.txt.
+themes:
+- package-apt
+- package_management
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/output.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  expected=\"\
+  $(apt-cache search nginx* | head -n 100)\"\n  if [ \"$(cat /home/sandbox/output.txt)\"\
+  \ = \"$expected\" ]; then\n    echo \"Поиск пакетов выполнен\"\n    exit 0\n  fi\n\
+  fi\necho \"Файл с результатом поиска отсутствует или неверен\"\nexit 1\n"
+solve_cmd: 'apt-cache search nginx* | head -n 100 > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

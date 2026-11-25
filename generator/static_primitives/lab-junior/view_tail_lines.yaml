@@ -1,0 +1,26 @@
+name: view_tail_lines
+description: Создай файл source.txt с 10 строками (line1..line10) и выведи последние
+  3 строк с помощью tail, сохранив их в /home/sandbox/output.txt.
+themes:
+- view-tail
+- filesystem
+- basic_commands
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/source.txt /home/sandbox/output.txt
+
+  seq 1 10 | sed ''s/^/line/'' > /home/sandbox/source.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  expected=\"\
+  $(tail -n 3 /home/sandbox/source.txt)\"\n  if [ \"$(cat /home/sandbox/output.txt)\"\
+  \ = \"$expected\" ]; then\n    echo \"Вывод tail сохранён\"\n    exit 0\n  fi\n\
+  fi\necho \"Файл tail отсутствует или содержимое неверно\"\nexit 1\n"
+solve_cmd: 'tail -n 3 /home/sandbox/source.txt > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

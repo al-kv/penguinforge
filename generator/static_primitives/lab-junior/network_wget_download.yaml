@@ -1,0 +1,29 @@
+name: network_wget_download
+description: Скачай файл по URL "http://localhost" с помощью python3 (модуль urllib)
+  и сохрани его в /home/sandbox/output.txt.
+themes:
+- network-wget
+- network
+- web
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/output.txt
+
+  mkdir -p /tmp/webroot
+
+  echo "Hello web" > /tmp/webroot/index.html
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ] && [ \"$(cat /home/sandbox/output.txt)\"\
+  \ = 'Hello web' ]; then\n  echo 'Файл скачан и содержит ожидаемое содержимое'\n\
+  \  exit 0\nelse\n  echo 'Файл не скачан или содержимое неверное'\n  exit 1\nfi\n"
+solve_cmd: "cd /tmp/webroot\nnohup python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/httpd.log\
+  \ 2>&1 &\nfor i in 1 2 3 4 5; do\n  if python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/index.html',\
+  \ timeout=1)\" 2>/dev/null; then\n    break\n  fi\n  sleep 1\ndone\npython3 -c \"\
+  import urllib.request; urllib.request.urlretrieve('http://127.0.0.1:8000/index.html',\
+  \ '/home/sandbox/output.txt')\"\n"
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

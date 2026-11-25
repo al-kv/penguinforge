@@ -1,0 +1,177 @@
+name: file_permissions_investigation
+description: "🚨 Инцидент: сервис myapp.service не стартует с ошибкой 'Permission denied'. Три файла в /opt/myapp/ имеют неверные права или владельца. Разберись через ls -la и stat, исправь так, чтобы сервис смог запуститься, и напиши отчёт в /home/sandbox/report.txt."
+themes:
+- flagship
+- permissions
+- investigation
+- troubleshooting
+level: junior
+difficulty_rank: 4
+type: lab
+setup_cmd: |
+  rm -rf /opt/myapp /home/sandbox/report.txt
+
+  mkdir -p /opt/myapp
+
+  # Файл 1: start.sh — не исполняемый (644 вместо 755)
+  cat > /opt/myapp/start.sh <<'EOF'
+  #!/bin/bash
+  echo "myapp starting"
+  cat /opt/myapp/config.yaml
+  cat /opt/myapp/secret.key
+  echo "myapp ready"
+  EOF
+  chmod 644 /opt/myapp/start.sh
+
+  # Файл 2: config.yaml — владелец root:root, 600 (сервисный юзер sandbox не читает)
+  cat > /opt/myapp/config.yaml <<'EOF'
+  app_name: myapp
+  port: 8080
+  log_level: info
+  EOF
+  chown root:root /opt/myapp/config.yaml
+  chmod 600 /opt/myapp/config.yaml
+
+  # Файл 3: secret.key — слишком открытые права (644 вместо 600)
+  echo "SUPER_SECRET_API_KEY=abc123xyz" > /opt/myapp/secret.key
+  chown sandbox:sandbox /opt/myapp/secret.key
+  chmod 644 /opt/myapp/secret.key
+
+  cat > /home/sandbox/TASK.txt <<'TASKEOF'
+  Инцидент: сервис myapp.service не стартует
+
+  Симптом: systemctl start myapp падает с "Permission denied".
+  Сервис запускается от пользователя sandbox.
+  Три файла в /opt/myapp/ имеют проблемы с правами или владельцем.
+
+  Требования (правильное состояние):
+    /opt/myapp/start.sh     — исполняемый скрипт, права 755
+    /opt/myapp/config.yaml  — владелец sandbox:sandbox, права 640
+    /opt/myapp/secret.key   — права 600 (только владелец может читать)
+
+  Шаги расследования:
+  1. Посмотри права и владельцев: ls -la /opt/myapp/
+  2. Изучи детально: stat /opt/myapp/start.sh /opt/myapp/config.yaml /opt/myapp/secret.key
+  3. Проверь текущего пользователя: id
+  4. Исправь владельца: chown sandbox:sandbox /opt/myapp/config.yaml
+  5. Исправь права:
+     - chmod 755 /opt/myapp/start.sh
+     - chmod 640 /opt/myapp/config.yaml
+     - chmod 600 /opt/myapp/secret.key
+  6. Проверь что скрипт запускается от sandbox:
+     sudo -u sandbox /opt/myapp/start.sh
+  7. Напиши отчёт /home/sandbox/report.txt:
+     - Строка 1: имя файла, у которого не хватало +x (start.sh)
+     - Строка 2: имя файла, у которого был неверный владелец (config.yaml)
+     - Строка 3: имя файла со слишком открытыми правами (secret.key)
+  TASKEOF
+
+  echo "🚨 Инцидент активирован"
+check_cmd: |
+  ERRORS=0
+
+  if [ ! -d /opt/myapp ]; then
+    echo "FAIL: /opt/myapp не существует"
+    exit 1
+  fi
+
+  # 1. start.sh — права 755
+  if [ -f /opt/myapp/start.sh ]; then
+    MODE=$(stat -c %a /opt/myapp/start.sh)
+    if [ "$MODE" != "755" ]; then
+      echo "FAIL: start.sh права $MODE, ожидалось 755"
+      ERRORS=$((ERRORS + 1))
+    fi
+    if [ ! -x /opt/myapp/start.sh ]; then
+      echo "FAIL: start.sh не исполняемый"
+      ERRORS=$((ERRORS + 1))
+    fi
+  else
+    echo "FAIL: /opt/myapp/start.sh отсутствует"
+    ERRORS=$((ERRORS + 1))
+  fi
+
+  # 2. config.yaml — владелец sandbox:sandbox, права 640
+  if [ -f /opt/myapp/config.yaml ]; then
+    OWNER=$(stat -c %U:%G /opt/myapp/config.yaml)
+    if [ "$OWNER" != "sandbox:sandbox" ]; then
+      echo "FAIL: config.yaml владелец $OWNER, ожидалось sandbox:sandbox"
+      ERRORS=$((ERRORS + 1))
+    fi
+    MODE=$(stat -c %a /opt/myapp/config.yaml)
+    if [ "$MODE" != "640" ]; then
+      echo "FAIL: config.yaml права $MODE, ожидалось 640"
+      ERRORS=$((ERRORS + 1))
+    fi
+  else
+    echo "FAIL: /opt/myapp/config.yaml отсутствует"
+    ERRORS=$((ERRORS + 1))
+  fi
+
+  # 3. secret.key — права 600
+  if [ -f /opt/myapp/secret.key ]; then
+    MODE=$(stat -c %a /opt/myapp/secret.key)
+    if [ "$MODE" != "600" ]; then
+      echo "FAIL: secret.key права $MODE, ожидалось 600"
+      ERRORS=$((ERRORS + 1))
+    fi
+  else
+    echo "FAIL: /opt/myapp/secret.key отсутствует"
+    ERRORS=$((ERRORS + 1))
+  fi
+
+  # 4. Функциональная проверка: скрипт работает от sandbox
+  if [ -x /opt/myapp/start.sh ]; then
+    OUTPUT=$(sudo -u sandbox /opt/myapp/start.sh 2>&1 || echo "FAILED")
+    if ! echo "$OUTPUT" | grep -q "myapp ready"; then
+      echo "FAIL: start.sh не выполняется от sandbox корректно"
+      echo "Output: $OUTPUT"
+      ERRORS=$((ERRORS + 1))
+    fi
+  fi
+
+  # 5. Отчёт
+  if [ ! -f /home/sandbox/report.txt ]; then
+    echo "FAIL: отчёт /home/sandbox/report.txt не создан"
+    ERRORS=$((ERRORS + 1))
+  else
+    LINES=$(grep -c . /home/sandbox/report.txt 2>/dev/null || echo 0)
+    if [ "$LINES" -lt 3 ]; then
+      echo "FAIL: в отчёте меньше 3 строк"
+      ERRORS=$((ERRORS + 1))
+    fi
+    if ! grep -q "start.sh" /home/sandbox/report.txt; then
+      echo "FAIL: отчёт не упоминает start.sh (проблема с +x)"
+      ERRORS=$((ERRORS + 1))
+    fi
+    if ! grep -q "config.yaml" /home/sandbox/report.txt; then
+      echo "FAIL: отчёт не упоминает config.yaml (проблема с владельцем)"
+      ERRORS=$((ERRORS + 1))
+    fi
+    if ! grep -q "secret.key" /home/sandbox/report.txt; then
+      echo "FAIL: отчёт не упоминает secret.key (проблема с правами)"
+      ERRORS=$((ERRORS + 1))
+    fi
+  fi
+
+  if [ "$ERRORS" -eq 0 ]; then
+    echo "OK: все три файла исправлены, скрипт работает от sandbox, отчёт корректен"
+    exit 0
+  fi
+  exit 1
+solve_cmd: |
+  chmod 755 /opt/myapp/start.sh
+  chown sandbox:sandbox /opt/myapp/config.yaml
+  chmod 640 /opt/myapp/config.yaml
+  chmod 600 /opt/myapp/secret.key
+
+  cat > /home/sandbox/report.txt <<'REPEOF'
+  Missing +x: start.sh (was 644, needed 755)
+  Wrong owner: config.yaml (was root:root, needed sandbox:sandbox)
+  Too open: secret.key (was 644, needed 600)
+  REPEOF
+params: {}
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

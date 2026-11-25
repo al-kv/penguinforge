@@ -1,0 +1,24 @@
+name: script-missing-shebang
+description: У скрипта отсутствует shebang
+themes:
+- scripts
+- shebang
+- troubleshooting
+level: junior
+difficulty_rank: 1
+type: chaos
+break_cmd: 'sudo bash -c ''echo -e "echo test" > /home/sandbox/script.sh''
+
+  sudo chmod +x /home/sandbox/script.sh
+
+  '
+check_cmd: "first_line=$(sudo head -n 1 /home/sandbox/script.sh)\nif [[ \"$first_line\"\
+  \ == \"#!\"* ]]; then\n  echo \"Shebang присутствует\"\n  exit 0\nelse\n  echo \"\
+  Shebang отсутствует\"\n  exit 1\nfi\n"
+fix_cmd: 'sudo sed -i ''1i #!/bin/bash'' /home/sandbox/script.sh
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,24 @@
+#!/bin/bash
+set -e
+echo "=== Запуск моков ==="
+{% for mock in mocks %}
+python3 /tmp/{{ mock }}.py &
+{% endfor %}
+sleep 2
+echo "Моки запущены"
+
+# Настройка облачных CLI, если нужны
+{% if 'aws_cli_mock' in mocks %}
+aws configure set aws_access_key_id fake --profile default
+aws configure set aws_secret_access_key fake --profile default
+aws configure set region us-east-1 --profile default
+{% endif %}
+
+{% if 'azure_cli_mock' in mocks %}
+az cloud register -n MockAzure \
+  --endpoint-resource-manager "http://localhost:8090" \
+  --endpoint-active-directory "http://localhost:8090" \
+  --endpoint-active-directory-graph-resource-id "http://localhost:8090"
+az cloud set -n MockAzure
+az account set --subscription sub-12345
+{% endif %}

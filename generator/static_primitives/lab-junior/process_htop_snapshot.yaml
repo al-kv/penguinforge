@@ -1,0 +1,24 @@
+name: process_htop_snapshot
+description: Выведи список процессов с помощью команды top в пакетном режиме и сохрани
+  первые 10 строк в файл /home/sandbox/output.txt.
+themes:
+- process-htop
+- process
+- system
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/output.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  if grep -q \"\
+  load average\" /home/sandbox/output.txt && [ -s /home/sandbox/output.txt\
+  \ ]; then\n    echo \"Снимок процессов сохранён\"\n    exit 0\n  fi\nfi\necho \"\
+  Файл со снимком процессов отсутствует или некорректен\"\nexit 1\n"
+solve_cmd: 'top -b -n 1 | head -n 10 > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

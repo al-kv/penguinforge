@@ -1,0 +1,19 @@
+name: chmod-000
+description: У файла сняты все права доступа
+themes:
+- permissions
+- files
+level: junior
+difficulty_rank: 1
+type: chaos
+break_cmd: |
+  touch /home/sandbox/target.txt
+  sudo chmod 000 /home/sandbox/target.txt
+check_cmd: "mode=$(stat -c %a /home/sandbox/target.txt)\nif [ \"$mode\" = \"644\" ] && [ -r target.txt\
+  \ ]; then\n  echo \"target.txt имеет корректные права\"\n  exit 0\nelse\n  echo\
+  \ \"target.txt имеет неверные права или недоступен\"\n  exit 1\nfi\n"
+fix_cmd: sudo chmod 644 /home/sandbox/target.txt
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

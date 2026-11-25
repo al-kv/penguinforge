@@ -1,0 +1,32 @@
+name: process_jobs_control
+description: Запусти sleep 1m в фоновом режиме, затем выведи список заданий (jobs)
+  и сохрани его в /home/sandbox/output.txt. После этого заверши фоновый процесс.
+themes:
+- process-jobs
+- process
+- shell
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/output.txt
+
+  pkill -f "sleep 1m" 2>/dev/null || true
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  if grep -q \"\
+  sleep\" /home/sandbox/output.txt; then\n    echo \"Список заданий\
+  \ сохранён\"\n    exit 0\n  fi\nfi\necho \"Файл jobs отсутствует или пуст\"\nexit\
+  \ 1\n"
+solve_cmd: 'set -m
+
+  sleep 1m &
+
+  jobs > /home/sandbox/output.txt
+
+  kill %1 2>/dev/null || true
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

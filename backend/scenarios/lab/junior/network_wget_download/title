@@ -1,0 +1,1 @@
+Скачай файл по URL "http://localhost" с помощью python3 (модуль urllib) и сохрани его в /home/sandbox/output.txt.

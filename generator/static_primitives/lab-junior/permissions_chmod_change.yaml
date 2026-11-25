@@ -1,0 +1,26 @@
+name: permissions_chmod_change
+description: Измени права доступа файла testfile.txt на 0644 с помощью chmod.
+themes:
+- permissions-chmod
+- permissions
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt
+
+  echo "content" > /home/sandbox/testfile.txt
+
+  chmod 600 /home/sandbox/testfile.txt
+
+  '
+check_cmd: "if [ \"$(stat -c %a /home/sandbox/testfile.txt)\" = \"644\" ]; then\n\
+  \  echo \"Права изменены корректно\"\n  exit 0\nelse\n  echo \"Права не соответствуют\
+  \ требуемым\"\n  exit 1\nfi\n"
+solve_cmd: 'chmod 0644 /home/sandbox/testfile.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,23 @@
+name: cron-stopped
+description: Служба cron остановлена
+themes:
+  - cron
+  - services
+level: junior
+difficulty_rank: 1
+type: chaos
+break_cmd: sudo service cron stop
+check_cmd: |
+  if service cron status >/dev/null 2>&1; then
+    echo "Служба cron работает"
+    exit 0
+  else
+    echo "Служба cron остановлена"
+    exit 1
+  fi
+fix_cmd: sudo service cron start
+params: {}
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

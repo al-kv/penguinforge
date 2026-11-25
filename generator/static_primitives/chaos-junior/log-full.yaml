@@ -1,0 +1,17 @@
+name: log-full
+description: Файл журнала разросся до огромного размера
+themes:
+- disk
+- logs
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: sudo fallocate -l 100M /home/sandbox/target.log
+check_cmd: "if [ ! -f /home/sandbox/target.log ] || [ $(sudo stat -c %s /home/sandbox/target.log)\
+  \ -lt 1024 ]; then\n  echo \"Файл /home/sandbox/target.log отсутствует или мал\"\
+  \n  exit 0\nelse\n  echo \"Файл /home/sandbox/target.log большой\"\n  exit 1\nfi\n"
+fix_cmd: sudo rm -f /home/sandbox/target.log
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

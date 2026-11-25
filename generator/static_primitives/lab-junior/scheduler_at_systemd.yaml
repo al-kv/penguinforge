@@ -1,0 +1,25 @@
+name: scheduler_at_systemd
+description: Запланируй одноразовую задачу, которая через 1 минуту создаст файл /home/sandbox/marker
+themes:
+- scheduler-at
+- scheduling
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: |
+  rm -f /home/sandbox/marker
+  pkill -f "sleep 60" 2>/dev/null || true
+check_cmd: |
+  if pgrep -f "sleep 60" >/dev/null 2>&1 || [ -f /home/sandbox/marker ]; then
+    echo "Задача запланирована или выполнена"
+    exit 0
+  else
+    echo "Задача не запланирована"
+    exit 1
+  fi
+solve_cmd: |
+  (sleep 60 && touch /home/sandbox/marker) &
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,21 @@
+name: user-deleted
+description: Удалён системный пользователь
+themes:
+- users
+- accounts
+level: junior
+difficulty_rank: 1
+type: chaos
+break_cmd: 'id sandbox_user || sudo useradd -m sandbox_user
+
+  sudo userdel -r sandbox_user
+
+  '
+check_cmd: "if getent passwd sandbox_user > /dev/null; then\n  echo \"Пользователь\
+  \ sandbox_user существует\"\n  exit 0\nelse\n  echo \"Пользователь sandbox_user\
+  \ отсутствует\"\n  exit 1\nfi\n"
+fix_cmd: sudo useradd -m sandbox_user
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

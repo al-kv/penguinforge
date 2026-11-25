@@ -1,0 +1,20 @@
+name: group-missing
+description: Удалена системная группа
+themes:
+- users
+- groups
+level: junior
+difficulty_rank: 1
+type: chaos
+break_cmd: 'getent group mygroup || sudo groupadd mygroup
+
+  sudo groupdel mygroup
+
+  '
+check_cmd: "if getent group mygroup > /dev/null; then\n  echo \"Группа mygroup существует\"\
+  \n  exit 0\nelse\n  echo \"Группа mygroup отсутствует\"\n  exit 1\nfi\n"
+fix_cmd: sudo groupadd mygroup
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

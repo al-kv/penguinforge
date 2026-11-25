@@ -1,0 +1,1 @@
+Получи публичный ключ SSH-сервера localhost с помощью ssh-keyscan и сохрани его в файл /home/sandbox/output.txt.

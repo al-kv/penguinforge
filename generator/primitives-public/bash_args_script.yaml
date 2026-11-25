@@ -1,0 +1,39 @@
+name: bash_args_script
+description: 'Создай скрипт {script_name}, который принимает два аргумента и выводит
+  их в обратном порядке через пробел. Пример: при вызове `./{script_name} first second`
+  должен вывести `second first`.'
+themes:
+- bash-args
+- scripting
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/{script_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{script_name} ] && [ -x /home/sandbox/{script_name}\
+  \ ]; then\n  output=$(/home/sandbox/{script_name} first second)\n  if [ \"$output\"\
+  \ = \"second first\" ]; then\n    echo \"Скрипт корректно обрабатывает аргументы\"\
+  \n    exit 0\n  fi\nfi\necho \"Скрипт не работает с аргументами\"\nexit 1\n"
+solve_cmd: 'cat > /home/sandbox/{script_name} <<''EOF''
+
+  #!/bin/bash
+
+  echo "$2 $1"
+
+  EOF
+
+  chmod +x /home/sandbox/{script_name}
+
+  '
+params:
+  script_name:
+    type: choice
+    options:
+    - reverse_args.sh
+    - swap_args.sh
+    - arg_echo.sh
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

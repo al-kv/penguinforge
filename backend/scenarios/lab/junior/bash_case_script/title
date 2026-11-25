@@ -1,0 +1,1 @@
+Создай скрипт test_script.sh, который принимает один аргумент и с помощью case выводит: для 'start' — Starting, для 'stop' — Stopping, для 'restart' — Restarting, иначе — default.

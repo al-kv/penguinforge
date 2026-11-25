@@ -1,0 +1,15 @@
+# {{ description }}
+**Сложность:** {{ primitive.level | capitalize }}
+**Тип:** Real-World Simulation
+**Инструменты:** {% for mock in mocks %}{{ mock | replace('_mock', '') | capitalize }}{% if not loop.last %}, {% endif %}{% endfor %}
+
+## Легенда
+{{ description }}
+
+## Шаги
+{% for step in steps %}
+{{ loop.index }}. {{ step.description }}
+{% endfor %}
+
+## Ожидаемый результат
+Все проверки скрипта `check.sh` успешны.

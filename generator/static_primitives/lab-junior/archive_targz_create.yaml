@@ -1,0 +1,28 @@
+name: archive_targz_create
+description: Создай сжатый tar.gz-архив каталога mydir. Архив должен называться archive.tar.gz.tar.gz
+  и содержать файл mydir/testfile.txt.
+themes:
+- archive-targz
+- compression
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -rf /home/sandbox/mydir /home/sandbox/archive.tar.gz.tar.gz
+
+  mkdir -p /home/sandbox/mydir
+
+  echo "Hello" > /home/sandbox/mydir/testfile.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/archive.tar.gz.tar.gz ]; then\n  if tar -tzf /home/sandbox/archive.tar.gz.tar.gz\
+  \ | grep -q \"mydir/testfile.txt\"; then\n    echo \"Архив создан и содержит нужный\
+  \ файл\"\n    exit 0\n  fi\nfi\necho \"Архив не создан или не содержит нужный файл\"\
+  \nexit 1\n"
+solve_cmd: 'tar -czf /home/sandbox/archive.tar.gz.tar.gz -C /home/sandbox mydir
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

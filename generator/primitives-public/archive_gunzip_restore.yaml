@@ -1,0 +1,41 @@
+name: archive_gunzip_restore
+description: Восстанови исходный файл из сжатого архива. Файл {file_name} был сжат
+  утилитой gzip. Требуется распаковать его обратно.
+themes:
+- archive-gunzip
+- compression
+- filesystem
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/{file_name} /home/sandbox/{file_name}.gz
+
+  echo "{content}" > /home/sandbox/{file_name}
+
+  gzip /home/sandbox/{file_name}
+
+  '
+check_cmd: "if [ -f /home/sandbox/{file_name} ] && ! [ -f /home/sandbox/{file_name}.gz\
+  \ ]; then\n  if [ \"$(cat /home/sandbox/{file_name})\" = \"{content}\" ]; then\n\
+  \    echo \"Файл распакован и содержимое совпадает\"\n    exit 0\n  fi\nfi\necho\
+  \ \"Файл не распакован или содержимое неверно\"\nexit 1\n"
+solve_cmd: 'gunzip /home/sandbox/{file_name}.gz
+
+  '
+params:
+  file_name:
+    type: choice
+    options:
+    - report.txt
+    - data.log
+    - notes.txt
+  content:
+    type: choice
+    options:
+    - Hello world
+    - Sample data
+    - Test content
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

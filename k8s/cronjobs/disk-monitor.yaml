@@ -1,0 +1,68 @@
+# Требуется Secret: monitoring-telegram (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID).
+# Создать:
+#   kubectl -n linux-mastery create secret generic monitoring-telegram \
+#     --from-literal=TELEGRAM_BOT_TOKEN='<token>' \
+#     --from-literal=TELEGRAM_CHAT_ID='<chat_id>'
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: disk-monitor
+  namespace: linux-mastery
+spec:
+  schedule: "*/15 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 600
+      backoffLimit: 1
+      template:
+        spec:
+          containers:
+          - name: monitor
+            image: alpine:3.19
+            volumeMounts:
+            - name: host-root
+              mountPath: /host
+              readOnly: true
+            command:
+            - sh
+            - -c
+            - |
+              set -eu
+              THRESHOLD=80
+              USAGE=$(df -h /host | awk 'NR==2 {gsub("%","",$5); print $5}')
+              echo "Disk usage: ${USAGE}%"
+              if [ "$USAGE" -gt "$THRESHOLD" ]; then
+                MSG="⚠️ Disk usage on $(hostname) is ${USAGE}% (threshold ${THRESHOLD}%)"
+                curl -sf -X POST \
+                  "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+                  -d "chat_id=${TELEGRAM_CHAT_ID}" \
+                  --data-urlencode "text=${MSG}" \
+                  || echo "Failed to send alert"
+              fi
+            env:
+            - name: TELEGRAM_BOT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: monitoring-telegram
+                  key: TELEGRAM_BOT_TOKEN
+            - name: TELEGRAM_CHAT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: monitoring-telegram
+                  key: TELEGRAM_CHAT_ID
+            resources:
+              requests:
+                cpu: 25m
+                memory: 32Mi
+              limits:
+                cpu: 100m
+                memory: 64Mi
+          volumes:
+          - name: host-root
+            hostPath:
+              path: /
+              type: Directory
+          restartPolicy: OnFailure

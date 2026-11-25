@@ -1,0 +1,170 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+*.egg-info/
+*.egg
+venv/
+env/
+.env
+.env.backup
+.env.local
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+npm-debug.log
+yarn-error.log
+
+# Docker and local overrides
+docker-compose.override.yml
+*.env.local
+
+# Secrets (never commit)
+secrets/
+/secrets
+/run/secrets/*
+*.key
+*.pem
+*.crt
+
+# Certbot (keep only renewal configs, ignore actual certs)
+certbot/conf/archive/
+certbot/conf/live/
+certbot/www/
+
+# Old docker-compose leftovers
+old-docker-stuff/
+
+# Backup files
+*.bak
+*.backup
+
+# Binary
+websocat
+
+# Logs and OS
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Monitoring (if not used)
+monitoring/grafana/provisioning/alerting/
+monitoring/grafana/provisioning/dashboards/
+monitoring/grafana/provisioning/plugins/
+
+# Nginx temporary backups
+nginx.conf.bak
+nginx.conf.safe.*
+
+# Git submodules config (optional)
+.gitmodules
+certbot/conf/accounts/
+*.tar
+generator/generated_primitives/
+.env
+secrets/
+k8s/sandbox-image/docker-compose-v2
+k8s/sandbox-image/local-provider.zip
+*.bk
+archive/
+*.bak
+*.before-*
+*.yam.bak
+*.before
+k8s/cronjobs.bak.*
+
+# Patch/backup temp (не коммитить)
+.patch-backup-*/
+super-patch.sh
+show-fixes.sh
+Makefile.backup
+*.bak-*
+*.before-*
+
+# === Cleanup 2026-10 ===
+# Репозиторная гигиена
+*.before-*
+*.before
+*.bak
+*.bak-*
+*.bk
+*.bk-*
+.patch-backup-*/
+Makefile.backup
+super-patch.sh
+show-fixes.sh
+archive/
+
+# Большие бинари (скачиваются в Dockerfile)
+k8s/sandbox-image/k3s
+k8s/sandbox-image/terraform
+k8s/sandbox-image/docker-compose-v2
+k8s/sandbox-image/local-provider.zip
+k8s/sandbox-image/*.tar
+k8s/sandbox-image/preloaded-images/
+backend/websocat
+
+# Логи
+generator/server.log
+generator/*.log
+backend/instance/
+backend/config.py
+test-results/
+playwright-report/
+.aider*
+*.bak_patch
+*.bak_cpu
+.aider*
+*.bak_*
+
+# === Added 2026-11-23 (audit) ===
+*.sqlite
+*.sqlite3
+*.db
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+# ============================================
+# OPEN SOURCE: скрываем middle/senior контент
+# ============================================
+# Сценарии: только junior идёт в git
+backend/scenarios/chaos/middle/
+backend/scenarios/chaos/senior/
+backend/scenarios/lab/middle/
+backend/scenarios/lab/senior/
+backend/scenarios/blue-team/chaos/middle/
+backend/scenarios/blue-team/chaos/senior/
+backend/scenarios/blue-team/lab/middle/
+backend/scenarios/blue-team/lab/senior/
+backend/scenarios/mocks/
+# Примитивы: только primitives-public/ идёт в git
+generator/primitives/
+generator/user_primitives/
+generator/generated_primitives/
+generator/static_primitives/lab-middle/
+generator/static_primitives/lab-senior/
+generator/static_primitives/chaos-middle/
+generator/static_primitives/chaos-senior/
+generator/primitives/*middle*
+generator/primitives/*senior*
+
+*.before_phase0

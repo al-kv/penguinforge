@@ -1,0 +1,24 @@
+name: bash_array_script
+description: Создай скрипт test_script.sh, который определяет массив из трёх элементов
+  item1_value, item2_value, item3_value и выводит каждый элемент на отдельной строке.
+themes:
+- bash-array
+- scripting
+level: junior
+difficulty_rank: 2
+type: lab
+setup_cmd: 'rm -f /home/sandbox/test_script.sh
+
+  '
+check_cmd: "if [ -f /home/sandbox/test_script.sh ] && [ -x /home/sandbox/test_script.sh\
+  \ ]; then\n  expected=$(printf \"%s\\n\" \"item1_value\" \"item2_value\" \"item3_value\"\
+  )\n  output=$(/home/sandbox/test_script.sh)\n  if [ \"$output\" = \"$expected\"\
+  \ ]; then\n    echo \"Скрипт корректно работает с массивом\"\n    exit 0\n  fi\n\
+  fi\necho \"Скрипт не выводит элементы массива построчно\"\nexit 1\n"
+solve_cmd: "cat > /home/sandbox/test_script.sh <<'EOF'\n#!/bin/bash\narr=(\"item1_value\"\
+  \ \"item2_value\" \"item3_value\")\nfor elem in \"${arr[@]}\"; do\n  echo \"$elem\"\
+  \ndone\nEOF\nchmod +x /home/sandbox/test_script.sh\n"
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

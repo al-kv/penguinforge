@@ -1,0 +1,26 @@
+name: view_cat_display
+description: Создай файл source.txt с содержимым "Hello" и выведи его на экран с помощью
+  cat, сохранив вывод в /home/sandbox/output.txt.
+themes:
+- view-cat
+- filesystem
+- basic_commands
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/source.txt /home/sandbox/output.txt
+
+  '
+check_cmd: "if [ -f /home/sandbox/output.txt ]; then\n  if [ \"$(cat\
+  \ /home/sandbox/output.txt)\" = \"Hello\" ]; then\n    echo \"Вывод\
+  \ cat сохранён\"\n    exit 0\n  fi\nfi\necho \"Файл cat отсутствует или содержимое\
+  \ неверно\"\nexit 1\n"
+solve_cmd: 'echo "Hello" > /home/sandbox/source.txt
+
+  cat /home/sandbox/source.txt > /home/sandbox/output.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

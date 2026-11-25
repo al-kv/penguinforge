@@ -1,0 +1,31 @@
+[flake8]
+max-line-length = 120
+exclude =
+    venv,
+    .venv,
+    __pycache__,
+    .pytest_cache,
+    migrations,
+    scenarios,
+    seed_commands.py
+
+# Игнорируем косметику: пустые строки, пробелы, длинные строки, E402 (у нас monkey.patch_all)
+extend-ignore =
+    E402,
+    W291, W293,
+    E302, E305,
+    E501,
+    E231, E225, E261, E262, E265,
+    E122, E124, E129, E131,
+    E702, E115, E303, E401,
+    E712, E722,
+    F401, F841, F811
+
+# Но проверяем только то, что реально ломает код:
+select =
+    E9,      # SyntaxError
+    F63,     # invalid escape sequence
+    F7,      # syntax errors
+    F82,     # undefined name
+    F821,    # undefined name
+    F823     # local variable referenced before assignment

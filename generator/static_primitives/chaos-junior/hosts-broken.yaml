@@ -1,0 +1,23 @@
+name: hosts-broken
+description: Удалена важная запись 127.0.0.1 localhost из /etc/hosts — восстанови её
+themes:
+- network
+- dns
+- files
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: sudo sed -i '/127.0.0.1 localhost/d' /etc/hosts
+check_cmd: |
+  if grep -q "127.0.0.1 localhost" /etc/hosts; then
+    echo "Запись 127.0.0.1 localhost найдена"
+    exit 0
+  else
+    echo "Запись 127.0.0.1 localhost отсутствует"
+    exit 1
+  fi
+fix_cmd: sudo sh -c 'echo "127.0.0.1 localhost" >> /etc/hosts'
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,23 @@
+name: script-no-exec
+description: У скрипта отсутствует право на исполнение
+themes:
+- scripts
+- permissions
+- troubleshooting
+level: junior
+difficulty_rank: 1
+type: chaos
+break_cmd: 'sudo bash -c ''echo -e "#!/bin/bash\necho test" > /home/sandbox/script.sh''
+
+  sudo chmod -x /home/sandbox/script.sh
+
+  '
+check_cmd: "if [ -x /home/sandbox/script.sh ]; then\n  echo \"Скрипт исполняемый\"\
+  \n  exit 0\nelse\n  echo \"Скрипт не исполняемый\"\n  exit 1\nfi\n"
+fix_cmd: 'sudo chmod +x /home/sandbox/script.sh
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

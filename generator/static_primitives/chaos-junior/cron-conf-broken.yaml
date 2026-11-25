@@ -1,0 +1,21 @@
+name: cron-conf-broken
+description: Повреждены права на файл конфигурации cron
+themes:
+- cron
+- permissions
+level: junior
+difficulty_rank: 1
+type: chaos
+break_cmd: |
+  sudo mkdir -p /etc/cron.d
+  sudo touch /etc/cron.d/mycron
+  sudo chmod 600 /etc/cron.d/mycron
+check_cmd: "mode=$(stat -c %a /etc/cron.d/mycron)\nif [ \"$mode\" = \"644\" ] && [\
+  \ -r /etc/cron.d/mycron ]; then\n  echo \"Конфигурация cron доступна для чтения\"\
+  \n  exit 0\nelse\n  echo \"Конфигурация cron имеет неверные права или недоступна\"\
+  \n  exit 1\nfi\n"
+fix_cmd: sudo chmod 644 /etc/cron.d/mycron
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,24 @@
+name: hostname-broken
+description: Имя хоста изменено на неверное — приведи его к correcthost через /etc/hostname
+themes:
+- hostname
+- system
+- files
+level: junior
+difficulty_rank: 1
+type: chaos
+break_cmd: echo broken-host > /etc/hostname
+check_cmd: |
+  current=$(cat /etc/hostname)
+  if [ "$current" = "correcthost" ]; then
+    echo "Hostname корректен"
+    exit 0
+  else
+    echo "Hostname неверный: $current"
+    exit 1
+  fi
+fix_cmd: echo correcthost > /etc/hostname
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

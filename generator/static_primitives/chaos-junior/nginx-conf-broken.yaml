@@ -1,0 +1,18 @@
+name: nginx-conf-broken
+description: В конфигурацию nginx добавлена неверная директива
+themes:
+- nginx
+- web
+- configuration
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: sudo sh -c 'echo "invalid_directive on;" >> /etc/nginx/nginx.conf'
+check_cmd: "if nginx -t 2>/dev/null && ! grep -q \"invalid_directive\" /etc/nginx/nginx.conf;\
+  \ then\n  echo \"Конфигурация nginx валидна и не содержит ошибок\"\n  exit 0\nelse\n\
+  \  echo \"Конфигурация nginx повреждена\"\n  exit 1\nfi\n"
+fix_cmd: sudo sed -i '/invalid_directive/d' /etc/nginx/nginx.conf
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

@@ -1,0 +1,23 @@
+name: files_remove_file
+description: Удали файл testfile.txt из домашнего каталога.
+themes:
+- files-rm
+- filesystem
+- basic_commands
+level: junior
+difficulty_rank: 1
+type: lab
+setup_cmd: 'rm -f /home/sandbox/testfile.txt
+
+  echo "Hello" > /home/sandbox/testfile.txt
+
+  '
+check_cmd: "if ! [ -f /home/sandbox/testfile.txt ]; then\n  echo \"Файл удалён\"\n\
+  \  exit 0\nelse\n  echo \"Файл всё ещё существует\"\n  exit 1\nfi\n"
+solve_cmd: 'rm /home/sandbox/testfile.txt
+
+  '
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

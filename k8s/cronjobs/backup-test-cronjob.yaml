@@ -1,0 +1,110 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup-test
+  namespace: linux-mastery
+spec:
+  schedule: "0 3 * * 0"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 900    # 15 минут на весь job — иначе висит вечно
+      ttlSecondsAfterFinished: 600
+      backoffLimit: 1
+      template:
+        spec:
+          initContainers:
+          - name: copy-backup
+            image: amazon/aws-cli:latest
+            command:
+            - sh
+            - -c
+            - |
+              set -e
+              export AWS_DEFAULT_REGION=ru-central1
+              S3="aws --endpoint-url=https://storage.yandexcloud.net s3"
+              LATEST=$($S3 ls "s3://${S3_BUCKET}/db/" | sort | tail -1 | awk '{print $4}')
+              [ -n "$LATEST" ] || { echo "No backup in S3"; exit 1; }
+              $S3 cp "s3://${S3_BUCKET}/db/${LATEST}" /test-data/backup.sql.gz
+              gunzip -f /test-data/backup.sql.gz
+              echo "Downloaded ${LATEST}"
+            env:
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom: { secretKeyRef: { name: backup-s3-secret, key: AWS_ACCESS_KEY_ID } }
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom: { secretKeyRef: { name: backup-s3-secret, key: AWS_SECRET_ACCESS_KEY } }
+            - name: S3_BUCKET
+              valueFrom: { secretKeyRef: { name: backup-s3-secret, key: S3_BUCKET } }
+            volumeMounts:
+            - name: test-data
+              mountPath: /test-data
+            resources:
+              requests:
+                cpu: 25m
+                memory: 32Mi
+              limits:
+                cpu: 100m
+                memory: 64Mi
+          containers:
+          - name: test-restore
+            image: postgres:15-alpine
+            env:
+            - name: PGPASSWORD
+              value: "testpass"
+            command:
+            - sh
+            - -c
+            - |
+              set -e
+              mkdir -p /var/lib/postgresql/data
+              chown postgres:postgres /var/lib/postgresql/data
+              su postgres -c "initdb -D /var/lib/postgresql/data"
+              echo "local all all trust" > /var/lib/postgresql/data/pg_hba.conf
+              echo "host all all 127.0.0.1/32 trust" >> /var/lib/postgresql/data/pg_hba.conf
+              su postgres -c "pg_ctl -D /var/lib/postgresql/data -l /tmp/pg.log start"
+
+              for i in $(seq 1 30); do
+                su postgres -c "pg_isready -h 127.0.0.1" && break
+                sleep 1
+              done
+              su postgres -c "pg_isready -h 127.0.0.1"
+
+              su postgres -c "psql -h 127.0.0.1 -c 'CREATE ROLE adminl LOGIN SUPERUSER;'"
+              su postgres -c "psql -h 127.0.0.1 -c 'CREATE DATABASE restoretest OWNER adminl;'"
+
+              echo "Restoring backup..."
+              su postgres -c "psql -h 127.0.0.1 -d restoretest -f /test-data/backup.sql"
+              RESTORE_EXIT=$?
+              echo "Restore finished with exit code $RESTORE_EXIT"
+
+              if [ $RESTORE_EXIT -ne 0 ]; then
+                STATUS="❌ Восстановление завершилось с ошибкой (код $RESTORE_EXIT)"
+              else
+                echo "Running validation query..."
+                COUNT=$(su postgres -c "psql -h 127.0.0.1 -d restoretest -t -c 'SELECT count(*) FROM users;'" | tr -d ' ')
+                echo "User count: '$COUNT'"
+                if [ -z "$COUNT" ] || [ "$COUNT" -eq 0 ]; then
+                  STATUS="❌ Бэкап восстановлен, но таблица users пуста или отсутствует"
+                else
+                  STATUS="✅ Бэкап валиден. Пользователей: $COUNT"
+                fi
+              fi
+
+              echo "Backup test result: $STATUS"
+              su postgres -c "pg_ctl -D /var/lib/postgresql/data stop"
+            volumeMounts:
+            - name: test-data
+              mountPath: /test-data
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                cpu: 200m
+                memory: 256Mi
+          volumes:
+          - name: test-data
+            emptyDir: {}
+          restartPolicy: OnFailure

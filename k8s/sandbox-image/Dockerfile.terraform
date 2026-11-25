@@ -1,0 +1,33 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl sudo ca-certificates bash coreutils vim git \
+    man-db manpages manpages-dev unzip \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
+
+# Копируем terraform (локальный бинарник)
+COPY terraform /usr/local/bin/terraform
+RUN chmod +x /usr/local/bin/terraform
+
+# Копируем архив провайдера local из контекста сборки
+COPY local-provider.zip /tmp/local-provider.zip
+
+# Распаковываем провайдер, переименовываем и назначаем права
+RUN mkdir -p /usr/local/share/terraform/plugins/registry.terraform.io/hashicorp/local/2.9.0/linux_amd64 && \
+    unzip /tmp/local-provider.zip -d /usr/local/share/terraform/plugins/registry.terraform.io/hashicorp/local/2.9.0/linux_amd64/ && \
+    mv /usr/local/share/terraform/plugins/registry.terraform.io/hashicorp/local/2.9.0/linux_amd64/terraform-provider-local_v2.9.0_x5 /usr/local/share/terraform/plugins/registry.terraform.io/hashicorp/local/2.9.0/linux_amd64/terraform-provider-local_v2.9.0 && \
+    chmod +x /usr/local/share/terraform/plugins/registry.terraform.io/hashicorp/local/2.9.0/linux_amd64/terraform-provider-local_v2.9.0 && \
+    rm /tmp/local-provider.zip
+
+# Создаём пользователя sandbox
+RUN useradd -m -u 1000 sandbox && \
+    echo "sandbox ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers && \
+    echo 'alias ll="ls -alF"' >> /home/sandbox/.bashrc && \
+    echo 'export PS1="\[\e[01;32m\]admin\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ "' >> /home/sandbox/.bashrc
+
+USER sandbox
+WORKDIR /home/sandbox
+
+CMD ["bash", "-c", "while true; do sleep 3600; done"]

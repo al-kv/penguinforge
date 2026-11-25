@@ -1,0 +1,163 @@
+name: backup_restore_investigation
+description: "🚨 Инцидент: разработчики случайно удалили каталог /opt/project/config. Есть tar-архив из ночного бэкапа, но он неполный — в нём отсутствуют 2 файла, а 1 файл повреждён. Восстанови из архива то, что есть, найди отсутствующие файлы, воссоздай их и убедись, что содержимое совпадает. Отчёт в /home/sandbox/report.txt."
+themes:
+- flagship
+- backup
+- investigation
+- troubleshooting
+level: junior
+difficulty_rank: 4
+type: lab
+setup_cmd: |
+  rm -rf /opt/project /tmp/backup.tar.gz /home/sandbox/report.txt
+
+  # Создаём "правильный" каталог-эталон
+  mkdir -p /opt/project/config
+  echo "server_name=myapp.local" > /opt/project/config/app.conf
+  echo "log_level=info" > /opt/project/config/logging.conf
+  echo "db_host=localhost" > /opt/project/config/db.conf
+  echo "cache_size=256" > /opt/project/config/cache.conf
+  echo "feature_x=enabled" > /opt/project/config/features.conf
+
+  # Создаём архив с частью файлов (симулируем неполный бэкап)
+  mkdir -p /tmp/backup_staging/config
+  cp /opt/project/config/app.conf /tmp/backup_staging/config/
+  cp /opt/project/config/logging.conf /tmp/backup_staging/config/
+  # db.conf — повреждён (плейсхолдер)
+  echo "CORRUPTED_BACKUP_DATA" > /tmp/backup_staging/config/db.conf
+  # cache.conf и features.conf — отсутствуют в архиве
+
+  cd /tmp/backup_staging && tar czf /tmp/backup.tar.gz config/
+
+  # Симулируем катастрофу — удаляем каталог
+  rm -rf /opt/project
+  rm -rf /tmp/backup_staging
+
+  cat > /home/sandbox/TASK.txt <<'TASKEOF'
+  Инцидент: разработчики удалили /opt/project/config
+
+  Симптом: прод падает, приложение не находит конфиги.
+  Есть tar-архив /tmp/backup.tar.gz из ночного бэкапа — но он НЕПОЛНЫЙ.
+
+  Ожидалось 5 файлов в /opt/project/config:
+    app.conf, logging.conf, db.conf, cache.conf, features.conf
+
+  Что известно про архив:
+  - содержит часть файлов
+  - один файл внутри повреждён (текст "CORRUPTED_BACKUP_DATA")
+  - остальные придётся воссоздавать вручную
+
+  Шаги расследования:
+  1. Изучи что в архиве: tar -tzf /tmp/backup.tar.gz
+  2. Сравни с ожидаемым списком из 5 файлов
+  3. Распакуй архив во временный каталог (например /tmp/restore)
+  4. Проверь содержимое: для каждого файла — cat, найди повреждённый
+  5. Восстанови /opt/project/config из архива (скопируй что есть)
+  6. Воссоздай отсутствующие + повреждённый файлы с корректным содержимым:
+     - db.conf:         db_host=localhost
+     - cache.conf:      cache_size=256
+     - features.conf:   feature_x=enabled
+  7. Проверь: ls /opt/project/config/ | wc -l → должно быть 5
+  8. Напиши отчёт /home/sandbox/report.txt:
+     - Строка 1: имя отсутствовавшего в архиве файла (один из cache.conf/features.conf)
+     - Строка 2: имя повреждённого файла (db.conf)
+     - Строка 3: количество файлов в итоге (5)
+  TASKEOF
+
+  echo "🚨 Инцидент активирован"
+check_cmd: |
+  ERRORS=0
+
+  if [ ! -d /opt/project/config ]; then
+    echo "FAIL: /opt/project/config не восстановлен"
+    exit 1
+  fi
+
+  FILE_COUNT=$(ls -1 /opt/project/config/ 2>/dev/null | wc -l)
+  if [ "$FILE_COUNT" -ne 5 ]; then
+    echo "FAIL: в /opt/project/config $FILE_COUNT файлов, ожидалось 5"
+    ERRORS=$((ERRORS + 1))
+  fi
+
+  # Проверяем содержимое каждого файла
+  check_content() {
+    local file="$1"
+    local expected="$2"
+    if [ ! -f "/opt/project/config/$file" ]; then
+      echo "FAIL: $file отсутствует"
+      return 1
+    fi
+    if ! grep -qF "$expected" "/opt/project/config/$file"; then
+      echo "FAIL: $file не содержит '$expected'"
+      return 1
+    fi
+    return 0
+  }
+
+  check_content "app.conf" "server_name=myapp.local" || ERRORS=$((ERRORS + 1))
+  check_content "logging.conf" "log_level=info" || ERRORS=$((ERRORS + 1))
+  check_content "db.conf" "db_host=localhost" || ERRORS=$((ERRORS + 1))
+  check_content "cache.conf" "cache_size=256" || ERRORS=$((ERRORS + 1))
+  check_content "features.conf" "feature_x=enabled" || ERRORS=$((ERRORS + 1))
+
+  # Повреждённый файл не должен сохраниться
+  if [ -f /opt/project/config/db.conf ] && grep -q "CORRUPTED_BACKUP_DATA" /opt/project/config/db.conf; then
+    echo "FAIL: db.conf всё ещё содержит повреждённые данные"
+    ERRORS=$((ERRORS + 1))
+  fi
+
+  if [ ! -f /home/sandbox/report.txt ]; then
+    echo "FAIL: отчёт /home/sandbox/report.txt не создан"
+    ERRORS=$((ERRORS + 1))
+  else
+    LINES=$(grep -c . /home/sandbox/report.txt 2>/dev/null || echo 0)
+    if [ "$LINES" -lt 3 ]; then
+      echo "FAIL: в отчёте меньше 3 строк"
+      ERRORS=$((ERRORS + 1))
+    fi
+    if ! grep -qE "cache\.conf|features\.conf" /home/sandbox/report.txt; then
+      echo "FAIL: отчёт не упоминает отсутствовавший файл"
+      ERRORS=$((ERRORS + 1))
+    fi
+    if ! grep -q "db\.conf" /home/sandbox/report.txt; then
+      echo "FAIL: отчёт не упоминает повреждённый файл (db.conf)"
+      ERRORS=$((ERRORS + 1))
+    fi
+    if ! grep -qE '\b5\b' /home/sandbox/report.txt; then
+      echo "FAIL: отчёт не упоминает итоговое число файлов (5)"
+      ERRORS=$((ERRORS + 1))
+    fi
+  fi
+
+  if [ "$ERRORS" -eq 0 ]; then
+    echo "OK: каталог восстановлен, отчёт корректен"
+    exit 0
+  fi
+  exit 1
+solve_cmd: |
+  # Распаковываем архив во временный каталог
+  rm -rf /tmp/restore
+  mkdir -p /tmp/restore
+  tar -xzf /tmp/backup.tar.gz -C /tmp/restore
+
+  # Восстанавливаем каталог
+  mkdir -p /opt/project/config
+  cp -r /tmp/restore/config/* /opt/project/config/
+
+  # Воссоздаём повреждённый файл
+  echo "db_host=localhost" > /opt/project/config/db.conf
+
+  # Воссоздаём отсутствующие файлы
+  echo "cache_size=256" > /opt/project/config/cache.conf
+  echo "feature_x=enabled" > /opt/project/config/features.conf
+
+  cat > /home/sandbox/report.txt <<'REPEOF'
+  Missing from archive: cache.conf and features.conf
+  Corrupted file: db.conf (was CORRUPTED_BACKUP_DATA)
+  Total files restored: 5
+  REPEOF
+params: {}
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null

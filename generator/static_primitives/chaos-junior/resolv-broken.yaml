@@ -1,0 +1,18 @@
+name: resolv-broken
+description: Файл /etc/resolv.conf удалён или повреждён
+themes:
+- network
+- dns
+- files
+level: junior
+difficulty_rank: 2
+type: chaos
+break_cmd: sudo rm -f /etc/resolv.conf
+check_cmd: "if grep -q '^nameserver 8.8.8.8' /etc/resolv.conf; then\n  echo \"DNS\
+  \ сервер 8.8.8.8 прописан\"\n  exit 0\nelse\n  echo \"DNS сервер 8.8.8.8 отсутствует\"\
+  \n  exit 1\nfi\n"
+fix_cmd: sudo sh -c 'echo "nameserver 8.8.8.8" > /etc/resolv.conf'
+required_capabilities: []
+privileged: false
+requires_systemd: false
+sandbox_type: null
