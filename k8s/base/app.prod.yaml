@@ -58,7 +58,7 @@ spec:
         - name: GEVENT_WEBSOCKET_COMPRESSION
           value: "0"
         - name: REGISTRATION_MODE
-          value: "invite_only"
+          value: "open"
         - name: INVITE_CODE
           valueFrom:
             secretKeyRef:
