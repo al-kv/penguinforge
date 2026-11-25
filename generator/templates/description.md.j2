@@ -33,7 +33,7 @@
 {% endif %}
 
 {% set _n = primitive.name | string %}
-{% if '_' not in _n and ' ' not in _n and _n|length <= 30 and _n[0] is match('[a-zA-Z]') %}
+{% if '_' not in _n and ' ' not in _n and _n|length <= 30 and _n and (_n[0]|lower) in 'abcdefghijklmnopqrstuvwxyz' %}
 ## 📘 Полезные ресурсы
 - [Документация по команде `{{ _n }}`](https://man7.org/linux/man-pages/man1/{{ _n }}.1.html)
 {% else %}

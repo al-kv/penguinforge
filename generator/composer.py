@@ -5,6 +5,7 @@ from jinja2 import Environment, FileSystemLoader
 
 TEMPLATES_DIR = os.path.join(os.path.dirname(__file__), 'templates')
 PRIMITIVES_DIR = os.path.join(os.path.dirname(__file__), 'primitives')
+PRIMITIVES_PUBLIC_DIR = os.path.join(os.path.dirname(__file__), 'primitives_public')
 
 def safe_format(text, params):
     if not text or not params:
