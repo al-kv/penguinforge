@@ -29,7 +29,7 @@ def search():
         return jsonify({'results': [], 'total': 0, 'page': 1, 'limit': 30})
 
     try:
-        result = subprocess.run(['apropos', '-l', q],
+        result = subprocess.run(['apropos', '-s', '1,8', '-l', q],
                                 capture_output=True, text=True, timeout=5)
         lines = [line.strip() for line in result.stdout.splitlines() if line.strip()]
 
@@ -128,4 +128,20 @@ def get_man(command: str):
             'lang': 'ru'
         })
 
-    return jsonify({'error': f'Man page for "{command}" not found'}), 404
+    # Страницы нет — это не ошибка для пользователя, а понятное объяснение
+    explanation = (
+        f"Man-страница для команды '{command}' недоступна в базе справочника.\n\n"
+        f"Что можно сделать:\n"
+        f"  • в песочнице выполните `{command} --help`;\n"
+        f"  • либо откройте официальную документацию инструмента.\n\n"
+        f"Справочник PenguinForge покрывает базовые команды Linux. "
+        f"Инструменты вроде docker, kubectl, systemctl описаны в их собственной документации."
+    )
+    return jsonify({
+        'command': command,
+        'section': 'none',
+        'content': explanation,
+        'format': 'text',
+        'source': 'unavailable',
+        'lang': 'ru',
+    })
