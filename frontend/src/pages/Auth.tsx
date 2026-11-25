@@ -295,10 +295,6 @@ export default function Auth(): React.ReactElement {
     }
   }
 
-  const handleSocial = (provider: string) => {
-    toast().info(`${provider} OAuth временно недоступен`) 
-  }
-
   const handleForgotPassword = () => {
     setError('')
     setLoginMode('forgot')
@@ -525,37 +521,6 @@ export default function Auth(): React.ReactElement {
                             <span className="relative">{loading ? t('auth.loggingIn') : t('auth.login')}</span>
                           </button>
 
-                          {/* Divider - or continue with */}
-                          <div className="relative my-6">
-                            <div className="absolute inset-0 flex items-center">
-                              <div className="w-full h-px bg-white/10" />
-                            </div>
-                            <div className="relative flex justify-center text-xs uppercase tracking-widest text-white/40">
-                              <span className="px-3">Или войдите через</span>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center justify-center gap-3 mb-3">
-                            <button
-                              type="button"
-                              onClick={() => handleSocial('Google')}
-                              disabled
-                              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl landing-btn disabled:opacity-50"
-                            >
-                              <IconGoogle />
-                              <span className="text-white/80 text-sm">Google</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleSocial('GitHub')}
-                              disabled
-                              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl landing-btn disabled:opacity-50"
-                            >
-                              <IconGitHub />
-                              <span className="text-white/80 text-sm">GitHub</span>
-                            </button>
-                          </div>
-
                           {/* Footer link */}
                           <p className="text-center mt-6 text-sm text-white/50">
                             {t('auth.dontHaveAccount')}{' '}
@@ -756,37 +721,6 @@ export default function Auth(): React.ReactElement {
                         <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-white/10 opacity-0 transition-opacity group-hover:opacity-100" />
                         <span className="relative">{loading ? t('auth.creating') : t('auth.createAccount')}</span>
                       </button>
-
-                      {/* Divider - or continue with */}
-                      <div className="relative my-5">
-                        <div className="absolute inset-0 flex items-center">
-                          <div className="w-full h-px bg-white/10" />
-                        </div>
-                        <div className="relative flex justify-center text-xs uppercase tracking-widest text-white/40">
-                          <span className="px-3">ИЛИ ЧЕРЕЗ</span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-center gap-3 mb-5">
-                        <button
-                          type="button"
-                          onClick={() => handleSocial('Google')}
-                          disabled
-                          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl landing-btn disabled:opacity-50"
-                        >
-                          <IconGoogle />
-                          <span className="text-white/80 text-sm">Google</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleSocial('GitHub')}
-                          disabled
-                          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl landing-btn disabled:opacity-50"
-                        >
-                          <IconGitHub />
-                          <span className="text-white/80 text-sm">GitHub</span>
-                        </button>
-                      </div>
 
                       {/* Footer link */}
                       <p className="text-center mt-6 text-sm text-white/50">
