@@ -524,3 +524,15 @@ def update_path_progress(user_id, item_type, item_id, path_slug=None):
     progress.last_activity = datetime.utcnow()
     db.session.commit()
     return {"updated": True}
+
+
+class GuildQuestCompletion(db.Model):
+    __tablename__ = 'guild_quest_completion'
+    id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    quest_id = db.Column(db.String(36), db.ForeignKey('guild_quests.id'), nullable=False)
+    user_id = db.Column(db.String(36), db.ForeignKey('users.id'), nullable=False)
+    completed_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    __table_args__ = (
+        db.UniqueConstraint('quest_id', 'user_id', name='uq_guild_quest_completion'),
+    )

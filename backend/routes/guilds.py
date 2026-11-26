@@ -2,12 +2,31 @@ import re
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from extensions import db
-from models import Guild, GuildMember, GuildChat, User, GuildQuest
+from models import (Guild, GuildMember, GuildChat, User, GuildQuest,
+                    GuildQuestCompletion, SandboxXpAward)
 import uuid
 
 TARGET_URL_RE = re.compile(r'^(lab|chaos):[A-Za-z0-9_.\-]{1,200}$')
 
 MAX_QUEST_XP = 500
+MAX_MANUAL_QUEST_XP = 50
+
+
+def _quest_xp(target_url, raw):
+    xp = _clamp_xp(raw)
+    if not target_url:
+        return min(xp, MAX_MANUAL_QUEST_XP)
+    return xp
+
+
+def _scenario_solved(user_id, target_url):
+    try:
+        stype, sname = target_url.split(':', 1)
+    except ValueError:
+        return False
+    return db.session.query(SandboxXpAward.id).filter_by(
+        user_id=user_id, scenario_type=stype, scenario_name=sname
+    ).first() is not None
 
 
 def _clamp_xp(value):
@@ -123,7 +142,7 @@ def guild_quests(guild_id):
             title=data['title'],
             description=data.get('description', ''),
             target_url=target_url,
-            xp_reward=_clamp_xp(data.get('xp_reward', 100))
+            xp_reward=_quest_xp(target_url, data.get('xp_reward', 100))
         )
         db.session.add(quest)
         db.session.commit()
@@ -135,21 +154,36 @@ def complete_quest(guild_id, quest_id):
     user_id = get_jwt_identity()
     if not GuildMember.query.filter_by(guild_id=guild_id, user_id=user_id).first():
         return jsonify({'error': 'Вы не участник гильдии'}), 403
+
     quest = GuildQuest.query.filter_by(id=quest_id, guild_id=guild_id).with_for_update().first()
-    
     if not quest:
         return jsonify({'error': 'Квест не найден'}), 404
-    if quest.is_completed:
-        return jsonify({'error': 'Квест уже выполнен'}), 400
+
+    already = GuildQuestCompletion.query.filter_by(quest_id=quest_id, user_id=user_id).first()
+    if already:
+        return jsonify({'error': 'Этот квест вам уже засчитан'}), 400
+
+    if quest.target_url and not _scenario_solved(user_id, quest.target_url):
+        return jsonify({'error': 'Сначала решите задание, к которому привязан квест'}), 403
+
+    xp = int(quest.xp_reward or 0)
+    if not quest.target_url:
+        xp = min(xp, MAX_MANUAL_QUEST_XP)
 
     user = User.query.filter_by(id=user_id).with_for_update().first()
     if user:
-        user.xp = (user.xp or 0) + int(quest.xp_reward or 0)
-        
-    quest.is_completed = True
+        user.xp = (user.xp or 0) + xp
+
+    db.session.add(GuildQuestCompletion(quest_id=quest_id, user_id=user_id))
+
+    total_members = GuildMember.query.filter_by(guild_id=guild_id).count()
+    done = GuildQuestCompletion.query.filter_by(quest_id=quest_id).count() + 1
+    if done >= total_members:
+        quest.is_completed = True
+
     db.session.commit()
-    
-    return jsonify({'message': f'Квест выполнен! +{quest.xp_reward} XP', 'xp_earned': quest.xp_reward}), 200
+    return jsonify({'message': f'Квест засчитан! +{xp} XP', 'xp_earned': xp}), 200
+
 
 @bp.route('/<guild_id>/chat', methods=['GET'])
 @jwt_required()
