@@ -169,3 +169,4 @@ generator/primitives/*senior*
 
 *.before_phase0
 statya
+backend/seed_import_substitution.py

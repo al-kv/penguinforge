@@ -63,16 +63,6 @@ export const CAREER_PATHS: CareerPathMeta[] = [
     weeks: 10,
     skills: ['Трафик', 'IDS/SIEM', 'Харденинг', 'Forensics'],
   },
-  {
-    slug: 'import-substitution-specialist',
-    title: 'Специалист по импортозамещению',
-    description: 'Astra Linux и РЕД ОС: миграция, сертификация и администрирование в контуре импортозамещения.',
-    group: 'specialization',
-    groupLabel: 'Импорт',
-    levelKey: 'specialization_import',
-    weeks: 10,
-    skills: ['Astra Linux', 'РЕД ОС', 'Миграция', 'Сертификация'],
-  },
 ]
 
 export const CAREER_PATH_GROUPS = [

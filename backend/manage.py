@@ -7,7 +7,6 @@ from seed_learning_paths_junior import seed_learning_paths
 from seed_learning_paths_middle import seed_middle_path
 from seed_blue_team import seed_blue_team
 from seed_devops_practitioner import seed_devops_practitioner
-from seed_import_substitution import seed_import_path
 from seed_troubleshooting_master import seed_troubleshooting_master
 
 def run_all():
@@ -19,7 +18,6 @@ def run_all():
         seed_middle_path()
         seed_blue_team()
         seed_devops_practitioner()
-        seed_import_path()
         seed_troubleshooting_master()
         print("All seeds completed.")
 
