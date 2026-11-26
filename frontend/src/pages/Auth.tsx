@@ -180,11 +180,11 @@ export default function Auth(): React.ReactElement {
       
       // Сетевые ошибки
       if (err?.isSSLError || err?.code === 'ERR_CERT_AUTHORITY_INVALID' || err?.message?.includes('CERT_AUTHORITY_INVALID')) {
-        msg = 'Ошибка SSL сертификата сервера panel.mylink-tech-website.ru. Попробуйте:\n1. Обновить страницу\n2. Проверить настройки безопасности браузера\n3. Обратиться к администратору для исправления сертификата'
+        msg = 'Ошибка SSL-сертификата. Обновите страницу и попробуйте снова.'
       } else if (err?.code === 'ERR_NETWORK' || err?.message?.includes('Network Error')) {
         msg = 'Сервер недоступен. Проверьте подключение к интернету.'
       } else if (err?.code === 'ECONNREFUSED' || err?.message?.includes('Connection refused')) {
-        msg = 'Не удалось подключиться к серверу. Сервер可能 не запущен.'
+        msg = 'Не удалось подключиться к серверу. Сервер, возможно, не запущен.'
       } else if (backendError === 'Invalid credentials') {
         msg = 'Неверный email/логин или пароль. Проверьте введенные данные.'
       } else if (backendError === 'User not found') {
@@ -256,11 +256,11 @@ export default function Auth(): React.ReactElement {
       
       // Сетевые ошибки
       if (err?.isSSLError || err?.code === 'ERR_CERT_AUTHORITY_INVALID' || err?.message?.includes('CERT_AUTHORITY_INVALID')) {
-        msg = 'Ошибка SSL сертификата сервера panel.mylink-tech-website.ru. Попробуйте:\n1. Обновить страницу\n2. Проверить настройки безопасности браузера\n3. Обратиться к администратору для исправления сертификата'
+        msg = 'Ошибка SSL-сертификата. Обновите страницу и попробуйте снова.'
       } else if (err?.code === 'ERR_NETWORK' || err?.message?.includes('Network Error')) {
         msg = 'Сервер недоступен. Проверьте подключение к интернету.'
       } else if (err?.code === 'ECONNREFUSED' || err?.message?.includes('Connection refused')) {
-        msg = 'Не удалось подключиться к серверу. Сервер可能 не запущен.'
+        msg = 'Не удалось подключиться к серверу. Сервер, возможно, не запущен.'
       } else if (backendError === 'Username already exists') {
         msg = 'Этот логин уже занят. Выберите другой логин.'
       } else if (backendError === 'Email already exists') {
@@ -270,7 +270,7 @@ export default function Auth(): React.ReactElement {
       } else if (backendError === 'Invalid email') {
         msg = 'Неверный формат email. Проверьте введенные данные.'
       } else if (backendError === 'Password too short') {
-        msg = 'Пароль слишком короткий. Используйте минимум 6 символов.'
+        msg = 'Пароль слишком короткий. Нужно минимум 8 символов, заглавная буква и цифра.'
       } else if (backendError === 'Password too weak') {
         msg = 'Пароль слишком простой. Используйте буквы, цифры и символы.'
       } else if (status === 409) {
@@ -710,6 +710,7 @@ export default function Auth(): React.ReactElement {
                           />
                         </div>
                       </div>
+                      <p className="mt-2 text-xs text-white/40">Минимум 8 символов, заглавная буква и цифра.</p>
 
                       {/* Submit button */}
                       <button

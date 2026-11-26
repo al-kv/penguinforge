@@ -30,7 +30,7 @@ export const CAREER_PATHS: CareerPathMeta[] = [
     group: 'career',
     groupLabel: 'Middle',
     levelKey: 'middle',
-    weeks: 10,
+    weeks: 8,
     skills: ['TCP/IP', 'Docker', 'Ansible', 'Мониторинг'],
   },
   {
@@ -40,7 +40,7 @@ export const CAREER_PATHS: CareerPathMeta[] = [
     group: 'specialization',
     groupLabel: 'DevOps',
     levelKey: 'specialization_devops',
-    weeks: 8,
+    weeks: 10,
     skills: ['GitLab CI', 'Helm', 'Prometheus', 'ArgoCD'],
   },
   {
@@ -50,7 +50,7 @@ export const CAREER_PATHS: CareerPathMeta[] = [
     group: 'specialization',
     groupLabel: 'Troubleshooting',
     levelKey: 'specialization_troubleshooting',
-    weeks: 6,
+    weeks: 10,
     skills: ['Логи', 'strace', 'tcpdump', 'Инциденты'],
   },
   {
@@ -60,17 +60,17 @@ export const CAREER_PATHS: CareerPathMeta[] = [
     group: 'specialization',
     groupLabel: 'Cyber Defense',
     levelKey: 'specialization_cyberdefense',
-    weeks: 12,
+    weeks: 10,
     skills: ['Трафик', 'IDS/SIEM', 'Харденинг', 'Forensics'],
   },
   {
-    slug: 'import-specialist',
+    slug: 'import-substitution-specialist',
     title: 'Специалист по импортозамещению',
     description: 'Astra Linux и РЕД ОС: миграция, сертификация и администрирование в контуре импортозамещения.',
     group: 'specialization',
     groupLabel: 'Импорт',
     levelKey: 'specialization_import',
-    weeks: 8,
+    weeks: 10,
     skills: ['Astra Linux', 'РЕД ОС', 'Миграция', 'Сертификация'],
   },
 ]

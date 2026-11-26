@@ -179,18 +179,7 @@ export default function Landing(): React.ReactElement {
         <header className="forge-nav">
           <div className="forge-nav-inner">
               <div className="flex items-center gap-3 min-w-0">
-                <button
-                onClick={() => navigate('/')}
-                className="shrink-0 h-9 w-9 rounded-full overflow-hidden cursor-pointer ring-1 ring-[var(--glass-border)] hover:ring-[var(--ring)] transition-all"
-                >
-                  <img src={logo} alt="PenguinForge" className="h-full w-full object-cover" />
-                </button>
-                <button 
-                onClick={() => navigate('/')}
-                className="font-semibold tracking-tight text-[var(--text-primary)] truncate cursor-pointer hover:opacity-80 transition-opacity"
-                >
-                  PenguinForge
-                </button>
+                <button onClick={() => navigate('/')} aria-label="PenguinForge — на главную" className="flex items-center gap-3 min-w-0 cursor-pointer hover:opacity-80 transition-opacity"><img src={logo} alt="" aria-hidden="true" className="shrink-0 h-9 w-9 rounded-full object-cover ring-1 ring-[var(--glass-border)]" /><span className="font-semibold tracking-tight text-[var(--text-primary)] truncate">PenguinForge</span></button>
               </div>
 
             <nav className="hidden lg:flex items-center gap-7 text-sm text-[var(--text-secondary)]">
@@ -237,47 +226,22 @@ export default function Landing(): React.ReactElement {
         <div className="max-w-7xl mx-auto px-6 py-10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <button 
-                onClick={() => navigate('/')}
-                className="w-8 h-8 rounded-lg overflow-hidden bg-white/5 border border-white/10 cursor-pointer hover:opacity-80 transition-opacity"
-              >
-                <img src={logo} alt="PenguinForge" className="w-full h-full object-cover" />
-              </button>
-              <button 
-                onClick={() => navigate('/')}
-                className="text-sm font-semibold text-[var(--text-primary)] cursor-pointer hover:opacity-80 transition-opacity"
-              >
-                PenguinForge
-              </button>
+              <button onClick={() => navigate('/')} aria-label="PenguinForge — на главную" className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity"><img src={logo} alt="" aria-hidden="true" className="w-8 h-8 rounded-lg object-cover bg-white/5 border border-white/10" /><span className="text-sm font-semibold text-[var(--text-primary)]">PenguinForge</span></button>
             </div>
 
             <nav className="hidden md:flex items-center gap-8 text-sm text-[var(--text-secondary)]">
               <Link to="/privacy" className="hover:text-[var(--text-primary)] transition-colors">Политика конфиденциальности</Link>
-              <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">Условия использования</Link>
-              <a href="#contact" className="hover:text-[var(--text-primary)] transition-colors">Связаться с нами</a>
+              <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-primary)] transition-colors">Лицензия AGPL-3.0</a>
+              <a href="mailto:penguinforge@mail.ru" className="hover:text-[var(--text-primary)] transition-colors">Связаться с нами</a>
             </nav>
 
             <div className="flex items-center gap-3">
-              <button className="p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-all">
-                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 4 3 11l7 2 2 7 3-4 5 4 1-16Z" />
-                </svg>
-              </button>
-              <button className="p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-all">
-                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="18" cy="5" r="3" />
-                  <circle cx="6" cy="12" r="3" />
-                  <circle cx="18" cy="19" r="3" />
-                  <path d="M8.6 13.5 15.4 17.5" />
-                  <path d="M15.4 6.5 8.6 10.5" />
-                </svg>
-              </button>
-              <button className="p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-all">
+              <a href="mailto:penguinforge@mail.ru" aria-label="Написать нам на почту" className="p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-all">
                 <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 4h16v16H4z" />
                   <path d="m22 6-10 7L2 6" />
                 </svg>
-              </button>
+              </a>
             </div>
           </div>
 
