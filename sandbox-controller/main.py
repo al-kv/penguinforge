@@ -456,6 +456,20 @@ def docker_create():
     labels.update({str(k): str(v) for k, v in extra_labels.items()})
     mem_mb = int(data.get("mem_limit_mb", 1024))
     cpu = float(data.get("cpu", 1.0))
+    # Глобальный лимит тяжёлых песочниц: защита узла от OOM при наплыве.
+    # Каждая тяжёлая лаба может занять до 2 ГБ, узел — 4.8 ГБ.
+    max_docker = int(os.environ.get("MAX_DOCKER_SANDBOXES", "2"))
+    try:
+        running = len(docker_api.containers.list(
+            filters={"label": "app=sandbox", "status": "running"}))
+    except Exception:
+        running = 0
+    if running >= max_docker:
+        logger.warning("docker_create rejected: %s/%s running", running, max_docker)
+        return jsonify({
+            "error": "Сейчас все тяжёлые песочницы заняты. Попробуйте через пару минут."
+        }), 503
+
     net = _docker_ensure_network(session_id)
     try:
         c = docker_api.containers.create(
