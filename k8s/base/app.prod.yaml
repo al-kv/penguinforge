@@ -107,6 +107,7 @@ spec:
         volumeMounts:
         - name: generated-primitives
           mountPath: /app/generated_primitives
+          readOnly: true
       volumes:
       - name: generated-primitives
         persistentVolumeClaim:

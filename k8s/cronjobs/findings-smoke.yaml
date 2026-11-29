@@ -1,0 +1,88 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: findings-smoke
+  namespace: linux-mastery
+spec:
+  schedule: "30 4 * * *"
+  suspend: true
+  startingDeadlineSeconds: 3600
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 1800
+      ttlSecondsAfterFinished: 900
+      backoffLimit: 1
+      template:
+        spec:
+          containers:
+          - name: smoke
+            image: linux-mastery-app:latest
+            imagePullPolicy: IfNotPresent
+            command: ["python3", "-u", "/app/findings_smoke.py"]
+            env:
+              - name: SMOKE_MAX
+                value: "5"
+              - name: INTERNAL_TOKEN
+                valueFrom:
+                  secretKeyRef:
+                    name: app-secrets-v2
+                    key: INTERNAL_TOKEN
+              - name: DATABASE_URL
+                valueFrom:
+                  secretKeyRef:
+                    name: app-secrets-v2
+                    key: DATABASE_URL
+              - name: REDIS_URL
+                value: "redis://redis:6379/0"
+              - name: JWT_SECRET_KEY
+                valueFrom:
+                  secretKeyRef:
+                    name: app-secrets-v2
+                    key: JWT_SECRET_KEY
+              - name: DOMAIN
+                value: "penguinforge.ru"
+              - name: POSTGRES_USER
+                value: "adminl"
+              - name: POSTGRES_DB
+                value: "linux_mastery"
+              - name: POSTGRES_HOST
+                value: "db"
+              - name: POSTGRES_PORT
+                value: "5432"
+              - name: GEVENT_WEBSOCKET_COMPRESSION
+                value: "0"
+              - name: REGISTRATION_MODE
+                value: "open"
+              - name: INVITE_CODE
+                valueFrom:
+                  secretKeyRef:
+                    name: app-secrets-v2
+                    key: INVITE_CODE
+              - name: ALLOW_PRIVILEGED_SANDBOXES
+                value: "1"
+              - name: USE_DOCKER_HEAVY
+                value: "1"
+              - name: PAGER
+                value: "cat"
+              - name: MANPAGER
+                value: "cat"
+              - name: MANOPT
+                value: "--no-hyphenation"
+            volumeMounts:
+            - name: generated-primitives
+              mountPath: /app/generated_primitives
+            resources:
+              requests:
+                cpu: 50m
+                memory: 192Mi
+              limits:
+                cpu: 500m
+                memory: 512Mi
+          restartPolicy: OnFailure
+          volumes:
+          - name: generated-primitives
+            persistentVolumeClaim:
+              claimName: generated-primitives-pvc

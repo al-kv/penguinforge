@@ -619,7 +619,8 @@ def create_sandbox_dynamic(user_id, scenario_name, scenario_data, quest_id):
         if not copy_script_to_pod(pod_name, sandbox_namespace, script_name, content):
             raise RuntimeError(f"Failed to copy {script_name}")
 
-    if scenario_type == 'lab' and 'setup.sh' in scripts:
+    wants_setup = scenario_type == 'lab' or bool(scenario_data.get('run_setup'))
+    if wants_setup and 'setup.sh' in scripts:
         exec_in_pod(pod_name, sandbox_namespace, ['/tmp/setup.sh'], timeout=180)
     elif scenario_type == 'chaos' and 'break.sh' in scripts:
         exec_in_pod(pod_name, sandbox_namespace, ['/tmp/break.sh'], timeout=180)
@@ -877,6 +878,7 @@ def _safe_script_name(name) -> bool:
 
 
 def _create_rws_sandbox(user_id, data):
+    _cleanup_expired_sandboxes(user_id)
     scenario_name = data.get('scenario')
     weak_themes = data.get('weak_themes', False)
     scenario_name = data.get('scenario')
@@ -890,21 +892,46 @@ def _create_rws_sandbox(user_id, data):
                 return jsonify({'error': 'Недопустимое имя скрипта'}), 400
             if not isinstance(_content, str) or len(_content) > 64 * 1024:
                 return jsonify({'error': 'Недопустимый размер скрипта'}), 400
+        sandbox_type = data.get('sandbox_type') or None
+        requires_systemd = bool(data.get('requires_systemd'))
         scenario_data = {
             'scripts': scripts,
             'type': 'rws',
-            'sandbox_type': None,
-            'requires_systemd': False,
+            'run_setup': bool(data.get('run_setup')),
+            'sandbox_type': sandbox_type,
+            'requires_systemd': requires_systemd,
             'required_capabilities': [],
         }
+        heavy = bool(sandbox_type) or requires_systemd
+        _name = data.get('scenario') or f"custom-rws-{uuid.uuid4().hex[:6]}"
+        quest_id = None
+        if heavy:
+            quest = IncidentQuest.query.filter_by(title=_name).first()
+            if not quest:
+                quest = IncidentQuest(
+                    id=str(uuid.uuid4()),
+                    title=_name,
+                    story=data.get('description') or _name,
+                    scenario_data=scenario_data,
+                    difficulty='middle',
+                    themes=[],
+                    used=False,
+                )
+                db.session.add(quest)
+                db.session.commit()
+            quest_id = quest.id
         try:
             result = create_sandbox_dynamic(
                 user_id=user_id,
-                scenario_name=data.get('scenario', f"custom-rws-{uuid.uuid4().hex[:6]}"),
+                scenario_name=_name,
                 scenario_data=scenario_data,
-                quest_id=None
+                quest_id=quest_id
             )
             return jsonify(result), 201
+        except RuntimeError as e:
+            if 'лимит' in str(e).lower():
+                return jsonify({'error': 'У вас уже 3 активные песочницы. Завершите одну и попробуйте снова.'}), 429
+            return jsonify({'error': str(e)}), 500
         except Exception as e:
             return jsonify({'error': str(e)}), 500
     # ================================================

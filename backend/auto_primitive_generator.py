@@ -30,7 +30,7 @@ def generate_primitive(incident):
         "Ты — эксперт по DevOps. Преврати следующий инцидент в YAML-примитив для генератора сценариев Linux Mastery. "
         "Формат полей: name (уникальное латиницей), description (на русском), level (beginner/intermediate/advanced), "
         "themes (список), type: rws, action_cmd (команда, которую должен выполнить студент), "
-        "check_cmd (проверка выполнения). Ответ только YAML без комментариев.\n\n"
+        "check_cmd (проверка выполнения). Ответ только YAML без комментариев. В песочнице нет интернета: не используй wget, curl, git clone, pip install, apt install, helm, ansible. Строй задание только на локальных командах Linux. action_cmd должен создавать проблему, check_cmd должен возвращать exit 1, пока она не исправлена.\n\n"
         f"Инцидент: {incident.title}\n{incident.body[:1000]}"
     )
     try:

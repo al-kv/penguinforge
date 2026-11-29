@@ -229,6 +229,11 @@ export default function Sidebar({
           icon: sidebarIconForRoute('/chaos'),
         },
         {
+          to: '/findings',
+          label: 'Находки',
+          icon: sidebarIconForRoute('/chaos'),
+        },
+        {
           to: '/blue-team',
           label: 'Кибербезопасность',
           icon: sidebarIconForRoute('/blue-team'),

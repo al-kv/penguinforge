@@ -24,6 +24,7 @@ from tutor import tutor_bp
 from routes.investigations import bp as investigations_bp
 from routes.guilds import bp as guilds_bp
 from routes.multiplayer import bp as multiplayer_bp
+from routes.findings import findings_bp
 from prometheus_flask_exporter import PrometheusMetrics
 app = Flask(__name__)
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -89,7 +90,7 @@ app.register_blueprint(tutor_bp)
 app.register_blueprint(investigations_bp)
 app.register_blueprint(guilds_bp)
 app.register_blueprint(multiplayer_bp)
-
+app.register_blueprint(findings_bp)
 @app.route('/ping')
 @limiter.exempt
 def ping():

@@ -33,6 +33,7 @@ import Multiplayer from './pages/Multiplayer'
 import MultiplayerRoom from './pages/MultiplayerRoom'
 import Guilds from './pages/Guilds'
 import GuildChat from './pages/GuildChat'
+import Findings from './pages/Findings'
 
 function AppRoutes(): React.ReactElement {
   return (
@@ -47,6 +48,7 @@ function AppRoutes(): React.ReactElement {
 
         <Route element={<ProtectedRoute />}>
           <Route element={<Layout />}>
+	    <Route path="/findings" element={<Findings />} />
             <Route path="/dashboard" element={<Navigate to="/learning" replace />} />
             <Route path="/after-register" element={<AfterRegister />} />
             <Route path="/learning" element={<Learning />} />

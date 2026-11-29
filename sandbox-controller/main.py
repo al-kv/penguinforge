@@ -281,7 +281,7 @@ def terminal_ws(ws, session_id):
         exec_resp = stream(
             k8s_core.connect_get_namespaced_pod_exec,
             pod.metadata.name, namespace,
-            command=["tmux", "attach-session", "-t", "shared"] if is_multiplayer else ["bash", "-i"],
+            command=["bash", "-c", PF_PREP + "; exec " + " ".join(shlex.quote(x) for x in (["tmux", "attach-session", "-t", "shared"] if is_multiplayer else ["bash", "-i"]))],
             stdin=True, stdout=True, stderr=True, tty=True,
             _preload_content=False
         )
@@ -340,6 +340,13 @@ except Exception as e:
     logger.warning("Docker backend not available: %s", e)
 
 SANDBOX_RUNTIME = os.environ.get("SANDBOX_RUNTIME", "sysbox-runc")
+
+# --- PenguinForge: нормальный prompt в тяжёлых песочницах (root) ---
+PF_PS1_LINE = 'export PS1="\\[\\e[01;32m\\]sandbox\\[\\e[00m\\]:\\[\\e[01;34m\\]\\w\\[\\e[00m\\]\\$ "'
+PF_PREP = (
+    "grep -qE 'PS1=.*(admin|sandbox)' ~/.bashrc 2>/dev/null || "
+    "printf '%s\\n' '" + PF_PS1_LINE + "' >> ~/.bashrc"
+)
 
 
 def _docker_net_name(session_id):
@@ -508,7 +515,7 @@ def _find_docker_container_by_session(session_id, expected_user_id, allow_multip
 def _docker_terminal(ws, container):
     logger.info("docker terminal start: %s", container.name)
     is_mp = container.name.startswith("mp-")
-    cmd = ["tmux", "attach-session", "-t", "shared"] if is_mp else ["bash", "-i"]
+    cmd = ["bash", "-c", PF_PREP + "; exec " + " ".join(shlex.quote(x) for x in (["tmux", "attach-session", "-t", "shared"] if is_mp else ["bash", "-i"]))]
     raw = None
     try:
         exec_id = docker_api.api.exec_create(
