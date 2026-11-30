@@ -103,7 +103,9 @@ def list_pods(namespace):
     selector = request.args.get("selector", "")
     try:
         pods = k8s_core.list_namespaced_pod(namespace, label_selector=selector)
-        return jsonify([p.metadata.name for p in pods.items]), 200
+        # Под с deletionTimestamp уже удаляется и не должен занимать лимит.
+        names = [p.metadata.name for p in pods.items if p.metadata.deletion_timestamp is None]
+        return jsonify(names), 200
     except ApiException as e:
         return jsonify({"error": str(e)}), 500
 
