@@ -787,14 +787,14 @@ def create_multiplayer_pod(user_id, scenario_type, scenario_name=None, weak_them
         # images и создаёт маркер /tmp/.docker-ready. Затем стартуем tmux.
         container_command = [
             "bash", "-c",
-            "sudo /usr/local/bin/start-docker.sh && "
+            "export LANG=C.UTF-8 LC_ALL=C.UTF-8; sudo /usr/local/bin/start-docker.sh && "
             "tmux new-session -d -s shared bash && "
             "while true; do sleep 3600; done"
         ]
     else:
         container_command = [
             "bash", "-c",
-            "tmux new-session -d -s shared bash && while true; do sleep 3600; done"
+            "export LANG=C.UTF-8 LC_ALL=C.UTF-8; tmux new-session -d -s shared bash && while true; do sleep 3600; done"
         ]
 
     pod_manifest = {
