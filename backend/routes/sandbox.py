@@ -788,13 +788,13 @@ def create_multiplayer_pod(user_id, scenario_type, scenario_name=None, weak_them
         container_command = [
             "bash", "-c",
             "sudo /usr/local/bin/start-docker.sh && "
-            "tmux new-session -d -s shared && "
+            "tmux new-session -d -s shared bash && "
             "while true; do sleep 3600; done"
         ]
     else:
         container_command = [
             "bash", "-c",
-            "tmux new-session -d -s shared && while true; do sleep 3600; done"
+            "tmux new-session -d -s shared bash && while true; do sleep 3600; done"
         ]
 
     pod_manifest = {
