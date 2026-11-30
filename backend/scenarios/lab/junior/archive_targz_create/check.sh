@@ -1,12 +1,12 @@
 #!/bin/bash
 # ============================================
-# Проверка сценария: Создай сжатый tar.gz-архив каталога mydir. Архив должен называться archive.tar.gz.tar.gz и содержать файл mydir/testfile.txt.
+# Проверка сценария: Создай сжатый tar.gz-архив каталога mydir. Архив должен называться archive.tar.gz и содержать файл mydir/testfile.txt.
 # Параметры: 
 # ============================================
 
-echo "🔍 Проверка: Создай сжатый tar.gz-архив каталога mydir. Архив должен называться archive.tar.gz.tar.gz и содержать файл mydir/testfile.txt."
-if [ -f /home/sandbox/archive.tar.gz.tar.gz ]; then
-  if tar -tzf /home/sandbox/archive.tar.gz.tar.gz | grep -q "mydir/testfile.txt"; then
+echo "🔍 Проверка: Создай сжатый tar.gz-архив каталога mydir. Архив должен называться archive.tar.gz и содержать файл mydir/testfile.txt."
+if [ -f /home/sandbox/archive.tar.gz ]; then
+  if tar -tzf /home/sandbox/archive.tar.gz | grep -q "mydir/testfile.txt"; then
     echo "Архив создан и содержит нужный файл"
     exit 0
   fi
