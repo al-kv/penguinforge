@@ -253,11 +253,6 @@ export default function Sidebar({
           label: 'Мой прогресс',
           icon: sidebarIconForRoute('/analytics'),
         },
-        {
-          to: '/reviews',
-          label: 'Ваше мнение',
-          icon: sidebarIconForRoute('/reviews'),
-        },
       ],
     },
   ]

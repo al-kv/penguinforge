@@ -11,7 +11,6 @@ import Exercises from './pages/Exercises'
 import Flashcards from './pages/Flashcards'
 import FlashcardsProgress from './pages/FlashcardsProgress'
 import Learning from './pages/Learning'
-import Reviews from './pages/Reviews'
 import Auth from './pages/Auth'
 import OAuthCallback from './pages/OAuthCallback'
 import Privacy from './pages/Privacy'
@@ -59,7 +58,6 @@ function AppRoutes(): React.ReactElement {
             <Route path="/exercises/:id" element={<Exercises />} />
             <Route path="/analytics" element={<Analytics />} />
             <Route path="/commands" element={<Commands />} />
-            <Route path="/reviews" element={<Reviews />} />
             <Route path="/terminal" element={<Terminal />} />
             <Route path="/lab" element={<Lab />} />
             <Route path="/chaos" element={<Chaos />} />

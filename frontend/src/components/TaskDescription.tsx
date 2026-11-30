@@ -1,4 +1,5 @@
 import type React from 'react'
+import { memo } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
@@ -7,7 +8,7 @@ type Props = {
   fallbackTitle?: string
 }
 
-export default function TaskDescription({ text, fallbackTitle }: Props): React.ReactElement {
+function TaskDescriptionInner({ text, fallbackTitle }: Props): React.ReactElement {
   // Если текста нет, показываем просто заголовок (как было раньше)
   if (!text) {
     return fallbackTitle ? (
@@ -18,7 +19,7 @@ export default function TaskDescription({ text, fallbackTitle }: Props): React.R
   }
 
   return (
-    <div className="text-sm leading-relaxed text-[var(--text-secondary)]">
+    <div className="text-sm leading-relaxed text-[var(--text-secondary)] select-text" style={{ userSelect: 'text' }}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         // Здесь мы говорим библиотеке, какие Tailwind-классы применять к элементам
@@ -41,3 +42,5 @@ export default function TaskDescription({ text, fallbackTitle }: Props): React.R
     </div>
   )
 }
+
+export default memo(TaskDescriptionInner)
