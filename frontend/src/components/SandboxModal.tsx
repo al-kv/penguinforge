@@ -237,16 +237,7 @@ export default function SandboxModal({
       setTerminalTouched(false)
       try {
         let data: SandboxCreateResponse | null = null
-        for (let attempt = 1; attempt <= 3; attempt++) {
-          try {
-            if (attempt > 1) { await sleep(2000 * attempt) }
-            data = await sandboxApi.create(type, scenarioName, { customData: customDataRef.current })
-            break
-          } catch (err: any) {
-            const msg = err?.response?.data?.error || err?.response?.data?.message || ''
-            if (!(typeof msg === 'string' && msg.toLowerCase().includes('pod did not become ready')) || attempt === 3) throw err
-          }
-        }
+        data = await sandboxApi.create(type, scenarioName, { customData: customDataRef.current })
         if (!data || cancelled) return
         const clientNow = Date.now()
         let durationMs: number

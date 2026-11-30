@@ -496,6 +496,24 @@ def _get_pool_pod(session_id, user_id):
         return None
 
 # ---------- Создание динамической песочницы (квесты) ----------
+def _count_user_pods(user_id):
+    """Сколько реальных подов у пользователя (по метке user) в sandboxes*."""
+    total = 0
+    for _ns in ("sandboxes", "sandboxes-privileged"):
+        try:
+            r = requests.get(
+                f"{SANDBOX_CONTROLLER_URL}/pods/{_ns}",
+                params={"selector": f"user={user_id}"},
+                headers=_internal_headers(),
+                timeout=3,
+            )
+            if r.status_code == 200:
+                total += len(r.json())
+        except Exception:
+            continue
+    return total
+
+
 def create_sandbox_dynamic(user_id, scenario_name, scenario_data, quest_id):
     """Создаёт песочницу для динамического сценария (квест) без файлов на диске."""
     scenario_type = scenario_data.get('type', 'chaos')
@@ -523,7 +541,8 @@ def create_sandbox_dynamic(user_id, scenario_name, scenario_data, quest_id):
         UserSandbox.user_id == user_id,
         UserSandbox.expires_at > datetime.utcnow()
     ).count()
-    if active_count >= MAX_ACTIVE_SANDBOXES:
+    pods_active = _count_user_pods(user_id)
+    if active_count >= MAX_ACTIVE_SANDBOXES or pods_active >= MAX_ACTIVE_SANDBOXES:
         raise RuntimeError('Достигнут лимит активных песочниц')
 
     _net_admin_dyn = _needs_net_admin(*((scenario_data.get("scripts") or {}).values()))
@@ -756,7 +775,8 @@ def create_multiplayer_pod(user_id, scenario_type, scenario_name=None, weak_them
         UserSandbox.user_id == user_id,
         UserSandbox.expires_at > datetime.utcnow()
     ).count()
-    if active_count >= MAX_ACTIVE_SANDBOXES:
+    pods_active = _count_user_pods(user_id)
+    if active_count >= MAX_ACTIVE_SANDBOXES or pods_active >= MAX_ACTIVE_SANDBOXES:
         raise RuntimeError('Достигнут лимит активных песочниц')
 
     session_id = str(uuid.uuid4())
@@ -1124,7 +1144,8 @@ def create_sandbox():
         UserSandbox.user_id == user_id,
         UserSandbox.expires_at > datetime.utcnow()
     ).count()
-    if active_count >= MAX_ACTIVE_SANDBOXES:
+    pods_active = _count_user_pods(user_id)
+    if active_count >= MAX_ACTIVE_SANDBOXES or pods_active >= MAX_ACTIVE_SANDBOXES:
         return jsonify({'error': 'Достигнут лимит активных песочниц'}), 429
 
     if data.get('weak_themes'):
@@ -1486,7 +1507,8 @@ def create_sandbox_async():
         UserSandbox.user_id == user_id,
         UserSandbox.expires_at > datetime.utcnow()
     ).count()
-    if active_count >= MAX_ACTIVE_SANDBOXES:
+    pods_active = _count_user_pods(user_id)
+    if active_count >= MAX_ACTIVE_SANDBOXES or pods_active >= MAX_ACTIVE_SANDBOXES:
         return jsonify({'error': 'Достигнут лимит активных песочниц'}), 429
 
     # Проверяем, что сценарий существует (быстрый sanity-check)
