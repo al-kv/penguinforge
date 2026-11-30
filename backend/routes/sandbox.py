@@ -823,7 +823,9 @@ def create_multiplayer_pod(user_id, scenario_type, scenario_name=None, weak_them
         }
     }
 
-    use_pool = (image == "linux-mastery-sandbox:stable")
+    # Комнатам под из тёплого пула не подходит: под пула запущен без
+    # tmux-сессии "shared", поэтому терминал комнаты в нём не работает.
+    use_pool = False
     pod_name = None
     if use_pool:
         pod_name = _get_pool_pod(session_id, user_id)

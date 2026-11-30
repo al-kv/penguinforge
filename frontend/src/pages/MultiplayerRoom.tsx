@@ -12,6 +12,7 @@ import {
 } from '../services/api'
 import { useAuthStore } from '../store/authStore'
 import Spinner from '../components/Common/Spinner'
+import TaskDescription from '../components/TaskDescription'
 import { toast } from '../store/toastStore'
 import type { LayoutOutletContext } from '../components/Layout/Layout'
 import { bindSandboxTerminalInput } from '../utils/sandboxTerminalWs'
@@ -52,6 +53,9 @@ export default function MultiplayerRoom(): React.ReactElement {
   const [sending, setSending] = useState(false)
   const [transferId, setTransferId] = useState('')
   const [transferring, setTransferring] = useState(false)
+  const [participants, setParticipants] = useState<{ user_id: string; username: string; is_leader: boolean }[]>([])
+  const [taskDesc, setTaskDesc] = useState('')
+  const [closing, setClosing] = useState(false)
 
   const wsRef = useRef<WebSocket | null>(null)
   const xtermContainerRef = useRef<HTMLDivElement>(null)
@@ -245,6 +249,47 @@ export default function MultiplayerRoom(): React.ReactElement {
     }
   }, [roomId])
 
+  useEffect(() => {
+    if (!roomId) return
+    let cancelled = false
+    const load = () => {
+      multiplayerApi
+        .getParticipants(roomId)
+        .then((rows) => { if (!cancelled) setParticipants(rows) })
+        .catch(() => {})
+    }
+    load()
+    multiplayerApi
+      .getTask(roomId)
+      .then((d) => { if (!cancelled) setTaskDesc(d.description || '') })
+      .catch(() => {})
+    const id = window.setInterval(load, 5000)
+    return () => { cancelled = true; window.clearInterval(id) }
+  }, [roomId])
+
+  const handleTransferTo = async (id: string) => {
+    try {
+      await multiplayerApi.transferLeader(roomId, id)
+      toast().success('Лидерство передано')
+    } catch (err: any) {
+      toast().error(String(err?.response?.data?.error || 'Не удалось передать лидерство'))
+    }
+  }
+
+  const handleCloseRoom = async () => {
+    if (!window.confirm('Закрыть комнату и завершить песочницу для всех?')) return
+    setClosing(true)
+    try {
+      await multiplayerApi.closeRoom(roomId)
+      toast().success('Комната закрыта')
+      navigate('/multiplayer')
+    } catch (err: any) {
+      toast().error(String(err?.response?.data?.error || 'Не удалось закрыть комнату'))
+    } finally {
+      setClosing(false)
+    }
+  }
+
   const handleSendChat = async (e: React.FormEvent) => {
     e.preventDefault()
     const text = chatInput.trim()
@@ -342,11 +387,29 @@ export default function MultiplayerRoom(): React.ReactElement {
           >
             {isLeader ? '👑 Вы лидер' : '👁 Наблюдатель'}
           </span>
+          {isLeader ? (
+            <button
+              type="button"
+              onClick={handleCloseRoom}
+              disabled={closing}
+              className="forge-btn-secondary !text-xs cursor-pointer disabled:opacity-50"
+            >
+              {closing ? 'Закрываем…' : 'Закрыть комнату'}
+            </button>
+          ) : null}
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr,360px] gap-4">
         <div className="forge-panel p-4 flex flex-col min-h-[520px]">
+          {taskDesc ? (
+            <details className="mb-3 rounded-lg border p-2" style={{ borderColor: 'var(--glass-border)' }}>
+              <summary className="cursor-pointer text-xs text-[var(--text-secondary)]">Задание</summary>
+              <div className="mt-2 max-h-40 overflow-y-auto custom-scrollbar text-xs">
+                <TaskDescription text={taskDesc} />
+              </div>
+            </details>
+          ) : null}
           <div className="flex items-center gap-2 mb-2 text-xs">
             <span
               className={`w-2 h-2 rounded-full ${
@@ -407,6 +470,28 @@ export default function MultiplayerRoom(): React.ReactElement {
             </button>
           </form>
 
+          <div className="h-px my-3 bg-[var(--glass-border)] opacity-50" />
+          <h4 className="text-xs font-semibold text-[var(--text-secondary)] mb-2">Участники</h4>
+          <div className="space-y-1 mb-3">
+            {participants.length === 0 ? (
+              <p className="text-[10px] text-[var(--text-secondary)] opacity-70">Загрузка…</p>
+            ) : (
+              participants.map((p) => (
+                <div key={p.user_id} className="flex items-center justify-between gap-2 text-xs">
+                  <span className="truncate">{p.username}{p.is_leader ? ' 👑' : ''}</span>
+                  {isLeader && !p.is_leader ? (
+                    <button
+                      type="button"
+                      onClick={() => handleTransferTo(p.user_id)}
+                      className="forge-btn-secondary !text-[10px] !py-1 !px-2 cursor-pointer"
+                    >
+                      Сделать лидером
+                    </button>
+                  ) : null}
+                </div>
+              ))
+            )}
+          </div>
           {isLeader ? (
             <>
               <div className="h-px my-3 bg-[var(--glass-border)] opacity-50" />

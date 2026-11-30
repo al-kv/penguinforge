@@ -1,8 +1,8 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from extensions import db, limiter
-from models import User, MultiplayerRoom, MultiplayerChat, MultiplayerParticipant
-from routes.sandbox import create_multiplayer_pod
+from models import User, MultiplayerRoom, MultiplayerChat, MultiplayerParticipant, UserSandbox
+from routes.sandbox import create_multiplayer_pod, find_scenario_dir, read_file, sc_delete_pod
 from datetime import datetime, timedelta
 import uuid
 
@@ -215,3 +215,63 @@ def set_leader(room_id):
     room.leader_id = new_leader_id
     db.session.commit()
     return jsonify({'message': 'Лидерство передано', 'new_leader': new_leader_id}), 200
+
+
+@bp.route('/room/<room_id>/participants', methods=['GET'])
+@jwt_required()
+def room_participants(room_id):
+    user_id = get_jwt_identity()
+    room = MultiplayerRoom.query.filter_by(room_id=room_id).first()
+    if not room:
+        return jsonify({'error': 'Комната не найдена'}), 404
+    if not _is_participant(room_id, user_id):
+        return jsonify({'error': 'Вы не участник комнаты'}), 403
+    result = []
+    for p in MultiplayerParticipant.query.filter_by(room_id=room_id).all():
+        u = db.session.get(User, p.user_id)
+        result.append({
+            'user_id': p.user_id,
+            'username': u.username if u else p.user_id[:8],
+            'is_leader': p.user_id == room.leader_id,
+        })
+    return jsonify(result), 200
+
+
+@bp.route('/room/<room_id>/task', methods=['GET'])
+@jwt_required()
+def room_task(room_id):
+    user_id = get_jwt_identity()
+    room = MultiplayerRoom.query.filter_by(room_id=room_id).first()
+    if not room:
+        return jsonify({'error': 'Комната не найдена'}), 404
+    if not _is_participant(room_id, user_id):
+        return jsonify({'error': 'Вы не участник комнаты'}), 403
+    description = ''
+    if room.scenario_name:
+        scenario_dir = find_scenario_dir(room.scenario_type or 'chaos', room.scenario_name)
+        if scenario_dir:
+            description = read_file(scenario_dir / 'description.md') or read_file(scenario_dir / 'title') or ''
+    return jsonify({'description': description}), 200
+
+
+@bp.route('/room/<room_id>', methods=['DELETE'])
+@jwt_required()
+def close_room(room_id):
+    user_id = get_jwt_identity()
+    room = MultiplayerRoom.query.filter_by(room_id=room_id).first()
+    if not room:
+        return jsonify({'message': 'Комната уже закрыта'}), 200
+    if room.created_by != user_id and room.leader_id != user_id:
+        return jsonify({'error': 'Только лидер может закрыть комнату'}), 403
+    sandbox = UserSandbox.query.filter_by(session_id=room.sandbox_session_id).first()
+    if sandbox:
+        try:
+            sc_delete_pod(sandbox.namespace, sandbox.container_id)
+        except Exception:
+            pass
+        db.session.delete(sandbox)
+    MultiplayerChat.query.filter_by(room_id=room_id).delete()
+    MultiplayerParticipant.query.filter_by(room_id=room_id).delete()
+    db.session.delete(room)
+    db.session.commit()
+    return jsonify({'message': 'Комната закрыта'}), 200

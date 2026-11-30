@@ -1714,6 +1714,12 @@ export type MultiplayerRoom = {
   message?: string
 }
 
+export type MultiplayerParticipantInfo = {
+  user_id: string
+  username: string
+  is_leader: boolean
+}
+
 export type MultiplayerChatMessage = {
   user: string
   message: string
@@ -1781,6 +1787,29 @@ export const multiplayerApi = {
         apiLogError('MULTIPLAYER', 'POST', path, err, { user_id: userId })
         throw err
       })
+  },
+
+  getParticipants: (roomId: string) => {
+    const path = `/multiplayer/room/${encodeURIComponent(roomId)}/participants`
+    return api
+      .get<MultiplayerParticipantInfo[]>(path)
+      .then((r) => (Array.isArray(r.data) ? r.data : []))
+      .catch(() => [] as MultiplayerParticipantInfo[])
+  },
+
+  getTask: (roomId: string) => {
+    const path = `/multiplayer/room/${encodeURIComponent(roomId)}/task`
+    return api
+      .get<{ description: string }>(path)
+      .then((r) => r.data)
+      .catch(() => ({ description: '' }))
+  },
+
+  closeRoom: (roomId: string) => {
+    const path = `/multiplayer/room/${encodeURIComponent(roomId)}`
+    return api
+      .delete<{ message: string }>(path)
+      .then((r) => r.data)
   },
 }
 
