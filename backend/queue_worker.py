@@ -101,6 +101,18 @@ def create_sandbox_task(user_id: str, scenario_type: str, scenario_name: str = N
                 image = "linux-mastery-sandbox-docker:stable"
                 docker_mode = True
 
+        # net_admin: сценарии с iptables требуют CAP_NET_ADMIN
+        net_admin_mode = False
+        if scenario_dir:
+            try:
+                for _fn in ('setup.sh', 'break.sh', 'check.sh', 'fix.sh', 'solve.sh'):
+                    _p = scenario_dir / _fn
+                    if _p.exists() and 'iptables' in _p.read_text(errors='ignore'):
+                        net_admin_mode = True
+                        break
+            except Exception:
+                pass
+
         # 4) Security context и команда
         if cka_mode:
             sec_ctx = {"privileged": True, "runAsUser": 0}
@@ -117,13 +129,15 @@ def create_sandbox_task(user_id: str, scenario_type: str, scenario_name: str = N
             pod_command = ["bash", "-c", "while true; do sleep 3600; done"]
             docker_mem_limit = "1024Mi"
             docker_mem_request = "256Mi"
+            if net_admin_mode:
+                sec_ctx["capabilities"] = {"add": ["NET_ADMIN", "NET_RAW"]}
 
         session_id = str(uuid.uuid4())
         pod_name = f"sandbox-{session_id}"
 
         sandbox_namespace = "sandboxes"
         service_account_name = "sandbox-sa"
-        if cka_mode or docker_mode:
+        if cka_mode or docker_mode or net_admin_mode:
             sandbox_namespace = "sandboxes-privileged"
             service_account_name = "privileged-sandbox-sa"
 

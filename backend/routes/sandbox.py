@@ -85,6 +85,17 @@ def _internal_headers():
 SANDBOX_CONTROLLER_URL = "http://sandbox-controller:5003"
 USE_DOCKER_HEAVY = os.environ.get("USE_DOCKER_HEAVY", "0") == "1"
 
+def _needs_net_admin(*texts):
+    """True, если в скриптах сценария используется iptables — нужен CAP_NET_ADMIN."""
+    for t in texts:
+        try:
+            if t and 'iptables' in str(t):
+                return True
+        except Exception:
+            continue
+    return False
+
+
 
 def sc_create_pod(namespace, manifest):
     return requests.post(
@@ -515,8 +526,10 @@ def create_sandbox_dynamic(user_id, scenario_name, scenario_data, quest_id):
     if active_count >= MAX_ACTIVE_SANDBOXES:
         raise RuntimeError('Достигнут лимит активных песочниц')
 
-    sandbox_namespace = "sandboxes-privileged" if use_privileged_ns else "sandboxes"
-    service_account_name = "privileged-sandbox-sa" if use_privileged_ns else "sandbox-sa"
+    _net_admin_dyn = _needs_net_admin(*((scenario_data.get("scripts") or {}).values()))
+    _priv_like = use_privileged_ns or _net_admin_dyn
+    sandbox_namespace = "sandboxes-privileged" if _priv_like else "sandboxes"
+    service_account_name = "privileged-sandbox-sa" if _priv_like else "sandbox-sa"
     if use_privileged_ns and USE_DOCKER_HEAVY:
         sandbox_namespace = "docker"
 
@@ -537,6 +550,8 @@ def create_sandbox_dynamic(user_id, scenario_name, scenario_data, quest_id):
         docker_mem_request = "512Mi"
     else:
         sec_ctx = {"runAsUser": 0}
+        if _net_admin_dyn:
+            sec_ctx["capabilities"] = {"add": ["NET_ADMIN", "NET_RAW"]}
 
     if cka:
         image = "linux-mastery-sandbox-cka:stable"
@@ -731,6 +746,10 @@ def create_multiplayer_pod(user_id, scenario_type, scenario_name=None, weak_them
         namespace = "sandboxes"
         service_account_name = "sandbox-sa"
         sec_ctx = {"runAsUser": 1000}
+        if scripts and isinstance(scripts, dict) and _needs_net_admin(*scripts.values()):
+            sec_ctx["capabilities"] = {"add": ["NET_ADMIN", "NET_RAW"]}
+            namespace = "sandboxes-privileged"
+            service_account_name = "privileged-sandbox-sa"
 
     MAX_ACTIVE_SANDBOXES = 3
     active_count = UserSandbox.query.filter(
@@ -1221,6 +1240,15 @@ def create_sandbox():
                 pass
         if systemd_mode:
             image = "linux-mastery-sandbox-systemd:stable"
+    net_admin_mode = False
+    try:
+        for _fn in ('setup.sh', 'break.sh', 'check.sh', 'fix.sh', 'solve.sh'):
+            _p = scenario_dir / _fn
+            if _p.exists() and 'iptables' in _p.read_text(errors='ignore'):
+                net_admin_mode = True
+                break
+    except Exception:
+        pass
     if cka_mode or systemd_mode:
         sec_ctx = {"privileged": True, "runAsUser": 0}
         pod_command = None
@@ -1236,13 +1264,15 @@ def create_sandbox():
     else:
         sec_ctx = {"runAsUser": 0}
         pod_command = ["bash", "-c", "while true; do sleep 3600; done"]
+        if net_admin_mode:
+            sec_ctx["capabilities"] = {"add": ["NET_ADMIN", "NET_RAW"]}
 
     session_id = str(uuid.uuid4())
     pod_name = f"sandbox-{session_id}"
 
     sandbox_namespace = "sandboxes"
     service_account_name = "sandbox-sa"
-    if cka_mode or docker_mode or systemd_mode:
+    if cka_mode or docker_mode or systemd_mode or net_admin_mode:
         sandbox_namespace = "sandboxes-privileged"
         service_account_name = "privileged-sandbox-sa"
     if (cka_mode or docker_mode or systemd_mode) and USE_DOCKER_HEAVY:
