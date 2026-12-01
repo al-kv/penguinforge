@@ -427,6 +427,16 @@ def wait_for_k3s_ready(pod_name, namespace, timeout=300):
     kubeconfig = "/home/sandbox/.kube/config"
 
     while time.time() - start < timeout:
+        # Песочницу могли закрыть, пока k3s стартовал: под удалён —
+        # ждать бессмысленно, выходим сразу (иначе поток висит 300 секунд).
+        try:
+            from queue_client import get_redis
+            if get_redis().exists(f"wait_cancel:{pod_name}"):
+                logger.info("K3s wait stop: песочница %s/%s закрыта", namespace, pod_name)
+                return False
+        except Exception:
+            pass
+
         rc, _ = exec_in_pod(
             pod_name, namespace,
             ["k3s", "kubectl", f"--kubeconfig={kubeconfig}", "get", "--raw", "/readyz"],
@@ -1623,6 +1633,13 @@ def destroy(session_id):
         sc_delete_pod(sandbox.namespace, sandbox.container_id)
     except Exception as e:
         logger.warning("sc_delete_pod failed for %s/%s: %s", sandbox.namespace, sandbox.container_id, e)
+
+    # Сигнал фоновому ожиданию k3s: песочница закрыта, ждать нечего.
+    try:
+        from queue_client import get_redis
+        get_redis().setex(f"wait_cancel:{sandbox.container_id}", 900, "1")
+    except Exception:
+        pass
 
     db.session.delete(sandbox)
     db.session.commit()
