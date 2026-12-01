@@ -247,6 +247,10 @@ export default function Landing(): React.ReactElement {
 
           <div className="mt-8 pt-6 border-t border-[var(--glass-border)] text-center text-xs text-[var(--text-secondary)]">
             © {new Date().getFullYear()} PenguinForge. Все права защищены. Создано для будущего DevOps.
+            <span className="mx-2 opacity-40">·</span>
+            <a href="mailto:penguinforge@mail.ru" className="hover:text-[var(--text-primary)] transition-colors">
+              penguinforge@mail.ru
+            </a>
           </div>
         </div>
       </footer>

@@ -310,6 +310,15 @@ export default function Sidebar({
         </span>
         {!collapsed && <span className="relative z-10 forge-sidebar-label">Выход</span>}
       </button>
+      {!collapsed ? (
+        <a
+          href="mailto:penguinforge@mail.ru"
+          title="Написать нам на почту"
+          className="mt-1 block px-3 text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+        >
+          penguinforge@mail.ru
+        </a>
+      ) : null}
     </div>
   )
 
