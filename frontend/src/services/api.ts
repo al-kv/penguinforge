@@ -898,6 +898,23 @@ api.interceptors.response.use(
       originalRequest.headers.Authorization = `Bearer ${newAccessToken}`
       return api(originalRequest)
     } catch (refreshError) {
+      // Гонка вкладок: другой таб уже обновил refresh-токен в хранилище.
+      const latestRefresh = getRefreshToken()
+      if (latestRefresh && latestRefresh !== refreshToken) {
+        try {
+          const retried = await refreshAccessToken()
+          if (retried) {
+            isRefreshing = false
+            useAuthStore.getState().setAuth({ token: retried, refreshToken: getRefreshToken() })
+            onTokenRefreshed(retried)
+            originalRequest.headers = originalRequest.headers || {}
+            originalRequest.headers.Authorization = `Bearer ${retried}`
+            return api(originalRequest)
+          }
+        } catch {
+          /* идём в общий разлогин ниже */
+        }
+      }
       isRefreshing = false
       refreshSubscribers = []
       forceLogout()

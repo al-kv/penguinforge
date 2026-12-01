@@ -111,19 +111,13 @@ def refresh():
     if not user:
         return jsonify({'error': 'Пользователь не найден'}), 401
 
-    # Получаем уникальный идентификатор текущего refresh-токена
-    jti = get_jwt()['jti']
-
-    # Помечаем старый refresh как отозванный в Redis
-    token_redis.setex(f"blacklist:{jti}", 7 * 24 * 3600, "revoked")
-
-    # Создаём новую пару токенов
+    # Не ротируем refresh-токен: при параллельных запросах и нескольких
+    # вкладках ротация давала «отозванный» токен и разлогин.
+    # Refresh живёт 7 дней и отзывается только при явном выходе.
     new_access_token = create_access_token(identity=current_user_id, fresh=False)
-    new_refresh_token = create_refresh_token(identity=current_user_id)
 
     return jsonify({
-        'access_token': new_access_token,
-        'refresh_token': new_refresh_token
+        'access_token': new_access_token
     }), 200
 
 
