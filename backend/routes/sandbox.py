@@ -107,12 +107,21 @@ def sc_create_pod(namespace, manifest):
 
 
 def sc_delete_pod(namespace, pod_name):
-    return requests.delete(
-        f"{SANDBOX_CONTROLLER_URL}/pods/{namespace}/{pod_name}",
-        headers=_internal_headers(),
-        timeout=15
-    )
-
+    """Удаление песочницы. Docker-контейнер (Sysbox) может удаляться
+    десятки секунд, поэтому таймаут 60 с и одна повторная попытка."""
+    import time as _time
+    last_exc = None
+    for _attempt in range(2):
+        try:
+            return requests.delete(
+                f"{SANDBOX_CONTROLLER_URL}/pods/{namespace}/{pod_name}",
+                headers=_internal_headers(),
+                timeout=60,
+            )
+        except Exception as _exc:
+            last_exc = _exc
+            _time.sleep(2)
+    raise last_exc if last_exc else RuntimeError("delete pod failed")
 
 def sc_get_pod(namespace, pod_name):
     return requests.get(
@@ -1662,9 +1671,19 @@ def destroy(session_id):
         return jsonify({'error': 'Not authorized'}), 403
 
     try:
-        sc_delete_pod(sandbox.namespace, sandbox.container_id)
+        _del = sc_delete_pod(sandbox.namespace, sandbox.container_id)
+        if _del.status_code not in (200, 204, 404):
+            logger.error("delete pod status %s for %s/%s: %s",
+                         _del.status_code, sandbox.namespace, sandbox.container_id, _del.text[:200])
+            sandbox.expires_at = datetime.utcnow()
+            db.session.commit()
+            return jsonify({'error': 'Не удалось завершить песочницу, попробуйте ещё раз'}), 500
     except Exception as e:
-        logger.warning("sc_delete_pod failed for %s/%s: %s", sandbox.namespace, sandbox.container_id, e)
+        logger.error("sc_delete_pod failed for %s/%s: %s", sandbox.namespace, sandbox.container_id, e)
+        # Не блокируем слот: помечаем истёкшей, уборщик добьёт автоматически.
+        sandbox.expires_at = datetime.utcnow()
+        db.session.commit()
+        return jsonify({'error': 'Не удалось завершить песочницу, попробуйте ещё раз'}), 500
 
     # Сигнал фоновому ожиданию k3s: песочница закрыта, ждать нечего.
     try:
