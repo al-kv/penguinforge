@@ -524,6 +524,23 @@ def _count_user_pods(user_id):
     return total
 
 
+def _heavy_slot_acquire(user_id, ttl=180):
+    """Занять слот тяжёлой песочницы. False — слот уже занят другим запуском."""
+    try:
+        from queue_client import get_redis
+        return bool(get_redis().set(f"heavy_init:{user_id}", "1", nx=True, ex=ttl))
+    except Exception:
+        return True  # Redis недоступен — не блокируем работу
+
+
+def _heavy_slot_release(user_id):
+    try:
+        from queue_client import get_redis
+        get_redis().delete(f"heavy_init:{user_id}")
+    except Exception:
+        pass
+
+
 def create_sandbox_dynamic(user_id, scenario_name, scenario_data, quest_id):
     """Создаёт песочницу для динамического сценария (квест) без файлов на диске."""
     scenario_type = scenario_data.get('type', 'chaos')
@@ -1640,6 +1657,9 @@ def destroy(session_id):
         get_redis().setex(f"wait_cancel:{sandbox.container_id}", 900, "1")
     except Exception:
         pass
+
+    # Освобождаем слот тяжёлой песочницы.
+    _heavy_slot_release(user_id)
 
     db.session.delete(sandbox)
     db.session.commit()
