@@ -1328,6 +1328,10 @@ def create_sandbox():
     if (cka_mode or docker_mode or systemd_mode) and USE_DOCKER_HEAVY:
         sandbox_namespace = "docker"
 
+    _is_heavy = bool(cka_mode or docker_mode or systemd_mode)
+    if _is_heavy and not _heavy_slot_acquire(user_id):
+        return jsonify({'error': 'Дождитесь подготовки предыдущего сценария (до 2 минут)'}), 429
+
     pod_manifest = {
         "apiVersion": "v1",
         "kind": "Pod",
@@ -1412,10 +1416,21 @@ def create_sandbox():
             }), 500
 
     if cka_mode:
+        try:
+            from queue_client import get_redis
+            get_redis().setex(f"sandbox_init:{pod_name}", 900, "1")
+        except Exception:
+            pass
+
         def init_cka_scenario():
             if not wait_for_k3s_ready(pod_name, sandbox_namespace, timeout=300):
                 logger.error("K3s не стал ready, сценарий не инициализирован")
                 return
+            try:
+                from queue_client import get_redis
+                get_redis().setex(f"sandbox_ready:{pod_name}", 900, "1")
+            except Exception:
+                pass
             script_name = 'break.sh' if scenario_type == 'chaos' else 'setup.sh'
             script_path = scenario_dir / script_name if scenario_dir else None
             if script_path and script_path.exists():
@@ -1676,6 +1691,19 @@ def check_sandbox(session_id):
 
     if sandbox.expires_at < datetime.utcnow():
         return jsonify({'error': 'Sandbox expired'}), 403
+
+    try:
+        from queue_client import get_redis
+        _rds = get_redis()
+        _pod = sandbox.container_id
+        if _rds.exists(f"sandbox_init:{_pod}") and not _rds.exists(f"sandbox_ready:{_pod}"):
+            return jsonify({
+                'error': 'Сценарий ещё готовится: Kubernetes поднимается, подождите 1–2 минуты',
+                'code': 'init_pending',
+                'success': False
+            }), 409
+    except Exception:
+        pass
 
     if sandbox.quest_id:
         # ВАЖНО: перекопировать check.sh из БД-описания квеста перед exec,
