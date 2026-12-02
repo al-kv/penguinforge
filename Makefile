@@ -21,7 +21,7 @@ GENERATOR_IMAGE := linux-mastery-generator:latest
 K3S_NS := k8s.io
 NAMESPACE := linux-mastery
 
-.PHONY: build import deploy clean-old clean
+.PHONY: build import deploy clean-old
 .PHONY: build-cka build-systemd build-docker build-tf build-quest build-ai-tutor build-generator
 .PHONY: import-cka import-systemd import-docker import-tf import-quest import-ai-tutor import-generator
 .PHONY: deploy-quest deploy-ai-tutor deploy-generator sandboxes-all
@@ -192,32 +192,6 @@ clean-old:
 	        | jq -r '.images[] | select(.repoTags[]? | test("docker.io/library/linux-mastery-sandbox:") and (test(":(?!stable$$)")?) ) | .id' \
 	        | tail -n +3 | xargs -r sudo crictl rmi 2>/dev/null || true
 
-clean: clean-old
-	sudo docker system prune -f
-safe-clean:
-	@echo "=== Pinning critical images ==="
-	@for img in \
-	  linux-mastery-app:latest \
-	  linux-mastery-sandbox:stable \
-	  linux-mastery-generator:latest \
-	  linux-mastery-quest-generator:latest \
-	  linux-mastery-ai-tutor:latest \
-	  linux-mastery-sandbox-cka:stable \
-	  linux-mastery-sandbox-docker:stable \
-	  linux-mastery-sandbox-systemd:stable \
-	  linux-mastery-sandbox-terraform:stable; do \
-	    sudo k3s ctr --namespace=$(K3S_NS) images label docker.io/library/$$img io.cri-containerd.pinned=true io.cattle.k3s.pinned=pinned 2>/dev/null || true; \
-	done
-	@echo "=== Remove dangling images ==="
-	sudo crictl rmi $$(sudo crictl images -q --filter 'dangling=true') 2>/dev/null || true
-	@echo "=== Docker prune ==="
-	sudo docker image prune -f
-	@echo "=== Journal vacuum to 100M ==="
-	sudo journalctl --vacuum-size=100M
-	@echo "=== Remove old syslog archives (>1 day) ==="
-	sudo find /var/log -name "syslog.*.gz" -mtime +1 -delete
-	@echo "✅ Safe clean done"
-
 # ------------------------------------------------------------
 # Sandbox-controller
 # ------------------------------------------------------------
@@ -255,9 +229,3 @@ deploy-backend-all: import
 	$(MAKE) deploy-sandbox-controller
 	@echo "✅ deploy-backend-all done"
 
-.PHONY: postdeploy
-postdeploy:
-	@echo "=== cleanup after deploy ==="
-	@sudo rm -f /var/lib/rancher/k3s/agent/images/*.tar
-	-@ids=$$(sudo crictl images -q --filter dangling=true 2>/dev/null); if [ -n "$$ids" ]; then sudo crictl rmi $$ids; fi
-	@df -h / | tail -1
