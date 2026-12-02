@@ -20,12 +20,17 @@ export default function Privacy(): React.ReactElement {
 
           <div>
             <h2 className="font-semibold text-[var(--text-primary)] mb-2">1. Оператор</h2>
-            <p>Оператор персональных данных: Кауров Александр Юрьевич, адрес: 414056, г. Астрахань, ул. Татищева, д. 24.</p>
+            <p>Оператор персональных данных: Кауров Александр Юрьевич, ИНН 301609188888, адрес: 414056, г. Астрахань, ул. Татищева, д. 24.</p>
             <p>Контакт по вопросам персональных данных: penguinforge@mail.ru.</p>
           </div>
 
+            <div>
+              <h2 className="font-semibold text-[var(--text-primary)] mb-2">2. Возраст пользователей</h2>
+              <p>Сервис не предназначен для лиц младше 14 лет. Регистрируясь, пользователь подтверждает, что достиг 14 лет. Если вам меньше 14 лет, пожалуйста, не регистрируйтесь.</p>
+            </div>
+
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">2. Какие данные мы обрабатываем</h2>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">3. Какие данные мы обрабатываем</h2>
             <p>— адрес электронной почты;</p>
             <p>— имя пользователя (логин);</p>
             <p>— хеш пароля (сам пароль в открытом виде не хранится);</p>
@@ -34,7 +39,7 @@ export default function Privacy(): React.ReactElement {
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">3. Цели обработки</h2>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">4. Цели обработки</h2>
             <p>— регистрация и аутентификация пользователя;</p>
             <p>— сохранение прогресса и выдача заданий;</p>
             <p>— работа сервисов подсказок;</p>
@@ -42,39 +47,39 @@ export default function Privacy(): React.ReactElement {
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">4. Правовые основания</h2>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">5. Правовые основания</h2>
             <p>Согласие пользователя, выраженное при регистрации, и исполнение пользовательского соглашения.</p>
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">5. Обработчики и передача данных</h2>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">6. Обработчики и передача данных</h2>
             <p>Данные размещаются на серверах в Российской Федерации (Yandex Cloud).</p>
             <p>Для формирования подсказок часть текста задания может передаваться в сервис GigaChat (ПАО Сбербанк) в объёме, необходимом для ответа.</p>
             <p>Трансграничная передача персональных данных не осуществляется.</p>
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">6. Хранение в браузере</h2>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">7. Хранение в браузере</h2>
             <p>Сервис использует localStorage для хранения токена сессии и настроек интерфейса. Эти данные не передаются третьим лицам и удаляются при выходе из аккаунта.</p>
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">7. Сроки хранения и удаление</h2>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">8. Сроки хранения и удаление</h2>
             <p>Данные хранятся, пока существует учётная запись. Аккаунт и связанные данные удаляются по запросу пользователя на penguinforge@mail.ru.</p>
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">8. Права пользователя</h2>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">9. Права пользователя</h2>
             <p>Вы вправе запросить сведения об обработке своих данных, потребовать их уточнения, блокирования или удаления, а также отозвать согласие. Напишите на penguinforge@mail.ru — ответ в течение 10 рабочих дней.</p>
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">9. Меры защиты</h2>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">10. Меры защиты</h2>
             <p>HTTPS, хеширование паролей, ограничение доступа к инфраструктуре, резервное копирование.</p>
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">10. Изменения</h2>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">11. Изменения</h2>
             <p>Актуальная редакция всегда доступна на этой странице. Дата редакции указана выше.</p>
           </div>
         </div>

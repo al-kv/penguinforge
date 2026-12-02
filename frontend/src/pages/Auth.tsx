@@ -727,7 +727,7 @@ export default function Auth(): React.ReactElement {
                           className="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#a5b4fc]"
                         />
                         <span>
-                          Я согласен с{' '}
+                          Мне 14 лет или больше, я согласен с{' '}
                           <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[var(--icon-accent)] underline">
                             политикой конфиденциальности
                           </a>{' '}
