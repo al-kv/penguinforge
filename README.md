@@ -1,4 +1,8 @@
-# 🚀 Penguinforge — Linux Mastery Platform
+# 🚀 PenguinForge — Linux Mastery Platform
+
+> **По-русски:** PenguinForge — учебный тренажёр по Linux и DevOps с настоящим
+> терминалом, реальными поломками и автопроверкой. Живая версия —
+> [penguinforge.ru](https://penguinforge.ru).
 
 Full-stack DevOps learning environment. Learn Linux through flashcards,
 exercises, and real infrastructure scenarios.
@@ -9,7 +13,7 @@ exercises, and real infrastructure scenarios.
 
 ## 📖 What is this?
 
-Penguinforge is a hands-on learning platform for Linux / DevOps engineers.
+PenguinForge is a hands-on learning platform for Linux / DevOps engineers.
 Students solve real scenarios in isolated sandboxes:
 
 - **Lab** — build something from scratch (create a ClusterRole, write a playbook)
@@ -29,8 +33,8 @@ Kubernetes pods; Docker and Kubernetes (CKA) labs run as Sysbox containers
 
 This repository ships with **demo content only**:
 
-- **97 junior scenarios** (lab + chaos + blue-team)
-- **15 junior primitives** for the scenario generator
+- **106 junior scenarios** (lab + chaos + blue-team)
+- **86 junior primitives** for the scenario generator
 
 Full content (middle/senior scenarios, mocks, advanced primitives) is available
 on the production instance at [penguinforge.ru](https://penguinforge.ru).
@@ -158,6 +162,23 @@ To use heavy labs: install Sysbox on the node, register it in containerd, mount
 
 ---
 
+## ⚠️ Known limitations
+
+- **No image registry.** Images are built on the same host and imported into k3s
+  with `docker save` / `k3s ctr images import`, then pinned. This is a deliberate
+  trade-off for a single-server deployment: no external registry and no push step,
+  but old image versions accumulate.
+- **Manual image cleanup.** `scripts/images-report.sh` is a read-only report that
+  lists stale images and the images currently referenced by deployments. Removal is
+  always manual and checked against that report.
+- **Single node.** k3s runs on one 2 vCPU / 5 GiB preemptible VM. Heavy labs are
+  serialized (one at a time) to keep the node responsive.
+- **Manual deploy.** Two Makefile targets; rollback is `kubectl rollout undo`.
+  CI runs on every push (flake8 + pytest, `tsc --noEmit` + Vite build), but
+  deployment is intentionally not automated until there is a second server.
+
+---
+
 ## 🚀 Quick Start (Kubernetes)
 
 ### Prerequisites
@@ -169,8 +190,8 @@ To use heavy labs: install Sysbox on the node, register it in containerd, mount
 ### 1. Clone
 
 ```bash
-git clone git@github.com:al-kv/Penguinforge.git
-cd Penguinforge
+git clone git@github.com:al-kv/penguinforge.git
+cd penguinforge
 ```
 
 ### 2. Configure secrets
@@ -318,5 +339,5 @@ This repository contains demo content only (junior-level scenarios and primitive
 
 ---
 
-Penguinforge — Copyright © 2026 alk4urov (al-kv). Telegram: @alk4urov
+PenguinForge — Copyright © 2026 alk4urov (al-kv). Telegram: @alkaurov
 
