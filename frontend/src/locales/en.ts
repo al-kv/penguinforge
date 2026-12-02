@@ -348,6 +348,7 @@ const en = {
   footer: {
     developersTitle: 'Developers',
     privacyPolicy: 'Privacy Policy',
+    terms: 'Terms of Service',
     tagline: 'Learn Linux. Faster.',
     about: 'A modern learning app with flashcards, exercises, and analytics.',
     contactsTitle: 'Developers',

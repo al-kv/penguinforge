@@ -231,6 +231,7 @@ export default function Landing(): React.ReactElement {
 
             <nav className="hidden md:flex items-center gap-8 text-sm text-[var(--text-secondary)]">
               <Link to="/privacy" className="hover:text-[var(--text-primary)] transition-colors">Политика конфиденциальности</Link>
+              <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">Пользовательское соглашение</Link>
               <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-primary)] transition-colors">Лицензия AGPL-3.0</a>
               <a href="mailto:penguinforge@mail.ru" className="hover:text-[var(--text-primary)] transition-colors">Связаться с нами</a>
             </nav>

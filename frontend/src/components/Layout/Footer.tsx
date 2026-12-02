@@ -140,6 +140,13 @@ export default function Footer(): React.ReactElement {
                 >
                   {t('footer.privacyPolicy')}
                 </Link>
+                <span className="text-slate-400 dark:text-white/30">|</span>
+                <Link
+                  to="/terms"
+                  className="text-slate-700 hover:text-slate-950 dark:text-white/70 dark:hover:text-white transition-colors glass-focus"
+                >
+                  {t('footer.terms')}
+                </Link>
               </div>
             </div>
           </div>

@@ -14,6 +14,7 @@ import Learning from './pages/Learning'
 import Auth from './pages/Auth'
 import OAuthCallback from './pages/OAuthCallback'
 import Privacy from './pages/Privacy'
+import Terms from './pages/Terms'
 import Profile from './pages/Profile'
 import Terminal from './pages/Terminal'
 import Lab from './pages/Lab'
@@ -44,6 +45,7 @@ function AppRoutes(): React.ReactElement {
         </Route>
         <Route path="/oauth/callback" element={<OAuthCallback />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<Layout />}>
