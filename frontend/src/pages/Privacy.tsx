@@ -1,10 +1,7 @@
 import type React from 'react'
-import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 export default function Privacy(): React.ReactElement {
-  const { t } = useTranslation()
-
   return (
     <div className="landing-page min-h-screen" style={{ backgroundColor: 'var(--page-bg)' }}>
       <div className="absolute inset-0 app-bg" aria-hidden />
@@ -13,34 +10,72 @@ export default function Privacy(): React.ReactElement {
           ← PenguinForge
         </Link>
         <p className="forge-eyebrow">Legal</p>
-        <h1 className="page-title mt-2 mb-3">{t('privacy.title')}</h1>
-        <p className="text-[var(--text-secondary)] mb-8">{t('privacy.updatedAt')}</p>
+        <h1 className="page-title mt-2 mb-3">Политика конфиденциальности</h1>
+        <p className="text-[var(--text-secondary)] mb-8">Редакция от 2 декабря 2026 г.</p>
 
         <div className="forge-panel p-6 sm:p-8 space-y-6 text-[var(--text-secondary)] leading-relaxed">
-          <p className="text-[var(--text-primary)]">{t('privacy.intro')}</p>
+          <p className="text-[var(--text-primary)]">
+            Настоящая Политика описывает, как PenguinForge обрабатывает персональные данные пользователей.
+          </p>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">{t('privacy.dataTitle')}</h2>
-            <div className="space-y-2">
-              <p>{t('privacy.dataPoint1')}</p>
-              <p>{t('privacy.dataPoint2')}</p>
-              <p>{t('privacy.dataPoint3')}</p>
-            </div>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">1. Оператор</h2>
+            <p>Оператор персональных данных: Кауров Александр Юрьевич, адрес: 414056, г. Астрахань, ул. Татищева, д. 24.</p>
+            <p>Контакт по вопросам персональных данных: penguinforge@mail.ru.</p>
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">{t('privacy.storageTitle')}</h2>
-            <p>{t('privacy.storageText')}</p>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">2. Какие данные мы обрабатываем</h2>
+            <p>— адрес электронной почты;</p>
+            <p>— имя пользователя (логин);</p>
+            <p>— хеш пароля (сам пароль в открытом виде не хранится);</p>
+            <p>— прогресс обучения, статистика, достижения;</p>
+            <p>— технические данные: идентификатор сессии, служебные журналы.</p>
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">{t('privacy.cookiesTitle')}</h2>
-            <p>{t('privacy.cookiesText')}</p>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">3. Цели обработки</h2>
+            <p>— регистрация и аутентификация пользователя;</p>
+            <p>— сохранение прогресса и выдача заданий;</p>
+            <p>— работа сервисов подсказок;</p>
+            <p>— обеспечение работоспособности и безопасности Сервиса.</p>
           </div>
 
           <div>
-            <h2 className="font-semibold text-[var(--text-primary)] mb-2">{t('privacy.contactTitle')}</h2>
-            <p>{t('privacy.contactText')}</p>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">4. Правовые основания</h2>
+            <p>Согласие пользователя, выраженное при регистрации, и исполнение пользовательского соглашения.</p>
+          </div>
+
+          <div>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">5. Обработчики и передача данных</h2>
+            <p>Данные размещаются на серверах в Российской Федерации (Yandex Cloud).</p>
+            <p>Для формирования подсказок часть текста задания может передаваться в сервис GigaChat (ПАО Сбербанк) в объёме, необходимом для ответа.</p>
+            <p>Трансграничная передача персональных данных не осуществляется.</p>
+          </div>
+
+          <div>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">6. Хранение в браузере</h2>
+            <p>Сервис использует localStorage для хранения токена сессии и настроек интерфейса. Эти данные не передаются третьим лицам и удаляются при выходе из аккаунта.</p>
+          </div>
+
+          <div>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">7. Сроки хранения и удаление</h2>
+            <p>Данные хранятся, пока существует учётная запись. Аккаунт и связанные данные удаляются по запросу пользователя на penguinforge@mail.ru.</p>
+          </div>
+
+          <div>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">8. Права пользователя</h2>
+            <p>Вы вправе запросить сведения об обработке своих данных, потребовать их уточнения, блокирования или удаления, а также отозвать согласие. Напишите на penguinforge@mail.ru — ответ в течение 10 рабочих дней.</p>
+          </div>
+
+          <div>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">9. Меры защиты</h2>
+            <p>HTTPS, хеширование паролей, ограничение доступа к инфраструктуре, резервное копирование.</p>
+          </div>
+
+          <div>
+            <h2 className="font-semibold text-[var(--text-primary)] mb-2">10. Изменения</h2>
+            <p>Актуальная редакция всегда доступна на этой странице. Дата редакции указана выше.</p>
           </div>
         </div>
       </div>

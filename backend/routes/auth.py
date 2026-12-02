@@ -2,7 +2,7 @@
 import re
 import os
 import secrets
-from datetime import timedelta
+from datetime import datetime, timedelta
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token, create_refresh_token, jwt_required, get_jwt_identity, get_jwt
 from extensions import db, limiter, token_redis
@@ -30,6 +30,9 @@ def register():
     if not data or not data.get('username') or not data.get('email') or not data.get('password'):
         return jsonify({'error': 'Заполните все поля'}), 400
 
+    if not data.get('consent'):
+        return jsonify({'error': 'Нужно согласие с политикой конфиденциальности и обработкой персональных данных'}), 400
+
     # === INVITE-ONLY GATE (для беты) ===
     if REGISTRATION_MODE == 'invite_only':
         if not INVITE_CODE:
@@ -56,7 +59,9 @@ def register():
     user = User(
         id=str(uuid.uuid4()),
         username=data['username'],
-        email=data['email']
+        email=data['email'],
+        consent_policy_version=str(data.get('policy_version') or '')[:20] or None,
+        consent_at=datetime.utcnow(),
     )
     user.set_password(data['password'])
 

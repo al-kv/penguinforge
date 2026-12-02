@@ -103,6 +103,7 @@ export default function Auth(): React.ReactElement {
   const [username, setUsername] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [consent, setConsent] = useState(false)
   const [rememberMe, setRememberMe] = useState(() => {
     const saved = localStorage.getItem('remember_me')
     return saved === null ? true : saved === 'true'
@@ -212,6 +213,10 @@ export default function Auth(): React.ReactElement {
 
   const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!consent) {
+      setError('Нужно согласие с политикой конфиденциальности и обработкой персональных данных')
+      return
+    }
     setLoading(true)
     setError('')
     try {
@@ -224,6 +229,8 @@ export default function Auth(): React.ReactElement {
         email: emailTrimmed,
         password: passwordTrimmed,
         ...(inviteFromUrl ? { invite_code: inviteFromUrl } : {}),
+        consent: true,
+        policy_version: '2026-12-02',
       })
       saveLoginSession({
         accessToken: response.data.access_token,
@@ -711,6 +718,22 @@ export default function Auth(): React.ReactElement {
                         </div>
                       </div>
                       <p className="mt-2 text-xs text-white/40">Минимум 8 символов, заглавная буква и цифра.</p>
+
+                      <label className="mt-4 flex items-start gap-2 text-xs text-white/60 select-none">
+                        <input
+                          type="checkbox"
+                          checked={consent}
+                          onChange={(e) => setConsent(e.target.checked)}
+                          className="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#a5b4fc]"
+                        />
+                        <span>
+                          Я согласен с{' '}
+                          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[var(--icon-accent)] underline">
+                            политикой конфиденциальности
+                          </a>{' '}
+                          и обработкой персональных данных
+                        </span>
+                      </label>
 
                       {/* Submit button */}
                       <button
