@@ -958,7 +958,6 @@ def _create_rws_sandbox(user_id, data):
     _cleanup_expired_sandboxes(user_id)
     scenario_name = data.get('scenario')
     weak_themes = data.get('weak_themes', False)
-    scenario_name = data.get('scenario')
     # === Конструктор: скрипты от клиента, БЕЗ privileged ===
     scripts = data.get('scripts')
     if scripts and isinstance(scripts, dict):

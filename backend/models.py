@@ -20,8 +20,6 @@ class User(db.Model):
     last_challenge_date = db.Column(db.Date)
     consent_policy_version = db.Column(db.String(20), nullable=True)
     consent_at = db.Column(db.DateTime, nullable=True)
-    consent_policy_version = db.Column(db.String(20), nullable=True)
-    consent_at = db.Column(db.DateTime, nullable=True)
 
     flashcard_progress = db.relationship('FlashcardProgress', backref='user', lazy=True, cascade='all, delete-orphan')
     exercise_results = db.relationship('ExerciseResult', backref='user', lazy=True, cascade='all, delete-orphan')
