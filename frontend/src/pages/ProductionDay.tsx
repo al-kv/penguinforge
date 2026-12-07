@@ -304,6 +304,20 @@ export default function ProductionDay(): React.ReactElement {
   }, [sbSession, sbCheckResult, taskCollapsed, isFullscreen])
 
   // ── Создать sandbox для выбранного сценария ──
+  const waitSandboxReady = useCallback(async (sessionId: string) => {
+    const first = await sandboxApi.ready(sessionId)
+    if (first) return
+    const deadline = Date.now() + 3 * 60 * 1000
+    let fails = first === null ? 1 : 0
+    while (Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 2000))
+      const ok = await sandboxApi.ready(sessionId)
+      if (ok) return
+      if (ok === null && ++fails >= 3) return
+      if (ok !== null) fails = 0
+    }
+  }, [])
+
   const handleSbCreate = useCallback(async (scenarioId: string) => {
     setSbCreating(true)
     setSbCheckResult(null)
@@ -314,6 +328,7 @@ export default function ProductionDay(): React.ReactElement {
     try {
       const data = await sandboxApi.create('chaos', scenarioId)
       if (data.ws_url) {
+        await waitSandboxReady(data.session_id)
         try {
           const wsToken = await sandboxApi.getWsToken(data.session_id)
           pendingSbWsRef.current = { wsUrl: data.ws_url, accessToken: wsToken }

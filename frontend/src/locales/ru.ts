@@ -396,7 +396,7 @@ const ru = {
     createSandbox: 'Запустить',
     creating: 'Создание...',
     destroySandbox: 'Завершить сессию',
-    destroying: 'Завершение...',
+    destroying: 'Закрываем…',
     checkSolution: 'Проверить',
     checking: 'Проверка...',
     checkResult: 'Результат проверки',

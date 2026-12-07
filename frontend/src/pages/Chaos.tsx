@@ -64,6 +64,13 @@ export default function Chaos(): React.ReactElement {
   const [createElapsedSec, setCreateElapsedSec] = useState(0)
   const [createError, setCreateError] = useState(false)
   const [destroying, setDestroying] = useState(false)
+  const [destroySec, setDestroySec] = useState(0)
+
+  useEffect(() => {
+    if (!destroying) { setDestroySec(0); return }
+    const __t = setInterval(() => setDestroySec((v) => v + 1), 1000)
+    return () => clearInterval(__t)
+  }, [destroying])
   const [checking, setChecking] = useState(false)
   const [checkResult, setCheckResult] = useState<CheckResult>(null)
   const [failedCheckAttempts, setFailedCheckAttempts] = useState(0)
@@ -77,6 +84,29 @@ export default function Chaos(): React.ReactElement {
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [tutorOpen, setTutorOpen] = useState(false)
   const [terminalTouched, setTerminalTouched] = useState(false)
+  const [warmup, setWarmup] = useState(false)
+
+  const waitSandboxReady = useCallback(async (sessionId: string) => {
+    const first = await sandboxApi.ready(sessionId)
+    if (first) return
+    setWarmup(true)
+    try {
+      const deadline = Date.now() + 3 * 60 * 1000
+      let fails = first === null ? 1 : 0
+      while (Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, 2000))
+        const ok = await sandboxApi.ready(sessionId)
+        if (ok) return
+        if (ok === null) {
+          if (++fails >= 3) return
+        } else {
+          fails = 0
+        }
+      }
+    } finally {
+      setWarmup(false)
+    }
+  }, [])
 
   // ── Рефы для корректного таймера (без зависимости от абсолютного времени клиента) ──
   const createdAtRef = useRef<number | null>(null)       // момент создания сессии (клиентское время)
@@ -339,6 +369,7 @@ export default function Chaos(): React.ReactElement {
 
       // Сохраняем данные WS — подключение произойдёт после инициализации xterm в useEffect
       if (data.ws_url) {
+        await waitSandboxReady(data.session_id)
         try {
           const wsToken = await sandboxApi.getWsToken(data.session_id)
           pendingWsRef.current = { wsUrl: data.ws_url, accessToken: wsToken }
@@ -556,7 +587,7 @@ export default function Chaos(): React.ReactElement {
                   ) : (
                     <svg className="relative h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
                   )}
-                  <span className="relative">{destroying ? t('sandbox.destroying') : t('sandbox.destroySandbox')}</span>
+                  <span className="relative">{destroying ? `${t('sandbox.destroying')} ${destroySec}с` : t('sandbox.destroySandbox')}</span>
                 </button>
               </div>
             </div>
@@ -666,9 +697,9 @@ export default function Chaos(): React.ReactElement {
               <div className="mx-auto mb-4 h-14 w-14 rounded-full border-4 animate-spin" style={{ borderColor: 'var(--glass-border)', borderTopColor: 'var(--icon-accent)' }} />
               <div className="text-lg font-bold text-[var(--text-primary)] mb-2">Готовим песочницу…</div>
               <div className="text-sm text-[var(--text-secondary)] mb-1">
-                {createElapsedSec < 10 ? 'Создаём контейнер' : createElapsedSec < 25 ? 'Запускаем сценарий' : 'Подключаем терминал'}
+                {warmup ? 'Поднимаем Kubernetes… обычно до 2 минут' : createElapsedSec < 10 ? 'Создаём контейнер' : createElapsedSec < 25 ? 'Запускаем сценарий' : 'Подключаем терминал'}
               </div>
-              <div className="text-xs text-[var(--text-secondary)] opacity-70">Обычно занимает 10–30 секунд · прошло {createElapsedSec}с</div>
+              <div className="text-xs text-[var(--text-secondary)] opacity-70">{warmup ? 'Kubernetes стартует' : 'Обычно занимает 10–30 секунд'} · прошло {createElapsedSec}с</div>
               {createElapsedSec > 60 && (
                 <div className="text-xs text-[var(--status-warn)] mt-4 px-3 py-2 rounded-lg border" style={{ borderColor: 'color-mix(in srgb, var(--status-warn) 30%, transparent)', backgroundColor: 'color-mix(in srgb, var(--status-warn) 10%, transparent)' }}>
                   Дольше обычного — но процесс идёт. Не закрывайте вкладку.

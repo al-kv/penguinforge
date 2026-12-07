@@ -1159,6 +1159,16 @@ export const sandboxApi = {
     return response.data
   },
 
+  /** Готова ли среда: true/false, null при ошибке сети. */
+  ready: async (sessionId: string): Promise<boolean | null> => {
+    try {
+      const r = await api.get<{ ready?: boolean }>(`/sandbox/ready/${sessionId}`)
+      return !!r.data?.ready
+    } catch {
+      return null
+    }
+  },
+
   /**
    * Short-lived (5 min) WS token with embedded session_id.
    * Required for WebSocket: /api/sandbox/<session_id>/ws-token.

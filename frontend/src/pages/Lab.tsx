@@ -64,6 +64,13 @@ export default function Lab(): React.ReactElement {
   const [createElapsedSec, setCreateElapsedSec] = useState(0)
   const [createError, setCreateError] = useState(false)
   const [destroying, setDestroying] = useState(false)
+  const [destroySec, setDestroySec] = useState(0)
+
+  useEffect(() => {
+    if (!destroying) { setDestroySec(0); return }
+    const __t = setInterval(() => setDestroySec((v) => v + 1), 1000)
+    return () => clearInterval(__t)
+  }, [destroying])
   const [checking, setChecking] = useState(false)
   const [checkResult, setCheckResult] = useState<CheckResult>(null)
   const [failedCheckAttempts, setFailedCheckAttempts] = useState(0)
@@ -77,6 +84,7 @@ export default function Lab(): React.ReactElement {
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [tutorOpen, setTutorOpen] = useState(false)
   const [terminalTouched, setTerminalTouched] = useState(false)
+  const [warmup, setWarmup] = useState(false)
 
   // ── Рефы для корректного таймера (без зависимости от абсолютного времени клиента) ──
   const createdAtRef = useRef<number | null>(null)       // момент создания сессии (клиентское время)
@@ -96,6 +104,48 @@ export default function Lab(): React.ReactElement {
   const decoder = useMemo(() => new TextDecoder('utf-8'), [])
 
   const xtermWriteln = useCallback((line: string) => { xtermRef.current?.writeln(line) }, [])
+
+  // ── Ожидание готовности тяжёлой среды (k3s/docker) ──
+  const waitSandboxReady = useCallback(async (sessionId: string) => {
+    const base = getApiBaseUrl().replace(/\/+$/, '')
+    const check = async (): Promise<boolean | null> => {
+      try {
+        const r = await fetch(`${base}/sandbox/ready/${sessionId}`, {
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        })
+        if (!r.ok) return null
+        const j = (await r.json()) as { ready?: boolean }
+        return !!j.ready
+      } catch {
+        return null
+      }
+    }
+
+    let ready = await check()
+    if (ready) return
+
+    setWarmup(true)
+    try {
+    let fails = ready === null ? 1 : 0
+    const deadline = Date.now() + 3 * 60 * 1000
+    let ticks = 0
+    while (Date.now() < deadline) {
+      ticks += 1
+      xtermWriteln(`⏳ Готовим среду… ${ticks * 2} сек`)
+      await sleep(2000)
+      ready = await check()
+      if (ready) { xtermWriteln('✅ Среда готова'); return }
+      if (ready === null && ++fails >= 3) {
+        xtermWriteln('⚠️ Не удалось узнать статус — открываю терминал')
+        return
+      }
+      if (ready !== null) fails = 0
+    }
+    xtermWriteln('⚠️ Среда готовится долго — открываю терминал как есть')
+    } finally {
+      setWarmup(false)
+    }
+  }, [token, xtermWriteln])
   const getLastTerminalLine = useCallback(() => readLastTerminalLine(xtermRef.current), [])
 
   // ── Таймер сессии (исправленный, не зависит от системного времени) ──
@@ -339,6 +389,7 @@ export default function Lab(): React.ReactElement {
       totalDurationMsRef.current = durationMs
 
       if (data.ws_url) {
+        await waitSandboxReady(data.session_id)
         try {
           const wsToken = await sandboxApi.getWsToken(data.session_id)
           pendingWsRef.current = { wsUrl: data.ws_url, accessToken: wsToken }
@@ -556,7 +607,7 @@ export default function Lab(): React.ReactElement {
                   ) : (
                     <svg className="relative h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
                   )}
-                  <span className="relative">{destroying ? t('sandbox.destroying') : t('sandbox.destroySandbox')}</span>
+                  <span className="relative">{destroying ? `${t('sandbox.destroying')} ${destroySec}с` : t('sandbox.destroySandbox')}</span>
                 </button>
               </div>
             </div>
@@ -670,9 +721,9 @@ export default function Lab(): React.ReactElement {
               <div className="mx-auto mb-4 h-14 w-14 rounded-full border-4 animate-spin" style={{ borderColor: 'var(--glass-border)', borderTopColor: 'var(--icon-accent)' }} />
               <div className="text-lg font-bold text-[var(--text-primary)] mb-2">Готовим песочницу…</div>
               <div className="text-sm text-[var(--text-secondary)] mb-1">
-                {createElapsedSec < 10 ? 'Создаём контейнер' : createElapsedSec < 25 ? 'Запускаем сценарий' : 'Подключаем терминал'}
+                {warmup ? 'Поднимаем Kubernetes… обычно до 2 минут' : createElapsedSec < 10 ? 'Создаём контейнер' : createElapsedSec < 25 ? 'Запускаем сценарий' : 'Подключаем терминал'}
               </div>
-              <div className="text-xs text-[var(--text-secondary)] opacity-70">Обычно занимает 10–30 секунд · прошло {createElapsedSec}с</div>
+              <div className="text-xs text-[var(--text-secondary)] opacity-70">{warmup ? 'Kubernetes стартует' : 'Обычно занимает 10–30 секунд'} · прошло {createElapsedSec}с</div>
               {createElapsedSec > 60 && (
                 <div className="text-xs text-[var(--status-warn)] mt-4 px-3 py-2 rounded-lg border" style={{ borderColor: 'color-mix(in srgb, var(--status-warn) 30%, transparent)', backgroundColor: 'color-mix(in srgb, var(--status-warn) 10%, transparent)' }}>
                   Дольше обычного — но процесс идёт. Не закрывайте вкладку.

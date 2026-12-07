@@ -1700,6 +1700,28 @@ def destroy(session_id):
     return jsonify({'message': 'Sandbox уничтожен'}), 200
 
 
+@bp.route('/ready/<session_id>', methods=['GET'])
+@jwt_required()
+def sandbox_ready_state(session_id):
+    """Готова ли среда: лёгкие — сразу, тяжёлые — когда поднимется k3s."""
+    user_id = get_jwt_identity()
+    sandbox = UserSandbox.query.filter_by(user_id=user_id, session_id=session_id).first()
+    if not sandbox:
+        return jsonify({'error': 'Not found'}), 404
+    try:
+        from queue_client import get_redis
+        rds = get_redis()
+        pod = sandbox.container_id
+        if not rds.exists(f"sandbox_init:{pod}"):
+            return jsonify({'ready': True})
+        if rds.exists(f"sandbox_ready:{pod}"):
+            return jsonify({'ready': True})
+        return jsonify({'ready': False})
+    except Exception as e:
+        logger.warning("ready check failed for %s: %s", session_id, e)
+        return jsonify({'ready': True})
+
+
 @bp.route('/check/<session_id>', methods=['POST'])
 @jwt_required()
 def check_sandbox(session_id):
