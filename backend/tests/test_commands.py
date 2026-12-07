@@ -6,7 +6,8 @@ def _register_and_token(client):
     reg = client.post('/api/auth/register', json={
         'username': f'user_{uuid.uuid4().hex[:8]}',
         'email': email,
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     return reg.json['access_token']
 

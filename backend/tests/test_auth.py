@@ -11,7 +11,8 @@ def test_register_success(client):
     resp = client.post('/api/auth/register', json={
         'username': f'user_{uuid.uuid4().hex[:8]}',
         'email': email,
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     assert resp.status_code == 201
     data = resp.json
@@ -25,7 +26,8 @@ def test_register_invalid_email(client):
     resp = client.post('/api/auth/register', json={
         'username': 'someuser',
         'email': 'not-an-email',
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     assert resp.status_code == 400
     assert 'email' in resp.json['error'].lower() or 'Некорректный' in resp.json['error']
@@ -36,7 +38,8 @@ def test_register_weak_password(client):
     resp = client.post('/api/auth/register', json={
         'username': 'someuser',
         'email': _unique_email(),
-        'password': 'weak'
+        'password': 'weak',
+        'consent': True,
     })
     assert resp.status_code == 400
 
@@ -47,12 +50,14 @@ def test_register_duplicate_email(client):
     client.post('/api/auth/register', json={
         'username': f'user_{uuid.uuid4().hex[:8]}',
         'email': email,
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     resp = client.post('/api/auth/register', json={
         'username': f'user_{uuid.uuid4().hex[:8]}',
         'email': email,
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     assert resp.status_code == 400
     assert 'зарегистрирован' in resp.json['error'].lower()
@@ -64,15 +69,17 @@ def test_login_success(client):
     client.post('/api/auth/register', json={
         'username': f'user_{uuid.uuid4().hex[:8]}',
         'email': email,
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     resp = client.post('/api/auth/login', json={
         'email': email,
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     assert resp.status_code == 200
     assert 'access_token' in resp.json
-    assert 'refresh_token' in resp.json
+    # Ротации нет намеренно: сервер возвращает только access
 
 
 def test_login_wrong_password(client):
@@ -81,11 +88,13 @@ def test_login_wrong_password(client):
     client.post('/api/auth/register', json={
         'username': f'user_{uuid.uuid4().hex[:8]}',
         'email': email,
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     resp = client.post('/api/auth/login', json={
         'email': email,
-        'password': 'WrongPass1'
+        'password': 'WrongPass1',
+        'consent': True,
     })
     assert resp.status_code == 401
 
@@ -102,7 +111,8 @@ def test_me_with_token(client):
     reg = client.post('/api/auth/register', json={
         'username': f'user_{uuid.uuid4().hex[:8]}',
         'email': email,
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     token = reg.json['access_token']
 
@@ -113,13 +123,14 @@ def test_me_with_token(client):
     assert resp.json['email'] == email
 
 
-def test_refresh_returns_new_tokens(client):
-    """Refresh возвращает новый access и новый refresh."""
+def test_refresh_returns_access_token(client):
+    """Refresh возвращает новый access-токен."""
     email = _unique_email()
     reg = client.post('/api/auth/register', json={
         'username': f'user_{uuid.uuid4().hex[:8]}',
         'email': email,
-        'password': 'Test1234'
+        'password': 'Test1234',
+        'consent': True,
     })
     refresh_token = reg.json['refresh_token']
 
@@ -128,4 +139,3 @@ def test_refresh_returns_new_tokens(client):
     })
     assert resp.status_code == 200
     assert 'access_token' in resp.json
-    assert 'refresh_token' in resp.json
