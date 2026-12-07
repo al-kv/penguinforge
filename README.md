@@ -36,7 +36,7 @@ This repository ships with **demo content only**:
 - **106 junior scenarios** (lab + chaos + blue-team)
 - **86 junior primitives** for the scenario generator
 
-Full content (middle/senior scenarios, mocks, advanced primitives) is available
+Full content (middle/senior scenarios, mocks, advanced primitives) runs
 on the production instance at [penguinforge.ru](https://penguinforge.ru).
 
 Want to add your own scenarios? See `backend/scenarios/` — each scenario is a
@@ -190,7 +190,7 @@ To use heavy labs: install Sysbox on the node, register it in containerd, mount
 ### 1. Clone
 
 ```bash
-git clone git@github.com:al-kv/penguinforge.git
+git clone https://github.com/al-kv/penguinforge.git
 cd penguinforge
 ```
 
@@ -335,7 +335,7 @@ This project is licensed under the GNU Affero General Public License v3.0 (AGPL-
 
 ### Content
 
-This repository contains demo content only (junior-level scenarios and primitives). Full content (middle/senior scenarios, mocks, advanced primitives) is available on the production instance at [penguinforge.ru](https://penguinforge.ru).
+This repository contains demo content only (junior-level scenarios and primitives). Full content (middle/senior scenarios, mocks, advanced primitives) runs on the production instance at [penguinforge.ru](https://penguinforge.ru).
 
 ---
 
