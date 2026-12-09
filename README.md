@@ -5,6 +5,9 @@ PenguinForge — учебный тренажёр по Linux и DevOps с нас�
 Full-stack DevOps learning environment. Learn Linux through flashcards,
 exercises, and real infrastructure scenarios.
 
+![Интерфейс PenguinForge](docs/screenshots/main.png)
+![Песочница с терминалом](docs/screenshots/sandbox.png)
+
 **License:** AGPL-3.0 · **Stack:** Flask · React · Kubernetes · PostgreSQL · Redis
 
 ---
