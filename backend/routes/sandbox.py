@@ -980,23 +980,17 @@ def _create_rws_sandbox(user_id, data):
         }
         heavy = bool(sandbox_type) or requires_systemd
         _name = data.get('scenario') or f"custom-rws-{uuid.uuid4().hex[:6]}"
-        quest = IncidentQuest.query.filter_by(title=_name).first()
-        if quest:
-            quest.scenario_data = scenario_data
-            quest.story = data.get('description') or _name
-            db.session.commit()
-        else:
-            quest = IncidentQuest(
-                id=str(uuid.uuid4()),
-                title=_name,
-                story=data.get('description') or _name,
-                scenario_data=scenario_data,
-                difficulty='middle',
-                themes=[],
-                used=False,
-            )
-            db.session.add(quest)
-            db.session.commit()
+        quest = IncidentQuest(
+            id=str(uuid.uuid4()),
+            title=(_name or 'generated')[:40] + '-' + uuid.uuid4().hex[:8],
+            story=data.get('description') or _name,
+            scenario_data=scenario_data,
+            difficulty='middle',
+            themes=[],
+            used=False,
+        )
+        db.session.add(quest)
+        db.session.commit()
         quest_id = quest.id
         try:
             result = create_sandbox_dynamic(

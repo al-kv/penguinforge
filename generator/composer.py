@@ -16,6 +16,37 @@ def safe_format(text, params):
         return str(params[k]) if k in params else m.group(0)
     return _re.sub(r'\{([A-Za-z_][A-Za-z0-9_]*)\}', _repl, text)
 
+
+TOOL_BLOCKERS = (
+    ('ansible-galaxy', 'ansible-galaxy и интернет'),
+    ('apt-get install', 'apt и интернет'),
+    ('apt install', 'apt и интернет'),
+    ('yum install', 'yum и интернет'),
+    ('dnf install', 'dnf и интернет'),
+    ('pip install', 'pip и интернет'),
+    ('pip3 install', 'pip и интернет'),
+    ('npm install', 'npm и интернет'),
+    ('git clone', 'git и интернет'),
+)
+
+def _external_net(text):
+    import re as _re
+    for m in _re.finditer(r'(?:wget|curl)\b[^\n]*?["\']?(https?://)([^\s"\'|&>]+)', text, _re.I):
+        host = m.group(2).split('/')[0].split(':')[0]
+        if host not in ('localhost', '127.0.0.1', '[::1]', '::1'):
+            return True
+    return False
+
+def check_offline(primitive, name):
+    for field in ('setup_cmd', 'break_cmd', 'check_cmd', 'fix_cmd', 'solve_cmd', 'action_cmd'):
+        text = str(primitive.get(field) or '')
+        low = text.lower()
+        for needle, reason in TOOL_BLOCKERS:
+            if needle in low:
+                raise ValueError(f"Примитив {name}.{field}: {reason} — замени на локальные файлы/mocks")
+        if _external_net(text):
+            raise ValueError(f"Примитив {name}.{field}: внешний curl/wget — замени на mock на localhost")
+
 def load_primitive(name):
     # Защита от path traversal: имя — только безопасные символы, без "..".
     import re as _re
@@ -50,6 +81,7 @@ def describe_params(primitive, params):
 
 def generate_scenario(primitive_name, output_dir):
     primitive = load_primitive(primitive_name)
+    check_offline(primitive, primitive_name)
     params = {}
     for pname, pinfo in primitive.get('params', {}).items():
         params[pname] = random.choice(pinfo['options'])
@@ -144,6 +176,8 @@ def generate_multi_scenario(primitive_names, output_dir):
         sys.exit(1)
 
     primitives = [load_primitive(name) for name in primitive_names]
+    for _p, _n in zip(primitives, primitive_names):
+        check_offline(_p, _n)
 
     lab_primitives, chaos_primitives = [], []
     for prim in primitives:
