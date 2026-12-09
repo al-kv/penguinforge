@@ -19,4 +19,4 @@
 
 
 ## 📘 Полезные ресурсы
-- [Документация по команде `bash_readfile_line`](https://man7.org/linux/man-pages/man1/bash_readfile_line.1.html)
+- [Документация по команде `bash_readfile_line`](https://man7.org/linux/man-pages/man1/bash_readfile_line.1.html)\n\n> Скрипт запускается из `/home/sandbox`. Ожидаемый вывод: `myprefix line1`, `myprefix line2`, `myprefix line3` (пробел после префикса не важен).\n

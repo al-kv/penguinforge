@@ -6,7 +6,7 @@
 
 echo "🔍 Проверка: У файла сняты все права доступа"
 mode=$(stat -c %a /home/sandbox/target.txt)
-if [ "$mode" = "644" ] && [ -r target.txt ]; then
+if [ "$mode" = "644" ] && [ -r /home/sandbox/target.txt ]; then
   echo "target.txt имеет корректные права"
   exit 0
 else

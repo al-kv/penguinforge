@@ -1,8 +1,6 @@
 # 🚀 PenguinForge — Linux Mastery Platform
 
-> **По-русски:** PenguinForge — учебный тренажёр по Linux и DevOps с настоящим
-> терминалом, реальными поломками и автопроверкой. Живая версия —
-> [penguinforge.ru](https://penguinforge.ru).
+PenguinForge — учебный тренажёр по Linux и DevOps с настоящим терминалом, реальными поломками и автопроверкой. Живая версия — [penguinforge.ru](https://penguinforge.ru).
 
 Full-stack DevOps learning environment. Learn Linux through flashcards,
 exercises, and real infrastructure scenarios.
