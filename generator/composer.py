@@ -10,14 +10,11 @@ PRIMITIVES_PUBLIC_DIR = os.path.join(os.path.dirname(__file__), 'primitives_publ
 def safe_format(text, params):
     if not text or not params:
         return text
-    safe_params = {k: str(v) for k, v in params.items()}
-    try:
-        return text.format(**safe_params)
-    except:
-        try:
-            return text.format_map(safe_params)
-        except:
-            return text
+    import re as _re
+    def _repl(m):
+        k = m.group(1)
+        return str(params[k]) if k in params else m.group(0)
+    return _re.sub(r'\{([A-Za-z_][A-Za-z0-9_]*)\}', _repl, text)
 
 def load_primitive(name):
     # Защита от path traversal: имя — только безопасные символы, без "..".
@@ -198,10 +195,9 @@ def generate_multi_scenario(primitive_names, output_dir):
         combined_setup = ''
         combined_solve = ''
         combined_break = (
-            '#!/bin/bash\nset -e\n'
-            + '\n'.join(setup_cmds)
-            + '\n'
-            + '\n'.join(break_cmds)
+            '#!/bin/bash\n'
+            + '\n'.join('(\n' + c + '\n) || true\n' for c in setup_cmds)
+            + '\n'.join('(\n' + c + '\n) || true\n' for c in break_cmds)
         )
         combined_fix = (
             '#!/bin/bash\nset -e\n'
@@ -213,7 +209,7 @@ def generate_multi_scenario(primitive_names, output_dir):
         scenario_type = 'chaos'
         combined_setup = ''
         combined_solve = ''
-        combined_break = '#!/bin/bash\nset -e\n' + '\n'.join(break_cmds)
+        combined_break = '#!/bin/bash\n' + '\n'.join('(\n' + c + '\n) || true\n' for c in break_cmds)
         combined_fix = '#!/bin/bash\nset -e\n' + '\n'.join(fix_cmds)
     elif has_lab:
         scenario_type = 'lab'
@@ -229,7 +225,7 @@ def generate_multi_scenario(primitive_names, output_dir):
         combined_fix = ''
 
     combined_check = '#!/bin/bash\n' + '\n'.join(
-        f'echo "Проверка {i+1}: {desc}"\n'
+        f'echo "Проверка {i+1}"\n'
         f'(\n{check}\n)\n'
         f'RC=$?\n'
         f'echo "--- RC: $RC"\n'

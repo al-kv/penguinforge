@@ -692,7 +692,7 @@ def create_sandbox_dynamic(user_id, scenario_name, scenario_data, quest_id):
     wants_setup = scenario_type == 'lab' or bool(scenario_data.get('run_setup'))
     if wants_setup and 'setup.sh' in scripts:
         exec_in_pod(pod_name, sandbox_namespace, ['/tmp/setup.sh'], timeout=180)
-    elif scenario_type == 'chaos' and 'break.sh' in scripts:
+    elif scenario_type in ('chaos', 'rws') and 'break.sh' in scripts:
         exec_in_pod(pod_name, sandbox_namespace, ['/tmp/break.sh'], timeout=180)
 
     expires_at = datetime.utcnow() + timedelta(minutes=60)
@@ -980,22 +980,24 @@ def _create_rws_sandbox(user_id, data):
         }
         heavy = bool(sandbox_type) or requires_systemd
         _name = data.get('scenario') or f"custom-rws-{uuid.uuid4().hex[:6]}"
-        quest_id = None
-        if heavy:
-            quest = IncidentQuest.query.filter_by(title=_name).first()
-            if not quest:
-                quest = IncidentQuest(
-                    id=str(uuid.uuid4()),
-                    title=_name,
-                    story=data.get('description') or _name,
-                    scenario_data=scenario_data,
-                    difficulty='middle',
-                    themes=[],
-                    used=False,
-                )
-                db.session.add(quest)
-                db.session.commit()
-            quest_id = quest.id
+        quest = IncidentQuest.query.filter_by(title=_name).first()
+        if quest:
+            quest.scenario_data = scenario_data
+            quest.story = data.get('description') or _name
+            db.session.commit()
+        else:
+            quest = IncidentQuest(
+                id=str(uuid.uuid4()),
+                title=_name,
+                story=data.get('description') or _name,
+                scenario_data=scenario_data,
+                difficulty='middle',
+                themes=[],
+                used=False,
+            )
+            db.session.add(quest)
+            db.session.commit()
+        quest_id = quest.id
         try:
             result = create_sandbox_dynamic(
                 user_id=user_id,
@@ -1064,11 +1066,25 @@ def _create_rws_sandbox(user_id, data):
             with open(mock_path, 'r') as f:
                 scenario_data['scripts'][mock_file] = f.read()
 
+    quest = IncidentQuest.query.filter_by(title=scenario_name).first()
+    if not quest:
+        quest = IncidentQuest(
+            id=str(uuid.uuid4()),
+            title=(scenario_name or 'generated')[:250],
+            story=scripts.get('description.md', '') or scenario_name or 'Generated scenario',
+            scenario_data=scenario_data,
+            difficulty='junior',
+            themes=[],
+            used=False,
+        )
+        db.session.add(quest)
+        db.session.commit()
+
     try:
         result = create_sandbox_dynamic(user_id=user_id,
                                         scenario_name=scenario_name,
                                         scenario_data=scenario_data,
-                                        quest_id=None)
+                                        quest_id=quest.id)
         return jsonify(result), 201
     except RuntimeError as e:
         if 'лимит' in str(e).lower():
