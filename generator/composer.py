@@ -10,7 +10,7 @@ PRIMITIVES_PUBLIC_DIR = os.path.join(os.path.dirname(__file__), 'primitives_publ
 def safe_format(text, params):
     if not text or not params:
         return text
-    safe_params = {k: shlex.quote(str(v)) for k, v in params.items()}
+    safe_params = {k: str(v) for k, v in params.items()}
     try:
         return text.format(**safe_params)
     except:
@@ -40,6 +40,16 @@ def load_primitive(name):
             with open(path, 'r') as f:
                 return yaml.safe_load(f)
     raise FileNotFoundError(f"Примитив {name} не найден")
+
+
+def describe_params(primitive, params):
+    pdefs = primitive.get('params') or {}
+    if not pdefs:
+        return ''
+    lines = [f"- `{k}` = `{params[k]}`" for k in pdefs if k in params]
+    if not lines:
+        return ''
+    return "\n\n**Параметры (используй ровно эти значения):**\n" + "\n".join(lines)
 
 def generate_scenario(primitive_name, output_dir):
     primitive = load_primitive(primitive_name)
@@ -156,7 +166,7 @@ def generate_multi_scenario(primitive_names, output_dir):
         setup_cmds.append(safe_format(prim.get('setup_cmd', ''), params))
         solve_cmds.append(safe_format(prim.get('solve_cmd', 'true'), params))
         check_scripts.append(safe_format(prim['check_cmd'], params))
-        descriptions.append(safe_format(prim['description'], params))
+        descriptions.append(safe_format(prim['description'], params) + describe_params(prim, params))
         caps.update(prim.get('required_capabilities', []))
         privileged = privileged or prim.get('privileged', False)
         requires_systemd = requires_systemd or prim.get('requires_systemd', False)
@@ -170,7 +180,7 @@ def generate_multi_scenario(primitive_names, output_dir):
         break_cmds.append(safe_format(prim.get('break_cmd', ''), params))
         fix_cmds.append(safe_format(prim.get('fix_cmd', ''), params))
         check_scripts.append(safe_format(prim['check_cmd'], params))
-        descriptions.append(safe_format(prim['description'], params))
+        descriptions.append(safe_format(prim['description'], params) + describe_params(prim, params))
         caps.update(prim.get('required_capabilities', []))
         privileged = privileged or prim.get('privileged', False)
         requires_systemd = requires_systemd or prim.get('requires_systemd', False)
