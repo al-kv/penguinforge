@@ -63,6 +63,8 @@ def main():
             pods = v1.list_namespaced_pod(ns)
             for pod in pods.items:
                 created = pod.metadata.creation_timestamp
+                if getattr(created, 'tzinfo', None) is not None:
+                    created = created.replace(tzinfo=None)
                 age = now - created
                 if age > MAX_AGE and pod.status.phase == 'Running':
                     sandbox = session.query(UserSandbox).filter_by(container_id=pod.metadata.name).first()
