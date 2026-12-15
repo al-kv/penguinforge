@@ -17,7 +17,7 @@ spec:
       containers:
       - name: redis
         image: redis:7-alpine
-        args: ["--appendonly", "yes", "--save", "60", "1"]
+        args: ["--appendonly", "no", "--save", "60", "1"]
         ports:
         - containerPort: 6379
         livenessProbe:
