@@ -62,6 +62,8 @@ def main():
         try:
             pods = v1.list_namespaced_pod(ns)
             for pod in pods.items:
+                if pod.metadata.name.startswith('sandbox-warm-pool'):
+                    continue
                 created = pod.metadata.creation_timestamp
                 if getattr(created, 'tzinfo', None) is not None:
                     created = created.replace(tzinfo=None)
