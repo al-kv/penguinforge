@@ -407,10 +407,8 @@ async def give_hint(req: HintRequest):
 
 @app.post("/explain", dependencies=[Depends(require_internal_token)])
 async def explain(req: ContextRequest):
-    history = await get_history(req.user_id, req.sandbox_id)
-    if not history:
-        raise HTTPException(status_code=400, detail="No history found")
-    task_desc = await get_task_description(req.user_id, req.sandbox_id)
+    history = await get_history(req.user_id, req.sandbox_id) or []
+    task_desc = await get_task_description(req.user_id, req.sandbox_id) or "Задание не указано"
     context = build_context(history, req.user_level, task_desc)
 
     user_prompt = f"{context}\n\nДай развёрнутое объяснение ситуации."
