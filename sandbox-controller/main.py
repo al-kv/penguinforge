@@ -15,9 +15,60 @@ from kubernetes.client.rest import ApiException
 from kubernetes.stream import stream
 import jwt as pyjwt
 import gevent
+import requests
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(name)s: %(message)s')
 logger = logging.getLogger("sandbox-controller")
+
+
+def _tutor_report_command(user_id, session_id, cmd):
+    """Отправляет команду в AI-тутор (история для /explain)."""
+    cmd = (cmd or "").strip()
+    if not cmd:
+        return
+    low = cmd.lower()
+    if "password" in low or "passwd" in low:
+        cmd = "<скрыто>"
+    def _send():
+        try:
+            requests.post(
+                "http://ai-tutor:5002/event",
+                json={"user_id": str(user_id), "sandbox_id": session_id,
+                      "event_type": "command", "data": cmd[:300],
+                      "user_level": "junior"},
+                headers={"X-Internal-Token": INTERNAL_TOKEN},
+                timeout=2,
+            )
+        except Exception as _e:
+            logger.debug("tutor event send failed: %s", _e)
+    gevent.spawn(_send)
+
+
+class _CmdBuf:
+    """Копит посимвольный ввод терминала до Enter."""
+    def __init__(self, user_id, session_id):
+        self.buf = ""
+        self.user_id = user_id
+        self.session_id = session_id
+
+    def feed(self, data):
+        try:
+            t = data.decode("utf-8", "ignore") if isinstance(data, (bytes, bytearray)) else str(data)
+        except Exception:
+            return
+        t = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", t).replace("\x1b", "")
+        for ch in t:
+            if ch in ("\r", "\n"):
+                cmd = self.buf.strip()
+                self.buf = ""
+                if cmd:
+                    _tutor_report_command(self.user_id, self.session_id, cmd)
+            elif ch in ("\x7f", "\b"):
+                self.buf = self.buf[:-1]
+            elif ch in ("\x03", "\x15"):
+                self.buf = ""
+            elif ch.isprintable():
+                self.buf += ch
 
 app = Flask(__name__)
 sock = Sock()
@@ -274,10 +325,11 @@ def terminal_ws(ws, session_id):
     if not pod:
         _dc = _find_docker_container_by_session(session_id, user_id, allow_multiplayer=allow_multiplayer)
         if _dc is not None:
-            return _docker_terminal(ws, _dc)
+            return _docker_terminal(ws, _dc, user_id, session_id)
         ws.send('Sandbox not found or access denied\r\n'); ws.close(); return
 
     is_multiplayer = pod.metadata.name.startswith("mp-")
+    tutor_buf = _CmdBuf(user_id, session_id)
 
     try:
         exec_resp = stream(
@@ -318,6 +370,7 @@ def terminal_ws(ws, session_id):
                         # Обычный ввод
                         data = msg if isinstance(msg, bytes) else msg.encode()
                         exec_resp.write_stdin(data)
+                        tutor_buf.feed(data)
             except Exception:
                 break
 
@@ -514,8 +567,9 @@ def _find_docker_container_by_session(session_id, expected_user_id, allow_multip
     return None
 
 
-def _docker_terminal(ws, container):
+def _docker_terminal(ws, container, user_id, session_id):
     logger.info("docker terminal start: %s", container.name)
+    tutor_buf = _CmdBuf(user_id, session_id)
     is_mp = container.name.startswith("mp-")
     cmd = ["bash", "-c", PF_PREP + "; exec " + " ".join(shlex.quote(x) for x in (["tmux", "attach-session", "-t", "shared"] if is_mp else ["bash", "-i"]))]
     raw = None
@@ -555,6 +609,7 @@ def _docker_terminal(ws, container):
                     pass
             else:
                 data = msg if isinstance(msg, bytes) else msg.encode()
+                tutor_buf.feed(data)
                 try:
                     raw.sendall(data)
                 except Exception:

@@ -17,6 +17,9 @@ spec:
     - podSelector:
         matchLabels:
           app: worker
+    - podSelector:
+        matchLabels:
+          app: sandbox-controller
     ports:
     - port: 5002
       protocol: TCP
